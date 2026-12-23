@@ -1,12 +1,12 @@
 # Catálogo do site: fonte única das páginas de disciplina, das videoaulas e dos links do SIGAA.
 # Aula: [número, título, ID no YouTube, duração em segundos]. "sem_incorporar" lista os vídeos que o YouTube
-# não deixa tocar fora dele (conferido em 22/12/2026; muda quando a incorporação for liberada no YouTube Studio).
+# não deixa tocar fora dele. Lista vazia desde 23/12/2026: a incorporação das Aulas 8, 9 e 15 de Econometria I foi liberada.
 
 site:
   titulo: Econometria e Avaliação de Políticas
   endereco: https://daniellindomar.github.io/econometria/
 
-sem_incorporar: [kUMtk888wUU, dcr_Vw9mzyw, 72HvfxpOAa8]
+sem_incorporar: []
 
 aulas:
   econ1:
