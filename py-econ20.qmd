@@ -1,6 +1,6 @@
 ---
 title: "Aula 20 — Machine Learning no Python"
-subtitle: "Curso de Python · Parte 2 — Econometria no Python"
+subtitle: "[Curso de Python · Parte 2 — Econometria no Python](curso-python.html)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 pyodide:
   packages:

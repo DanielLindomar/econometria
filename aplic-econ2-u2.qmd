@@ -1,6 +1,6 @@
 ---
 title: "Aplicação 8 — O coeficiente está certo, o erro-padrão está errado"
-subtitle: "Econometria II · Heterocedasticidade em uso"
+subtitle: "[Econometria II · Heterocedasticidade em uso](econ2.html#unidade-5)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

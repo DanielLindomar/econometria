@@ -1,0 +1,199 @@
+---
+title: "Projeto 6 — O que explica o emprego? A regressão que enganou os computadores"
+subtitle: "[Econometria II · Projeto da disciplina](econ2.html#projeto)"
+author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
+webr:
+  packages:
+    - ggplot2
+    - lmtest
+    - sandwich
+  resources:
+    - projetos/longley.csv
+    - projetos/apoio.R
+number-sections: false
+engine: knitr
+---
+
+::: {.logo-topo}
+![](logo-unemat.png){width="110"}
+:::
+
+::: {.callout-note}
+## O artigo
+
+LONGLEY, J. W. An appraisal of least squares programs for the electronic computer from the point of view of the user. *Journal of the American Statistical Association*, v. 62, n. 319, p. 819-841, 1967.
+
+**Dados originais:** Estados Unidos, 1947 a 1962.
+:::
+
+::: {.rodar-tudo}
+:::
+
+## A pergunta
+
+Nos anos 1960 os economistas começaram a trocar as contas à mão pelo computador. James Longley, que trabalhava no departamento de estatísticas do trabalho do governo americano, resolveu conferir se as máquinas acertavam. Pegou dezesseis anos de dados sobre **emprego**, fez a regressão à mão com muitas casas decimais e depois rodou a mesma regressão em vários programas da época.
+
+As respostas não batiam, nem com a conta à mão nem entre si. O problema não era só dos programas: os dados de Longley têm uma **multicolinearidade** tão forte que qualquer arredondamento muda o resultado. A base virou referência, e até hoje os programas de estatística são testados com ela.
+
+> **O que explica a evolução do emprego? E dá para separar o efeito de cada variável quando todas crescem juntas?**
+
+## Os dados
+
+```{webr}
+source("projetos/apoio.R")
+eua <- read.csv("projetos/longley.csv")
+eua
+```
+
+| Variável | O que é | Unidade |
+|---|---|---|
+| `emprego` | Pessoas ocupadas | milhares |
+| `deflator` | Índice de preços do PNB | 1954 = 100 |
+| `pnb` | Produto nacional bruto, em valores correntes | milhões de dólares |
+| `desempregados` | Pessoas desempregadas | milhares |
+| `forcas_armadas` | Efetivo das forças armadas | milhares |
+| `populacao` | População de 14 anos ou mais, fora de instituições | milhares |
+
+```{webr}
+library(ggplot2)
+indice <- function(x) 100 * x / x[1]
+serie <- rbind(data.frame(ano = eua$ano, valor = indice(eua$emprego), var = "emprego"),
+               data.frame(ano = eua$ano, valor = indice(eua$pnb), var = "PNB"),
+               data.frame(ano = eua$ano, valor = indice(eua$deflator), var = "deflator"),
+               data.frame(ano = eua$ano, valor = indice(eua$populacao), var = "população"))
+ggplot(serie, aes(ano, valor, linetype = var)) + geom_line(colour = azul, linewidth = 0.8) +
+  labs(x = NULL, y = "índice (1947 = 100)", linetype = NULL)
+```
+
+## A reprodução
+
+A coluna "Certificado" traz a resposta certa, calculada pelo instituto de padrões dos Estados Unidos (NIST) com precisão muito maior que a de um computador comum.
+
+```{webr}
+f <- emprego ~ deflator + pnb + desempregados + forcas_armadas + populacao + ano
+longley <- lm(f, data = eua)
+nist <- publicado(coef = c("(Intercept)" = -3482258.635, deflator = 15.062, pnb = -0.036, desempregados = -2.020, forcas_armadas = -1.033, populacao = -0.051, ano = 1829.151),
+                  ep = c("(Intercept)" = 890420.384, deflator = 84.915, pnb = 0.033, desempregados = 0.488, forcas_armadas = 0.214, populacao = 0.226, ano = 455.478), n = 16, r2 = 0.995)
+tabela("Certificado" = nist, "Aqui" = longley)
+```
+
+```{webr}
+summary(longley)
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. O R acerta a resposta certificada?
+2. O R² e o teste F dizem que o modelo é bom. E os testes t? Que coeficientes não são significativos?
+3. Interprete o coeficiente do PNB. O sinal faz sentido econômico?
+4. Que combinação de sintomas você acabou de descrever?
+:::
+
+## 1ª apresentação: multicolinearidade
+
+```{webr}
+round(cor(eua[, c("deflator", "pnb", "desempregados", "forcas_armadas", "populacao", "ano")]), 2)
+round(vif(longley), 1)
+# número de condição: raiz da razão entre o maior e o menor autovalor da matriz de correlação (acima de 30 já preocupa)
+autovalores <- eigen(cor(model.matrix(longley)[, -1]))$values
+sqrt(max(autovalores) / min(autovalores))
+```
+
+O que acontece se os dados mudarem um pouco? Em uma coluna, o PNB foi arredondado para bilhões de dólares e a população para milhões de pessoas. Na outra, falta um ano.
+
+```{webr}
+arredondados <- transform(eua, pnb = round(pnb, -3), populacao = round(populacao, -3))
+tabela("Original" = longley, "Arredondado" = lm(f, data = arredondados), "Sem 1962" = lm(f, data = subset(eua, ano < 1962)), so = names(coef(longley))[-1])
+```
+
+Uma saída é trocar variáveis que medem a mesma coisa por uma só: o PNB dividido pelo deflator é o **PNB real**, e a população e a tendência saem do modelo.
+
+```{webr}
+eua$pnb_real <- 100 * eua$pnb / eua$deflator
+enxuto <- lm(emprego ~ pnb_real + desempregados + forcas_armadas, data = eua)
+summary(enxuto)
+vif(enxuto)
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. Quais variáveis têm os maiores FIV? Por que elas andam juntas?
+2. Arredondar o PNB para bilhões é uma mudança mínima. O que aconteceu com os coeficientes e com os sinais? Por que isso é um problema?
+3. No modelo enxuto, o que mudou no sinal do PNB, nos erros-padrão e nos FIV? Quanto se perdeu de R²?
+4. Toda exclusão de variável tem um preço. Que risco se corre ao tirar a população e a tendência?
+:::
+
+## 2ª apresentação: heterocedasticidade e autocorrelação
+
+```{webr}
+residuos <- rbind(data.frame(ano = eua$ano, residuo = resid(longley), modelo = "completo"),
+                  data.frame(ano = eua$ano, residuo = resid(enxuto), modelo = "enxuto"))
+ggplot(residuos, aes(ano, residuo)) + geom_hline(yintercept = 0, colour = "grey60") +
+  geom_line(colour = azul) + geom_point(colour = azul) + facet_wrap(~modelo) +
+  labs(x = NULL, y = "resíduo (milhares de pessoas)")
+```
+
+```{webr}
+library(lmtest); library(sandwich)
+dwtest(longley); dwtest(enxuto)                         # Durbin-Watson. H0: sem autocorrelação de 1a ordem
+bgtest(longley, order = 1); bgtest(enxuto, order = 1)   # Breusch-Godfrey. H0: sem autocorrelação de 1a ordem
+bptest(longley); bptest(enxuto)                         # Breusch-Pagan. H0: variância constante
+```
+
+```{webr}
+# erros-padrão de Newey-West no modelo enxuto
+tabela("MQO" = enxuto, "Newey-West" = enxuto, ep = list("Newey-West" = NeweyWest(enxuto, lag = 1, prewhite = FALSE)))
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. Qual é a decisão de cada teste nos dois modelos? O Durbin-Watson e o Breusch-Godfrey concordam?
+2. Com 16 observações, "não rejeitar" significa que o problema não existe? O que falta ao teste?
+3. O Newey-West muda alguma conclusão do modelo enxuto?
+4. Que anos têm os maiores resíduos? O que acontecia nos Estados Unidos (recessões, Guerra da Coreia)?
+:::
+
+## 3ª apresentação: especificação
+
+```{webr}
+resettest(longley, power = 2); resettest(enxuto, power = 2)      # H0: a forma funcional está correta
+simples <- lm(emprego ~ pnb_real, data = eua)
+modelos <- list(completo = longley, enxuto = enxuto, simples = simples)
+round(sapply(modelos, function(m) c(R2_ajustado = summary(m)$adj.r.squared, AIC = AIC(m), BIC = BIC(m))), 3)
+```
+
+Um modelo serve para prever? Estime sem 1962, preveja 1962 e compare com o que aconteceu.
+
+```{webr}
+prev <- t(sapply(modelos, function(m) predict(update(m, data = subset(eua, ano < 1962)), subset(eua, ano == 1962), interval = "prediction")))
+colnames(prev) <- c("previsto", "minimo", "maximo")
+round(cbind(prev, observado = eua$emprego[eua$ano == 1962]))
+```
+
+```{webr}
+# emprego + desempregados + forças armadas, como fração da população
+eua$forca_total <- eua$emprego + eua$desempregados + eua$forcas_armadas
+round(setNames(eua$forca_total / eua$populacao, eua$ano), 3)
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. O que o RESET diz sobre cada modelo? Qual deles o AIC e o BIC preferem?
+2. Qual modelo previu melhor 1962? A multicolinearidade atrapalha a previsão tanto quanto atrapalha a interpretação dos coeficientes?
+3. A soma de ocupados, desempregados e militares é uma fração quase fixa da população. Então o que significa "explicar" o emprego com o número de desempregados? É causa ou é conta?
+4. Se o objetivo é saber quanto o emprego cresce quando a economia cresce, qual modelo você apresentaria? E se o objetivo é prever o ano seguinte?
+:::
+
+## Referências
+
+NATIONAL INSTITUTE OF STANDARDS AND TECHNOLOGY. *Statistical Reference Datasets: Longley*. Disponível em: <https://www.itl.nist.gov/div898/strd/lls/data/Longley.shtml>.
+
+Dados que acompanham o R (`longley`), nas unidades originais do artigo.
+
+```{=html}
+<script src="projetos.js"></script>
+```

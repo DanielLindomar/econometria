@@ -1,0 +1,212 @@
+---
+title: "Projeto 9 — Prender mais gente reduz o crime?"
+subtitle: "[Econometria II · Projeto da disciplina](econ2.html#projeto)"
+author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
+webr:
+  packages:
+    - ggplot2
+    - lmtest
+    - sandwich
+    - plm
+  resources:
+    - projetos/cornwell_trumbull.csv
+    - projetos/apoio.R
+number-sections: false
+engine: knitr
+---
+
+::: {.logo-topo}
+![](logo-unemat.png){width="110"}
+:::
+
+::: {.callout-note}
+## O artigo
+
+CORNWELL, C.; TRUMBULL, W. N. Estimating the economic model of crime with panel data. *The Review of Economics and Statistics*, v. 76, n. 2, p. 360-366, 1994.
+
+**Dados originais:** 90 condados da Carolina do Norte, Estados Unidos, de 1981 a 1987 (630 observações).
+:::
+
+::: {.rodar-tudo}
+:::
+
+## A pergunta
+
+Gary Becker tratou o crime como uma escolha econômica: a pessoa compara o ganho com o risco de ser presa, condenada e punida, e com o salário que teria num trabalho legal. Se a teoria vale, aumentar a **probabilidade de punição** reduz o crime, e um mercado de trabalho melhor também.
+
+Os estudos anteriores comparavam cidades ou estados num único ano e encontravam efeitos enormes da punição. Cornwell e Trumbull desconfiaram. Um lugar pode ter muito crime e pouca prisão ao mesmo tempo por causas próprias, como a forma de registrar ocorrências ou a organização social, que nenhuma base mede. Acompanhando os **mesmos condados por sete anos**, eles compararam cada condado com ele mesmo.
+
+> **A certeza da punição reduz o crime? E o tamanho da pena?**
+
+## Os dados
+
+```{webr}
+source("projetos/apoio.R")
+condados <- read.csv("projetos/cornwell_trumbull.csv")
+library(plm)
+painel <- pdata.frame(condados, index = c("condado", "ano"))
+pdim(painel)
+summary(condados[, c("crime", "p_captura", "p_condenacao", "p_prisao", "pena", "policiais")])
+```
+
+| Variável | O que é |
+|---|---|
+| `crime` | Crimes por habitante |
+| `p_captura` | Probabilidade de captura: prisões efetuadas divididas pelos crimes registrados |
+| `p_condenacao` | Probabilidade de condenação: condenações divididas pelas prisões |
+| `p_prisao` | Probabilidade de cumprir pena na cadeia: sentenças de prisão divididas pelas condenações |
+| `pena` | Pena média, em dias |
+| `policiais` | Policiais por habitante |
+| `densidade`, `jovens`, `minorias`, `urbano`, `oeste`, `centro` | Características do condado |
+| `w_construcao` ... `w_municipal` | Salário semanal médio em nove setores |
+| `tipo_crime`, `imposto` | Razão entre crimes com e sem contato com a vítima; arrecadação por habitante |
+
+```{webr}
+# "probabilidades" maiores que 1: as condenações de um ano podem ser de prisões do ano anterior
+colSums(condados[, c("p_captura", "p_condenacao", "p_prisao")] > 1)
+library(ggplot2)
+ggplot(condados, aes(log(p_captura), log(crime))) +
+  geom_point(colour = azul, alpha = 0.3) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = verde) +
+  labs(x = "ln da probabilidade de captura", y = "ln da taxa de crime")
+```
+
+## A reprodução
+
+Todas as variáveis entram em `ln`, e os coeficientes são elasticidades. A coluna "Entre" compara condados diferentes; "Efeitos fixos" compara cada condado com ele mesmo ao longo do tempo. Os números do artigo são os conferidos por Baltagi (2006).
+
+```{webr}
+punicao  <- c("log(p_captura)", "log(p_condenacao)", "log(p_prisao)", "log(pena)", "log(policiais)")
+salarios <- paste0("log(w_", c("construcao", "transporte", "comercio", "financas", "servicos", "industria", "federal", "estadual", "municipal"), ")")
+outras   <- c("log(densidade)", "log(jovens)")
+fixas    <- c("log(minorias)", "oeste", "centro", "urbano")
+
+entre <- plm(reformulate(c(punicao, outras, salarios, fixas), "log(crime)"), data = painel, model = "between")
+fixos <- plm(reformulate(c(punicao, outras, salarios, "factor(ano)"), "log(crime)"), data = painel, model = "within")
+```
+
+```{webr}
+artigo_entre <- publicado(coef = setNames(c(-0.648, -0.528, 0.297, -0.236, 0.364), punicao), ep = setNames(c(0.088, 0.067, 0.231, 0.174, 0.060), punicao))
+artigo_fixos <- publicado(coef = setNames(c(-0.355, -0.282, -0.173, -0.002, 0.413), punicao), ep = setNames(c(0.032, 0.021, 0.032, 0.026, 0.027), punicao), n = 630)
+tabela("Artigo, entre" = artigo_entre, "Aqui, entre" = entre, "Artigo, EF" = artigo_fixos, "Aqui, EF" = fixos, so = punicao)
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. A reprodução confere com o artigo?
+2. Interprete a elasticidade da captura nas duas colunas. Se a polícia passar a capturar 10% mais, quanto o crime cai em cada caso?
+3. O que reduz mais o crime: a certeza da punição ou o tamanho da pena?
+4. O coeficiente dos policiais é positivo: mais polícia, mais crime? Que explicação você daria?
+5. O que quer dizer uma "probabilidade" maior que 1 nos dados? Isso preocupa?
+:::
+
+## 1ª apresentação: multicolinearidade
+
+```{webr}
+agrupado <- lm(reformulate(c(punicao, outras, salarios, fixas, "factor(ano)"), "log(crime)"), data = condados)
+fiv <- vif(agrupado)
+round(sort(fiv[!grepl("ano", names(fiv))], decreasing = TRUE), 1)
+round(cor(log(condados[, c("w_construcao", "w_comercio", "w_financas", "w_industria", "w_estadual", "w_municipal", "densidade")])), 2)
+```
+
+```{webr}
+# os nove salários, um a um e em conjunto
+s <- summary(agrupado)$coefficients
+round(s[salarios, ], 3)
+sem_salarios <- update(agrupado, . ~ . - log(w_construcao) - log(w_transporte) - log(w_comercio) - log(w_financas) - log(w_servicos) - log(w_industria) - log(w_federal) - log(w_estadual) - log(w_municipal))
+anova(sem_salarios, agrupado)          # H0: nenhum salário importa
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. Os salários dos nove setores são muito correlacionados entre si? Os FIV são preocupantes?
+2. Quantos dos nove salários são significativos sozinhos? E em conjunto, pelo teste F?
+3. Quando a culpa é da multicolinearidade, os testes t falham, mas o teste F do conjunto rejeita. É o que acontece aqui? Então o que você conclui sobre os salários neste modelo?
+4. Fazendo nove testes a 5%, não é estranho que um deles dê significativo por acaso. Como isso muda a sua leitura?
+5. As variáveis de punição, que são o que interessa, são afetadas pela multicolinearidade?
+:::
+
+## 2ª apresentação: heterocedasticidade e autocorrelação
+
+```{webr}
+condados$residuo <- resid(agrupado)
+ordem <- names(sort(tapply(condados$residuo, condados$condado, mean)))
+condados$posicao <- match(condados$condado, ordem)
+ggplot(condados, aes(posicao, residuo)) +
+  geom_hline(yintercept = 0, colour = "grey60") +
+  geom_point(colour = azul, alpha = 0.4) +
+  labs(x = "condados, do menor para o maior resíduo médio", y = "resíduo do MQO agrupado")
+```
+
+```{webr}
+library(lmtest); library(sandwich)
+bptest(agrupado)                      # Breusch-Pagan. H0: variância constante
+pbgtest(fixos, order = 1)             # H0: sem autocorrelação dentro de cada condado
+```
+
+```{webr}
+por_condado <- function(m) vcovHC(m, method = "arellano", type = "HC1", cluster = "group")
+tabela("Ef. fixos" = fixos, "EF, agrupado" = fixos, so = punicao, ep = list("EF, agrupado" = por_condado(fixos)))
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. No gráfico, cada coluna de pontos é um condado. Os pontos de um mesmo condado ficam espalhados em torno do zero ou juntos? O que isso revela?
+2. Qual é a decisão nos testes de Breusch-Pagan e de Breusch-Godfrey?
+3. O que acontece com os erros-padrão quando são agrupados por condado? Alguma variável de punição deixa de ser significativa?
+4. Por que faz sentido agrupar por condado, e não por ano?
+:::
+
+## 3ª apresentação: painel e variáveis instrumentais
+
+```{webr}
+mqo_painel <- plm(reformulate(c(punicao, outras, salarios, "factor(ano)"), "log(crime)"), data = painel, model = "pooling")
+aleatorios <- plm(reformulate(c(punicao, outras, salarios, fixas, "factor(ano)"), "log(crime)"), data = painel, model = "random")
+pFtest(fixos, mqo_painel)        # H0: não há diferenças fixas entre os condados. No artigo: F = 36,38
+phtest(fixos, aleatorios)        # Hausman. H0: os efeitos dos condados não têm relação com as variáveis
+```
+
+Mais crime também pode **causar** mais polícia e menos captura. Os autores usaram dois instrumentos: o tipo de crime (em crimes com contato, a vítima reconhece o autor e a captura é mais fácil) e a arrecadação por habitante (paga a polícia).
+
+```{webr}
+f_vi <- as.formula(paste("log(crime) ~", paste(c(punicao, outras, salarios, "factor(ano)"), collapse = " + "),
+                         "| . - log(p_captura) - log(policiais) + log(tipo_crime) + log(imposto)"))
+fixos_vi <- plm(f_vi, data = painel, model = "within")
+baltagi <- publicado(coef = setNames(c(-0.576, -0.423, -0.250, 0.009, 0.658), punicao), ep = setNames(c(0.802, 0.502, 0.279, 0.049, 0.847), punicao), n = 630)
+tabela("Ef. fixos" = fixos, "EF + VI" = fixos_vi, "Baltagi (2006)" = baltagi, so = punicao)
+```
+
+```{webr}
+# primeiro estágio: os instrumentos explicam a captura e a polícia, depois dos efeitos fixos?
+instr <- c("log(tipo_crime)", "log(imposto)")
+demais <- c(punicao[2:4], outras, salarios, "factor(ano)")
+e_captura <- plm(reformulate(c(instr, demais), "log(p_captura)"), data = painel, model = "within")
+e_policia <- plm(reformulate(c(instr, demais), "log(policiais)"), data = painel, model = "within")
+tabela("Captura" = e_captura, "Policiais" = e_policia, so = instr)
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. O que os testes F e de Hausman decidem? Qual estimador você escolhe, e o que isso diz sobre os estudos que comparavam cidades num único ano?
+2. Com os instrumentos, os coeficientes têm o mesmo sinal, mas nada é significativo. O que aconteceu com os erros-padrão? Os instrumentos ficaram fracos?
+3. Baltagi (2006) refez o artigo. A coluna de efeitos fixos saiu igual, mas a de variáveis instrumentais **não** bateu com a publicada. O que isso ensina sobre divulgar dados e código?
+4. O tipo de crime é um instrumento válido para a captura? Ele poderia afetar a taxa de crime por outro caminho?
+5. O que você diria a um secretário de segurança que pede penas mais longas? E a um que pede mais investigação?
+6. Que cuidados tomar para levar essas conclusões da Carolina do Norte dos anos 1980 para Mato Grosso?
+:::
+
+## Referências
+
+BALTAGI, B. H. Estimating an economic model of crime using panel data from North Carolina. *Journal of Applied Econometrics*, v. 21, n. 4, p. 543-547, 2006.
+
+BECKER, G. S. Crime and punishment: an economic approach. *Journal of Political Economy*, v. 76, n. 2, p. 169-217, 1968.
+
+Dados distribuídos no pacote `wooldridge` do R (`crime4`).
+
+```{=html}
+<script src="projetos.js"></script>
+```

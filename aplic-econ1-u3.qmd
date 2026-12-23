@@ -1,6 +1,6 @@
 ---
 title: "Aplicação 3 — O piso salarial destrói empregos?"
-subtitle: "Econometria I · Unidade 3 — variáveis qualitativas em uso"
+subtitle: "[Econometria I · Unidade 3 — variáveis qualitativas em uso](econ1.html#unidade-3)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

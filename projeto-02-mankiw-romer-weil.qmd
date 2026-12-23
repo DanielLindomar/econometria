@@ -1,0 +1,229 @@
+---
+title: "Projeto 2 — Por que uns países são ricos e outros pobres?"
+subtitle: "[Econometria II · Projeto da disciplina](econ2.html#projeto)"
+author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
+webr:
+  packages:
+    - ggplot2
+    - lmtest
+    - sandwich
+  resources:
+    - projetos/mankiw_romer_weil.csv
+    - projetos/apoio.R
+number-sections: false
+engine: knitr
+---
+
+::: {.logo-topo}
+![](logo-unemat.png){width="110"}
+:::
+
+::: {.callout-note}
+## O artigo
+
+MANKIW, N. G.; ROMER, D.; WEIL, D. N. A contribution to the empirics of economic growth. *The Quarterly Journal of Economics*, v. 107, n. 2, p. 407-437, 1992.
+
+**Dados originais:** 98 países sem petróleo, de 1960 a 1985.
+:::
+
+::: {.rodar-tudo}
+:::
+
+## A pergunta
+
+O modelo de Solow, dos cursos de Macroeconomia, faz duas previsões simples. Países que **investem mais** têm mais capital por trabalhador e são mais ricos. Países cuja **população cresce mais depressa** precisam repartir o capital entre mais gente e são mais pobres. No longo prazo,
+
+$$\ln y = a + \frac{\alpha}{1-\alpha} \ln s - \frac{\alpha}{1-\alpha} \ln (n + g + \delta) + u$$
+
+em que $y$ é o PIB por trabalhador, $s$ a taxa de investimento, $n$ o crescimento da população, $g + \delta$ o progresso técnico mais a depreciação (o artigo usa 0,05) e $\alpha$ a parcela do capital na renda, que nas contas nacionais fica perto de **um terço**.
+
+Por volta de 1990, muitos economistas davam esse modelo por superado, trocado pelas teorias de crescimento endógeno. Mankiw, Romer e Weil resolveram fazer o teste mais direto possível: rodar a regressão.
+
+> **O modelo de Solow explica por que uns países são ricos e outros pobres? Ou falta alguma coisa nele?**
+
+## Os dados
+
+```{webr}
+source("projetos/apoio.R")
+paises <- read.csv("projetos/mankiw_romer_weil.csv")
+subset(paises, pais %in% c("Brasil", "Argentina", "Coreia do Sul", "Estados Unidos", "Índia", "Nigéria"))
+summary(paises[, c("pib85", "investimento", "cresc_pop", "escola")])
+```
+
+| Variável | O que é | Unidade |
+|---|---|---|
+| `pib60`, `pib85` | PIB por adulto em idade de trabalhar, em 1960 e em 1985 | dólares internacionais de 1985 |
+| `investimento` | Investimento, média de 1960 a 1985 | % do PIB |
+| `cresc_pop` | Crescimento da população em idade de trabalhar | % ao ano |
+| `escola` | População em idade de trabalhar que está no ensino médio | % |
+| `ocde` | Membro da OCDE | 1 = sim |
+| `ly`, `ls`, `ln_pop`, `lh` | `ln` do PIB, do investimento, de $n + g + \delta$ e da escola (criados no próximo bloco) | |
+
+```{webr}
+library(ggplot2)
+paises <- transform(paises, ly = log(pib85), ls = log(investimento / 100),
+                    ln_pop = log(cresc_pop / 100 + 0.05), lh = log(escola / 100))
+ggplot(paises, aes(ls, ly)) +
+  geom_point(colour = azul, alpha = 0.6) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = verde) +
+  geom_text(data = subset(paises, pais %in% c("Brasil", "Estados Unidos", "Índia", "Japão", "Zaire")), aes(label = pais), vjust = -0.8) +
+  labs(x = "ln do investimento (fração do PIB)", y = "ln do PIB por trabalhador, 1985")
+```
+
+## A reprodução
+
+**Tabela I do artigo:** o modelo de Solow como está nos livros.
+
+```{webr}
+solow <- lm(ly ~ ls + ln_pop, data = paises)
+artigo1 <- publicado(coef = c("(Intercept)" = 5.48, ls = 1.42, ln_pop = -1.97), ep = c("(Intercept)" = 1.59, ls = 0.14, ln_pop = 0.56), n = 98)
+tabela("No artigo" = artigo1, "Aqui" = solow, casas = 2)
+summary(solow)$adj.r.squared          # R² ajustado. No artigo: 0,59
+```
+
+Pela teoria, os dois coeficientes têm o mesmo tamanho e sinais opostos. Impondo essa restrição, dá para calcular o $\alpha$ que os dados revelam.
+
+```{webr}
+solow_r <- lm(ly ~ I(ls - ln_pop), data = paises)
+anova(solow_r, solow)                       # H0: os coeficientes são iguais, com sinais opostos
+g <- unname(coef(solow_r)[2])
+c(alfa = g / (1 + g))                       # no artigo: 0,60
+```
+
+**Tabela II do artigo:** o modelo com capital humano, medido pela frequência ao ensino médio.
+
+```{webr}
+humano <- lm(ly ~ ls + ln_pop + lh, data = paises)
+artigo2 <- publicado(coef = c("(Intercept)" = 6.89, ls = 0.69, ln_pop = -1.73, lh = 0.66), ep = c("(Intercept)" = 1.17, ls = 0.13, ln_pop = 0.41, lh = 0.07), n = 98)
+tabela("No artigo" = artigo2, "Aqui" = humano, casas = 2)
+summary(humano)$adj.r.squared         # no artigo: 0,78
+humano_r <- lm(ly ~ I(ls - ln_pop) + I(lh - ln_pop), data = paises)
+b <- unname(coef(humano_r)[2:3])
+c(alfa = b[1] / (1 + sum(b)), beta = b[2] / (1 + sum(b)))      # no artigo: 0,31 e 0,28
+```
+
+As pequenas diferenças na segunda casa vêm do arredondamento dos dados publicados no apêndice do artigo.
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. Os sinais da Tabela I são os que o modelo de Solow prevê? Interprete o coeficiente do investimento como elasticidade.
+2. Que parte da diferença de renda entre os países o modelo de Solow explica? Isso o surpreende?
+3. O $\alpha$ estimado na Tabela I é compatível com a parcela de um terço das contas nacionais? O que esse número diz sobre o modelo?
+4. O que acontece com o coeficiente do investimento, com o R² e com o $\alpha$ quando o capital humano entra?
+5. Os dados aceitam a restrição de coeficientes iguais com sinais opostos?
+:::
+
+## 1ª apresentação: multicolinearidade
+
+```{webr}
+round(cor(paises[, c("ls", "ln_pop", "lh")]), 2)
+vif(solow)
+vif(humano)
+tabela("Sem escola" = solow, "Com escola" = humano, casas = 2)
+```
+
+A mesma regressão só com os 22 países da OCDE:
+
+```{webr}
+ricos <- subset(paises, ocde == 1)
+humano_ocde <- lm(ly ~ ls + ln_pop + lh, data = ricos)
+tabela("98 países" = humano, "OCDE" = humano_ocde, casas = 2)
+vif(humano_ocde)
+# quanto cada variável varia em cada amostra (desvio-padrão)
+round(rbind(todos = sapply(paises[, c("ls", "ln_pop", "lh")], sd), ocde = sapply(ricos[, c("ls", "ln_pop", "lh")], sd)), 2)
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. Países que investem mais também têm mais jovens na escola? Qual é a correlação? Ela é forte a ponto de os FIV acusarem multicolinearidade?
+2. Ao incluir a escola, o coeficiente do investimento caiu pela metade, mas o erro-padrão quase não mudou. Isso é sintoma de multicolinearidade? Se não for, é sintoma de quê?
+3. Na amostra da OCDE quase nada é significativo. Os FIV explicam isso? Compare o tamanho das amostras e o quanto as variáveis variam em cada uma.
+4. Que lição fica: erro-padrão alto é sempre multicolinearidade?
+:::
+
+## 2ª apresentação: heterocedasticidade e autocorrelação
+
+```{webr}
+paises$residuo <- resid(humano); paises$previsto <- fitted(humano)
+extremos <- paises[order(paises$residuo), c("pais", "continente", "pib85", "residuo")]
+rbind(head(extremos, 5), tail(extremos, 5))
+ggplot(paises, aes(previsto, residuo)) +
+  geom_hline(yintercept = 0, colour = "grey60") +
+  geom_point(colour = azul, alpha = 0.6) +
+  geom_text(data = subset(paises, abs(residuo) > 0.9 | pais == "Brasil"), aes(label = pais), vjust = -0.8, size = 3.5) +
+  labs(x = "valor previsto pelo modelo", y = "resíduo")
+```
+
+```{webr}
+library(lmtest); library(sandwich)
+bptest(solow); bptest(humano)                                       # Breusch-Pagan. H0: variância constante
+bptest(humano, ~ fitted(humano) + I(fitted(humano)^2))              # White, na forma reduzida
+tabela("MQO" = humano, "Robusto" = humano, ep = list("Robusto" = vcovHC(humano, type = "HC1")), casas = 2)
+shapiro.test(resid(humano))                                         # H0: os erros são normais
+```
+
+```{webr}
+# resíduo médio por continente, nos dois modelos
+round(cbind(sem_escola = tapply(resid(solow), paises$continente, mean),
+            com_escola = tapply(resid(humano), paises$continente, mean),
+            paises = table(paises$continente)), 2)
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. Qual é a decisão nos testes de Breusch-Pagan e de White, a 5%? Os erros-padrão robustos mudam alguma conclusão?
+2. Escolha dois países com resíduo muito alto ou muito baixo. O que o modelo está deixando de explicar neles? O Brasil é mais rico ou mais pobre do que o modelo prevê?
+3. Testar autocorrelação com Durbin-Watson faz sentido em dados de países num único ano? Por quê?
+4. Os resíduos médios por continente ficam perto de zero? O que um padrão regional nos resíduos revelaria sobre o modelo?
+:::
+
+## 3ª apresentação: especificação
+
+O viés de variável omitida tem fórmula. O coeficiente do investimento no modelo curto é o do modelo completo mais o efeito da escola vezes a relação entre investimento e escola.
+
+```{webr}
+auxiliar <- lm(lh ~ ls + ln_pop, data = paises)
+c(curto = unname(coef(solow)["ls"]),
+  completo = unname(coef(humano)["ls"]),
+  vies = unname(coef(humano)["lh"] * coef(auxiliar)["ls"]))
+```
+
+```{webr}
+resettest(solow, power = 2:3)        # H0: a forma funcional está correta
+resettest(humano, power = 2:3)
+```
+
+**Tabelas III e V do artigo:** os países pobres crescem mais depressa e alcançam os ricos?
+
+```{webr}
+paises$cresceu <- log(paises$pib85) - log(paises$pib60)
+paises$ly60 <- log(paises$pib60)
+simples <- lm(cresceu ~ ly60, data = paises)
+condicional <- lm(cresceu ~ ly60 + ls + ln_pop + lh, data = paises)
+artigo3 <- publicado(coef = c(ly60 = 0.094), ep = c(ly60 = 0.050), n = 98)
+artigo5 <- publicado(coef = c(ly60 = -0.289, ls = 0.524, ln_pop = -0.505, lh = 0.233), ep = c(ly60 = 0.062, ls = 0.087, ln_pop = 0.288, lh = 0.060), n = 98)
+tabela("Artigo III" = artigo3, "Aqui III" = simples, "Artigo V" = artigo5, "Aqui V" = condicional, so = c("ly60", "ls", "ln_pop", "lh"))
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. Some o coeficiente do modelo completo e o viés. Bate com o coeficiente do modelo curto? Explique o viés em palavras: por que omitir a escola infla o efeito do investimento?
+2. Qual é a decisão do teste RESET em cada modelo? O modelo com capital humano está livre de erro de especificação?
+3. Na coluna III, países mais pobres em 1960 cresceram mais? E na coluna V? Por que o sinal troca quando as outras variáveis entram?
+4. A frequência ao ensino médio é uma *proxy* do capital humano. O que ela deixa de fora?
+5. Investimento e escola podem ser consequência da riqueza, e não só causa. Que problema econométrico é esse, e que tipo de solução ele pede?
+:::
+
+## Referências
+
+DURLAUF, S. N.; JOHNSON, P. A. Multiple regimes and cross-country growth behaviour. *Journal of Applied Econometrics*, v. 10, n. 4, p. 365-384, 1995. Mostra que países pobres e ricos podem seguir modelos diferentes.
+
+Dados distribuídos no pacote `AER` do R (`GrowthDJ`). Nomes dos países conferidos com o apêndice do artigo.
+
+```{=html}
+<script src="projetos.js"></script>
+```

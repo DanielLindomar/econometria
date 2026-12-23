@@ -1,6 +1,6 @@
 ---
 title: "Aplicação 2 — Quanto rende uma máquina a mais? E um trabalhador a mais?"
-subtitle: "Econometria I · Unidade 2 — formas funcionais em uso"
+subtitle: "[Econometria I · Unidade 2 — formas funcionais em uso](econ1.html#unidade-2)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

@@ -1,0 +1,219 @@
+---
+title: "Projeto 7 — O que vende sorvete: o preço, a renda ou o calor?"
+subtitle: "[Econometria II · Projeto da disciplina](econ2.html#projeto)"
+author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
+webr:
+  packages:
+    - ggplot2
+    - lmtest
+    - sandwich
+    - prais
+  resources:
+    - projetos/sorvete.csv
+    - projetos/apoio.R
+number-sections: false
+engine: knitr
+---
+
+::: {.logo-topo}
+![](logo-unemat.png){width="110"}
+:::
+
+::: {.callout-note}
+## O artigo
+
+HILDRETH, C.; LU, J. Y. *Demand relations with autocorrelated disturbances*. East Lansing: Michigan State University, Agricultural Experiment Station, 1960. (Technical Bulletin, 276).
+
+**Dados originais:** consumo de sorvete em 30 períodos de quatro semanas, de março de 1951 a julho de 1953, nos Estados Unidos.
+:::
+
+::: {.rodar-tudo}
+:::
+
+## A pergunta
+
+Estimar uma curva de demanda é uma das tarefas mais antigas da econometria: quanto o consumo cai quando o preço sobe, e quanto aumenta quando a renda cresce. Com dados no tempo aparece uma dificuldade. O que não está no modelo num mês, como uma moda ou uma promoção, costuma continuar no mês seguinte. Os erros ficam **autocorrelacionados**, e as contas do MQO deixam de medir direito a incerteza.
+
+Clifford Hildreth e John Lu trabalhavam com demanda de alimentos e propuseram uma solução que leva o nome deles: testar muitos valores para a autocorrelação e ficar com o que deixa o menor resíduo. O exemplo mais famoso é o do sorvete.
+
+> **O consumo de sorvete depende do preço, da renda ou da temperatura?**
+
+## Os dados
+
+```{webr}
+source("projetos/apoio.R")
+sorvete <- read.csv("projetos/sorvete.csv")
+head(sorvete)
+summary(sorvete)
+```
+
+| Variável | O que é | Unidade |
+|---|---|---|
+| `periodo` | Período de quatro semanas | 1 a 30 |
+| `consumo` | Consumo de sorvete por pessoa | *pints* (0,47 litro) |
+| `preco` | Preço médio | dólares por *pint* |
+| `renda` | Renda semanal média das famílias | dólares |
+| `temperatura` | Temperatura média | graus Fahrenheit (50 °F = 10 °C; 70 °F = 21 °C) |
+
+```{webr}
+library(ggplot2)
+ggplot(sorvete, aes(periodo)) +
+  geom_line(aes(y = consumo, colour = "consumo")) +
+  geom_line(aes(y = temperatura / 150, colour = "temperatura (outra escala)"), linetype = 2) +
+  scale_colour_manual(values = c(azul, verde), name = NULL) +
+  labs(x = "período de quatro semanas", y = "consumo por pessoa")
+```
+
+## A reprodução
+
+Primeiro, o MQO.
+
+```{webr}
+mqo <- lm(consumo ~ preco + renda + temperatura, data = sorvete)
+summary(mqo)
+```
+
+```{webr}
+# elasticidades no ponto médio
+medias <- colMeans(sorvete)
+round(coef(mqo)[c("preco", "renda")] * medias[c("preco", "renda")] / medias["consumo"], 2)
+```
+
+Agora, o **método de Hildreth e Lu**. Supõe-se que o erro de um período carrega uma fração $\rho$ do anterior: $u_t = \rho\, u_{t-1} + \varepsilon_t$. Subtraindo de cada variável $\rho$ vezes o seu valor anterior, sobra só o erro novo. Como $\rho$ é desconhecido, testam-se todos.
+
+```{webr}
+n <- nrow(sorvete)
+transforma <- function(x, rho) x[-1] - rho * x[-n]
+regressao <- function(rho) lm(transforma(consumo, rho) ~ transforma(preco, rho) + transforma(renda, rho) + transforma(temperatura, rho), data = sorvete)
+candidatos <- seq(-0.9, 0.95, by = 0.05)
+sqr <- sapply(candidatos, function(r) sum(resid(regressao(r))^2))
+candidatos[which.min(sqr)]
+ggplot(data.frame(rho = candidatos, sqr = sqr), aes(rho, sqr)) +
+  geom_line(colour = azul) + geom_point(colour = azul) +
+  geom_vline(xintercept = candidatos[which.min(sqr)], colour = verde) +
+  labs(x = "valor testado para a autocorrelação", y = "soma dos quadrados dos resíduos")
+```
+
+```{webr}
+hildreth_lu <- regressao(0.40)
+organiza <- function(m) { b <- summary(m)$coefficients; rownames(b) <- c("(Intercept)", "preco", "renda", "temperatura"); round(b, 4) }
+organiza(mqo)
+organiza(hildreth_lu)
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. No MQO, quais variáveis são significativas a 5%? Os sinais são os que a teoria da demanda prevê?
+2. Interprete o coeficiente da temperatura e a elasticidade-preço.
+3. Que valor de $\rho$ o método escolheu? O que um $\rho$ positivo significa, em palavras?
+4. Compare o MQO com Hildreth-Lu. O que mudou mais: os coeficientes ou os erros-padrão? A renda continua significativa?
+:::
+
+## 1ª apresentação: multicolinearidade
+
+```{webr}
+round(cor(sorvete[, c("consumo", "preco", "renda", "temperatura")]), 2)
+vif(mqo)
+# quanto cada variável varia (desvio-padrão dividido pela média)
+round(sapply(sorvete[, c("preco", "renda", "temperatura")], function(x) sd(x) / mean(x)), 3)
+range(sorvete$preco)
+```
+
+O consumo parece subir de um ano para o outro. E se cada ano tiver o seu próprio nível?
+
+```{webr}
+sorvete$ano <- factor(c(rep(1951, 10), rep(1952, 13), rep(1953, 7)))
+aggregate(cbind(consumo, renda, preco) ~ ano, data = sorvete, FUN = mean)
+com_ano <- lm(consumo ~ preco + renda + temperatura + ano, data = sorvete)
+tabela("Sem ano" = mqo, "Com ano" = com_ano, casas = 4)
+vif(com_ano)
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. O preço não é significativo. A multicolinearidade explica? Olhe os FIV e o quanto o preço variou nesses dois anos.
+2. O que seria preciso ter nos dados para medir bem o efeito do preço?
+3. O que acontece com o coeficiente e com o FIV da renda quando os anos entram? Por quê?
+4. Dá para saber se foi a renda ou alguma outra coisa que mudou de um ano para o outro?
+:::
+
+## 2ª apresentação: heterocedasticidade e autocorrelação
+
+```{webr}
+sorvete$residuo <- resid(mqo)
+ggplot(sorvete, aes(periodo, residuo)) + geom_hline(yintercept = 0, colour = "grey60") +
+  geom_line(colour = azul) + geom_point(colour = azul) + labs(x = "período", y = "resíduo do MQO")
+```
+
+```{webr}
+library(lmtest); library(sandwich)
+dwtest(mqo)                       # Durbin-Watson. H0: sem autocorrelação de 1a ordem
+bgtest(mqo, order = 1)            # Breusch-Godfrey. H0: sem autocorrelação de 1a ordem
+bptest(mqo)                       # Breusch-Pagan. H0: variância constante
+```
+
+Outro caminho muito usado, o de **Prais e Winsten**, parte da mesma ideia, mas aproveita a primeira observação e busca o $\rho$ por aproximações sucessivas.
+
+```{webr}
+library(prais)
+pw <- suppressMessages(prais_winsten(consumo ~ preco + renda + temperatura, data = sorvete, index = "periodo"))
+round(tail(as.numeric(pw$rho), 1), 2)                # o ρ encontrado
+round(summary(pw)$coefficients, 4)
+```
+
+```{webr}
+# erros-padrão de Newey-West: o coeficiente do MQO, com a incerteza corrigida
+tabela("MQO" = mqo, "Newey-West" = mqo, ep = list("Newey-West" = NeweyWest(mqo, lag = 2, prewhite = FALSE)), casas = 4)
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. No gráfico dos resíduos, há sequências longas do mesmo lado do zero? Confirme com os testes.
+2. A variância do erro é constante?
+3. Hildreth-Lu e Prais-Winsten encontram valores de $\rho$ bem diferentes. Volte ao gráfico da soma dos quadrados: a curva tem um fundo bem marcado ou é quase plana? O que isso diz sobre a confiança em qualquer um dos dois?
+4. A renda é significativa no MQO, em Hildreth-Lu, em Prais-Winsten e com Newey-West? O que você concluiria sobre ela?
+5. Que resultado aparece em todos os métodos?
+:::
+
+## 3ª apresentação: especificação
+
+A autocorrelação pode ser um recado: falta alguma coisa no modelo. Num mês quente depois de um mês frio, as pessoas compram sorvete como num mês quente depois de outro quente?
+
+```{webr}
+sorvete$temp_anterior <- c(NA, sorvete$temperatura[-n])
+dinamico <- lm(consumo ~ preco + renda + temperatura + temp_anterior, data = sorvete)
+tabela("Estático" = mqo, "Dinâmico" = dinamico, casas = 4)
+dwtest(dinamico)
+bgtest(dinamico, order = 1)
+```
+
+```{webr}
+resettest(mqo, power = 2:3)            # H0: a forma funcional está correta
+resettest(dinamico, power = 2:3)
+em_log <- lm(log(consumo) ~ log(preco) + log(renda) + temperatura, data = sorvete)
+summary(em_log)
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. O que acontece com a autocorrelação quando a temperatura do período anterior entra? O Durbin-Watson e o Breusch-Godfrey concordam?
+2. O sinal da temperatura anterior é negativo. Que história explica isso?
+3. Então a autocorrelação do primeiro modelo era uma característica do erro ou um sintoma de variável omitida? O que isso muda na escolha entre corrigir o erro e corrigir o modelo?
+4. O que o RESET diz? O que mais você testaria: férias, trimestres, promoções?
+5. No modelo em `ln`, os coeficientes do preço e da renda são elasticidades. Interprete-os.
+6. Segundo a descrição desta base no *Data and Story Library*, o estudo original concluiu que só a temperatura tinha efeito significativo. Você chega à mesma conclusão?
+:::
+
+## Referências
+
+VERBEEK, M. *A guide to modern econometrics*. 4. ed. Chichester: Wiley, 2012. Capítulo 4. Usa o mesmo exemplo.
+
+Dados distribuídos no pacote `Ecdat` do R (`Icecream`).
+
+```{=html}
+<script src="projetos.js"></script>
+```

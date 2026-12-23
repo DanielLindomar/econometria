@@ -1,6 +1,6 @@
 ---
 title: "Laboratório 7 — Multicolinearidade"
-subtitle: "Econometria II · Unidade 4 — Diagnóstico de regressão I"
+subtitle: "[Econometria II · Unidade 4 — Diagnóstico de regressão I](econ2.html#unidade-4)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

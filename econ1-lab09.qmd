@@ -1,6 +1,6 @@
 ---
 title: "Laboratório 9 — Previsão econômica"
-subtitle: "Econometria I · Unidade 6 — Box-Jenkins e VAR"
+subtitle: "[Econometria I · Unidade 6 — Previsão econômica](econ1.html#unidade-6)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

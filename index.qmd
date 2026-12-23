@@ -1,190 +1,34 @@
 ---
-title: "Econometria Interativa"
-subtitle: "Laboratórios e cursos de R e de Python que rodam no seu navegador — UNEMAT, Campus de Sinop"
-toc: false
+pagetitle: "Início"
+description: "Videoaulas, leituras, laboratórios e questionários de Econometria I, Econometria II e Avaliação de Políticas, na ordem das unidades."
+lang: pt-BR
+format:
+  html:
+    theme: [cosmo, estilo-curso.scss]
+    css: paginas.css
+page-layout: custom
+body-classes: ep-pag
+title-block-style: none
+title-block-banner: false
+section-divs: false
 number-sections: false
+toc: false
 engine: knitr
 ---
 
-::: {.logo-topo}
-![](logo-unemat.png){width="110"}
-:::
+<!-- Página gerada por geradores/gera_paginas_site.py a partir de _catalogo.yml. Edite o catálogo, não este arquivo. -->
 
-Bem-vindo! Nesta página estão os **laboratórios interativos** de Econometria I e II, as **aplicações** por unidade e os **cursos de R e de Python**, que partem do zero. Em todas as páginas o código roda **no seu navegador** — nada precisa ser instalado.
-
-::: {.callout-tip}
-## Laboratórios e Aplicações — qual é a diferença
-
-Os **laboratórios** ensinam a ferramenta: como carregar dados, estimar, testar, interpretar cada saída.
-
-As **aplicações** usam a ferramenta para responder a uma pergunta de pesquisa. Cada uma parte de um artigo que marcou a literatura econômica e o reconstrói com dados simulados — o que permite, no fim da página, revelar os valores verdadeiros dos parâmetros e comparar com o que você estimou. É a única circunstância em que se pode verificar se o método acertou.
-:::
-
-## Econometria I — Laboratórios
-
-| # | Laboratório | Tema |
-|---|---|---|
-| 1 | [Explorando dados](econ1-lab01.qmd) | Primeiro contato com dados e correlação |
-| 2 | [Analisando e visualizando dados](econ1-lab02.qmd) | Gráficos e tabelas dinâmicas |
-| 3 | [Introdução à estatística](econ1-lab03.qmd) | Descritivas, intervalos e testes |
-| 4 | [Regressão linear](econ1-lab04.qmd) | Regressão simples e múltipla |
-| 5 | [Formas funcionais](econ1-lab05.qmd) | Log-linear, log-lin, lin-log |
-| 6 | [Variáveis qualitativas](econ1-lab06.qmd) | Dummies, sazonalidade e mudança estrutural |
-| 7 | [Séries temporais](econ1-lab07.qmd) | Decomposição, estacionariedade e cointegração |
-| 8 | [Modelos de volatilidade](econ1-lab08.qmd) | ARCH e GARCH |
-| 9 | [Previsão econômica](econ1-lab09.qmd) | Box-Jenkins e VAR |
-
-## Econometria II — Diagnóstico de regressão
-
-| # | Laboratório | Tema |
-|---|---|---|
-| 7 | [Multicolinearidade](econ2-lab07.qmd) | Detecção e correção |
-| 8 | [Heterocedasticidade e autocorrelação](econ2-lab08.qmd) | Testes e erros-padrão robustos |
-| 9 | [Especificação do modelo](econ2-lab09.qmd) | RESET, variáveis omitidas e proxies |
-| 10 | [Dados em painel](econ2-lab10.qmd) | MQO agrupado, primeiras diferenças, efeitos fixos e aleatórios, Hausman |
-
-## Aplicações — um artigo por unidade
-
-Cada aplicação replica a **ideia** de um artigo de referência com dados simulados. Estimação quase pronta; o trabalho é organizar e interpretar os resultados.
-
-### Econometria I
-
-| Unidade | Aplicação | Artigo de origem |
-|---|---|---|
-| 1 | [Quanto vale um ano a mais de estudo?](aplic-econ1-u1.qmd) | Mincer (1974) — equação de rendimentos |
-| 2 | [Quanto rende uma máquina a mais?](aplic-econ1-u2.qmd) | Cobb e Douglas (1928) — função de produção |
-| 3 | [O piso salarial destrói empregos?](aplic-econ1-u3.qmd) | Card e Krueger (1994) — salário mínimo |
-| 4 | [Uma regressão perfeita entre coisas sem relação](aplic-econ1-u4.qmd) | Granger e Newbold (1974) — regressão espúria |
-| 5 | [Por que o risco vem em ondas](aplic-econ1-u5.qmd) | Engle (1982) — modelos ARCH |
-| 6 | [O modelo que ajusta melhor prevê pior](aplic-econ1-u6.qmd) | Makridakis e Hibon (2000) — competição M3 |
-
-### Econometria II
-
-| Tema | Aplicação | Artigo de origem |
-|---|---|---|
-| Multicolinearidade | [O modelo é ótimo, mas nenhuma variável presta](aplic-econ2-u1.qmd) | Farrar e Glauber (1967) |
-| Heterocedasticidade | [O coeficiente está certo, o erro-padrão está errado](aplic-econ2-u2.qmd) | White (1980) |
-| Especificação | [A reta que recomendaria adubar até a falência](aplic-econ2-u3.qmd) | Ramsey (1969) — teste RESET |
-| Dados em painel | [O viés do bom gestor](aplic-econ2-u4.qmd) | Mundlak (1961) — efeitos fixos |
-
-## Teoria — as propriedades do estimador de MQO
-
-Por que o método dos mínimos quadrados é o que se usa? A resposta são três teoremas, cada um com hipóteses explícitas — e cada página traz a demonstração em notação matricial **e** um experimento que você roda no navegador para ver a propriedade acontecer, ou falhar quando a hipótese é violada. A última página estende os resultados aos estimadores de dados em painel.
-
-| Página | O que demonstra | Hipóteses necessárias |
-|---|---|---|
-| [O modelo e as hipóteses](teoria-modelo.qmd) | Notação matricial, o estimador e as cinco hipóteses | — |
-| [Não-tendenciosidade](teoria-nao-viesado.qmd) | $E(\hat{\beta}) = \beta$ | H1, H2, H3 |
-| [Consistência](teoria-consistencia.qmd) | $\operatorname{plim} \hat{\beta} = \beta$ | H1, H2 + ortogonalidade |
-| [Eficiência (Gauss-Markov)](teoria-eficiencia.qmd) | O MQO tem a menor variância entre os lineares não-viesados | H1 a H4 |
-| [Estimadores de painel](teoria-painel.qmd) | Por que a transformação within elimina o efeito individual; quando efeitos aleatórios é melhor; o que o Hausman testa | exogeneidade estrita de $u$ |
-
-## Projetos — Econometria II
-
-Onze casos para o **projeto avaliado** da disciplina. Você escolhe um e o apresenta **três vezes** ao longo do semestre, acrescentando a cada apresentação a camada estudada em aula: multicolinearidade, depois heterocedasticidade e autocorrelação, e por fim especificação — ou, no caso 11, dados em painel.
-
-::: {.callout-important}
-## Estas páginas não interpretam os resultados
-
-Diferentemente dos laboratórios e das aplicações, aqui o código está pronto **e a leitura é sua**. Cada etapa termina com uma lista de perguntas — respondê-las é o trabalho avaliado.
-:::
-
-| # | Projeto | Dados | Diagnóstico em destaque |
-|---|---|---|---|
-| 1 | [Preço da terra em Mato Grosso](proj-econ2-terras.qmd) | 220 imóveis rurais | Multicolinearidade e forma funcional |
-| 2 | [Gasto municipal em saúde](proj-econ2-saude.qmd) | 141 municípios | Multicolinearidade severa |
-| 3 | [Desempenho escolar (IDEB)](proj-econ2-ideb.qmd) | 260 escolas | Heterocedasticidade |
-| 4 | [Custo de produção da soja](proj-econ2-custo-soja.qmd) | 195 propriedades | Heterocedasticidade e variável irrelevante |
-| 5 | [Preço de imóveis em Sinop](proj-econ2-imoveis.qmd) | 240 imóveis urbanos | Especificação e forma funcional |
-| 6 | [Demanda industrial por energia](proj-econ2-energia.qmd) | 180 meses | Autocorrelação |
-| 7 | [Repasse cambial para alimentos](proj-econ2-repasse.qmd) | 168 meses | Autocorrelação e defasagens |
-| 8 | [Exportações de soja](proj-econ2-exportacoes.qmd) | 156 meses | Autocorrelação e sazonalidade |
-| 9 | [Crédito rural e juros](proj-econ2-credito.qmd) | 200 meses | Quebra estrutural |
-| 10 | [Arrecadação de ICMS](proj-econ2-icms.qmd) | 192 meses | Multicolinearidade e previsão |
-| 11 | [Crédito rural e produtividade da soja](proj-econ2-painel.qmd) | 120 municípios × 8 safras | Dados em painel: efeitos fixos, aleatórios e Hausman |
-
-Os casos 1 a 5 são de **corte transversal**, os casos 6 a 10, de **série temporal**, e o caso 11 é um **painel** (municípios acompanhados ao longo dos anos) — a escolha determina quais diagnósticos fazem sentido no seu trabalho.
-
-## Curso de R
-
-**No seu computador:** [Instalar o R e o RStudio](r-instalar.qmd), com um vídeo de um minuto e meio e o passo a passo.
-
-### Parte 1 — Fundamentos
-
-Para quem **nunca programou**. Dez aulas que partem da primeira conta e chegam à primeira regressão, com uma base de dados própria do curso: uma pesquisa simulada com 600 trabalhadores de Mato Grosso.
-
-| # | Aula | O que você aprende |
-|---|---|---|
-| 1 | [Primeiros passos](r-fund01.qmd) | Contas, objetos, funções e como ler mensagens de erro |
-| 2 | [Vetores e tipos de dados](r-fund02.qmd) | Vetores, condições, valores ausentes, listas e matrizes |
-| 3 | [Tabelas de dados](r-fund03.qmd) | Montar e importar tabelas, inspecionar a base, pacotes, exportar |
-| 4 | [Transformar dados I](r-fund04.qmd) | Pipe, selecionar, filtrar, ordenar e criar variáveis |
-| 5 | [Transformar dados II](r-fund05.qmd) | Resumos por grupo, junção de tabelas, formato longo e largo |
-| 6 | [Gráficos](r-fund06.qmd) | Dispersão, histograma, boxplot, barras e linha com o ggplot2 |
-| 7 | [Estatística descritiva](r-fund07.qmd) | Posição, dispersão, tabelas, correlação e teste t |
-| 8 | [Textos, datas e séries mensais](r-fund08.qmd) | Limpeza de textos, datas, variações percentuais e médias anuais |
-| 9 | [Programação básica](r-fund09.qmd) | Condições, repetições, funções próprias e simulação |
-| 10 | [Projeto guiado](r-fund10.qmd) | Da base bruta à primeira regressão; o R no seu computador |
-
-### Parte 2 — Econometria no R
-
-Da estrutura dos dados ao machine learning, com os métodos das disciplinas de Econometria. Estas aulas eram as Aulas 2 a 11 do antigo Curso de R (Unidade 7 de Econometria I): o conteúdo é o mesmo, a numeração mudou e os endereços antigos levam às páginas novas. A antiga [Aula 1 — Introdução ao R](r-aula01.qmd), substituída pela Parte 1, continua disponível.
-
-| # | Aula | Tema |
-|---|---|---|
-| 11 | [Estrutura dos dados](r-econ11.qmd) | Corte transversal, série de tempo e painel |
-| 12 | [Regressão linear simples](r-econ12.qmd) | Estimação, leitura da saída e previsão |
-| 13 | [Regressão múltipla](r-econ13.qmd) | Ceteris paribus, teste F parcial e restrições lineares |
-| 14 | [Formas funcionais](r-econ14.qmd) | Equação minceriana, termos quadráticos e modelo de crescimento |
-| 15 | [Variáveis qualitativas](r-econ15.qmd) | Dummies, categorias de referência e interações |
-| 16 | [Heterocedasticidade](r-econ16.qmd) | Diagnóstico, erros-padrão robustos e mínimos quadrados ponderados |
-| 17 | [Autocorrelação](r-econ17.qmd) | Durbin-Watson, Breusch-Godfrey e correções |
-| 18 | [Especificação da regressão](r-econ18.qmd) | Variável omitida, teste RESET e variáveis proxy |
-| 19 | [Análise de séries de tempo](r-econ19.qmd) | Raiz unitária, ARIMA, VAR e causalidade de Granger |
-| 20 | [Machine Learning no R](r-econ20.qmd) | Treino e teste, LASSO e random forest |
-
-## Curso de Python
-
-**No seu computador:** [Instalar o Python e o JupyterLab](py-instalar.qmd), com um vídeo de um minuto e meio e o passo a passo.
-
-### Parte 1 — Fundamentos
-
-O mesmo curso, aula por aula, em Python. Os dados, os exemplos e os exercícios são os mesmos da versão em R, e cada página traz o link para a aula correspondente na outra linguagem.
-
-| # | Aula | O que você aprende |
-|---|---|---|
-| 1 | [Primeiros passos](py-fund01.qmd) | Contas, variáveis, funções e como ler mensagens de erro |
-| 2 | [Séries e tipos de dados](py-fund02.qmd) | Séries do pandas, condições, valores ausentes, dicionários e arrays |
-| 3 | [Tabelas de dados](py-fund03.qmd) | Montar e importar tabelas, inspecionar a base, bibliotecas, exportar |
-| 4 | [Transformar dados I](py-fund04.qmd) | Selecionar, filtrar, ordenar, encadear métodos e criar colunas |
-| 5 | [Transformar dados II](py-fund05.qmd) | Resumos por grupo, junção de tabelas, formato longo e largo |
-| 6 | [Gráficos](py-fund06.qmd) | Dispersão, histograma, boxplot, barras e linha com o Matplotlib |
-| 7 | [Estatística descritiva](py-fund07.qmd) | Posição, dispersão, tabelas, correlação e teste t |
-| 8 | [Textos, datas e séries mensais](py-fund08.qmd) | Limpeza de textos, datas, variações percentuais e médias anuais |
-| 9 | [Programação básica](py-fund09.qmd) | Condições, repetições, funções próprias e simulação |
-| 10 | [Projeto guiado](py-fund10.qmd) | Da base bruta à primeira regressão; o Python no seu computador |
-
-### Parte 2 — Econometria no Python
-
-As mesmas dez aulas de econometria, com as bibliotecas statsmodels e scikit-learn.
-
-| # | Aula | Tema |
-|---|---|---|
-| 11 | [Estrutura dos dados](py-econ11.qmd) | Corte transversal, série de tempo e painel |
-| 12 | [Regressão linear simples](py-econ12.qmd) | Estimação, leitura da saída e previsão |
-| 13 | [Regressão múltipla](py-econ13.qmd) | Ceteris paribus, teste F parcial e restrições lineares |
-| 14 | [Formas funcionais](py-econ14.qmd) | Equação minceriana, termos quadráticos e modelo de crescimento |
-| 15 | [Variáveis qualitativas](py-econ15.qmd) | Dummies, categorias de referência e interações |
-| 16 | [Heterocedasticidade](py-econ16.qmd) | Diagnóstico, erros-padrão robustos e mínimos quadrados ponderados |
-| 17 | [Autocorrelação](py-econ17.qmd) | Durbin-Watson, Breusch-Godfrey e correções |
-| 18 | [Especificação da regressão](py-econ18.qmd) | Variável omitida, teste RESET e variáveis proxy |
-| 19 | [Análise de séries de tempo](py-econ19.qmd) | Raiz unitária, ARIMA, VAR e causalidade de Granger |
-| 20 | [Machine Learning no Python](py-econ20.qmd) | Treino e teste, LASSO e random forest |
-
-::: {.callout-note}
-## Como usar
-
-Cada página tem blocos de código com o botão **Run Code**. Rode os blocos **na ordem**: os primeiros carregam os dados usados pelos seguintes. Exercícios têm **Dica** e **Solução** — tente antes de abrir a solução.
-:::
-
-<!-- cursos de R e de Python (Partes 1 e 2): atualizado em 24/11/2026; paginas de instalacao com video: 25/11/2026 -->
+```{=html}
+<div class="ep" role="main">
+<a id="quarto-document-content" tabindex="-1"></a>
+<div class="capa"><div class="larg"><div class="capa-topo"><div><h1>Escolha a sua disciplina</h1><p>Videoaulas, leituras, laboratórios e questionários, na ordem das unidades.</p></div><div class="brasao"><img alt="UNEMAT" src="logo-unemat.png" width="104"></div></div><div class="portas entrada"><a class="porta" href="econ1.html"><svg class="grafico" viewBox="0 0 320 188" aria-hidden="true" focusable="false"><path class="eixo" d="M14 20V162H306"/><text x="14" y="13">limonadas vendidas</text><text x="306" y="178" text-anchor="end">temperatura do dia</text><path class="pts" d="M28.3 148.5h0M49.3 138.3h0M59.7 135.0h0M64.7 138.3h0M69.6 131.6h0M70.7 128.2h0M75.7 131.6h0M76.8 128.2h0M77.9 124.8h0M77.9 135.0h0M79.0 131.6h0M79.6 128.2h0M80.7 124.8h0M81.8 131.6h0M82.9 128.2h0M84.5 121.4h0M87.8 121.4h0M88.9 128.2h0M90.0 124.8h0M90.6 121.4h0M91.7 118.0h0M92.8 124.8h0M95.0 118.0h0M97.2 121.4h0M97.7 118.0h0M98.8 114.7h0M98.8 124.8h0M103.3 121.4h0M106.0 111.3h0M106.0 121.4h0M107.1 118.0h0M108.2 114.7h0M108.8 111.3h0M111.0 114.7h0M112.1 111.3h0M112.6 107.9h0M113.2 118.0h0M114.3 114.7h0M114.8 111.3h0M115.9 107.9h0M117.0 114.7h0M119.2 107.9h0M119.8 104.5h0M120.3 114.7h0M120.9 111.3h0M123.1 104.5h0M124.2 111.3h0M125.8 104.5h0M126.9 101.1h0M128.0 107.9h0M131.4 107.9h0M131.9 104.5h0M134.1 97.8h0M134.1 107.9h0M135.2 104.5h0M136.3 101.1h0M139.1 101.1h0M140.2 97.8h0M141.3 94.4h0M141.3 104.5h0M142.4 101.1h0M142.9 97.8h0M144.0 94.4h0M146.2 97.8h0M147.3 94.4h0M147.9 91.0h0M149.5 97.8h0M151.2 91.0h0M152.3 97.8h0M153.4 94.4h0M153.9 91.0h0M155.0 87.6h0M155.6 97.8h0M156.1 94.4h0M157.2 91.0h0M158.3 87.6h0M159.4 94.4h0M160.6 91.0h0M161.1 87.6h0M162.2 84.2h0M162.2 94.4h0M163.3 91.0h0M164.4 87.6h0M165.0 84.2h0M166.6 91.0h0M167.2 87.6h0M168.3 84.2h0M169.4 80.9h0M169.4 91.0h0M170.5 87.6h0M171.6 84.2h0M172.1 80.9h0M173.2 87.6h0M174.3 84.2h0M175.4 80.9h0M176.0 77.5h0M176.5 87.6h0M177.6 84.2h0M178.2 80.9h0M179.3 77.5h0M180.4 84.2h0M181.5 80.9h0M183.1 74.1h0M183.7 84.2h0M184.2 80.9h0M186.4 74.1h0M187.5 80.9h0M188.6 77.5h0M189.2 74.1h0M190.3 70.7h0M190.9 80.9h0M191.4 77.5h0M192.5 74.1h0M193.6 70.7h0M194.7 77.5h0M195.3 74.1h0M196.4 70.7h0M197.5 67.3h0M198.6 74.1h0M199.7 70.7h0M200.2 67.3h0M201.9 74.1h0M202.4 70.7h0M203.5 67.3h0M204.6 64.0h0M204.6 74.1h0M207.4 64.0h0M209.6 67.3h0M210.7 64.0h0M211.8 70.7h0M212.9 67.3h0M213.4 64.0h0M214.5 60.6h0M215.6 67.3h0M216.7 64.0h0M217.3 60.6h0M219.0 67.3h0M219.5 64.0h0M220.6 60.6h0M221.7 57.2h0M222.8 64.0h0M223.9 60.6h0M224.5 57.2h0M225.6 53.8h0M225.6 64.0h0M226.7 60.6h0M227.8 57.2h0M228.3 53.8h0M230.0 60.6h0M231.6 53.8h0M234.9 53.8h0M236.6 57.2h0M237.7 53.8h0M238.8 50.4h0M239.9 57.2h0M241.5 50.4h0M242.6 47.0h0M243.7 53.8h0M247.0 53.8h0M247.6 50.4h0M249.8 43.7h0M254.8 47.0h0M255.9 43.7h0M258.6 43.7h0M259.7 40.3h0M263.0 40.3h0M263.6 36.9h0M266.9 36.9h0M268.0 43.7h0M270.7 33.5h0M281.8 26.8h0M282.3 36.9h0M286.2 33.5h0M287.3 30.1h0M296.1 30.1h0M297.2 26.8h0" style="stroke-width:3.4"/><g class="modelo"><path class="aj" d="M28.3 151.5L297.2 26.4"/></g></svg><span class="porta-nome">Econometria I</span><span class="porta-texto">Da planilha à primeira regressão. Depois, séries temporais, volatilidade e previsão.</span><span class="porta-botao">Entrar na disciplina</span></a><a class="porta" href="econ2.html"><svg class="grafico" viewBox="0 0 320 188" aria-hidden="true" focusable="false"><path class="eixo" d="M14 20V162H306"/><text x="14" y="13">resíduo</text><text x="306" y="178" text-anchor="end">salário previsto</text><path class="eixo" d="M14 91.0H306"/><path class="pts" d="M31.9 77.1h0M43.6 87.1h0M55.8 74.9h0M56.2 86.9h0M60.4 76.0h0M61.4 76.2h0M63.9 92.7h0M67.7 94.6h0M67.9 89.4h0M68.3 71.8h0M70.1 95.8h0M70.7 84.1h0M77.2 94.4h0M77.2 95.9h0M77.2 96.0h0M77.2 103.3h0M77.6 88.6h0M79.8 93.3h0M86.9 87.6h0M87.3 92.2h0M89.3 92.6h0M90.1 88.3h0M92.2 77.0h0M92.6 30.1h0M92.6 92.2h0M94.0 100.3h0M94.4 87.7h0M96.4 92.7h0M96.4 95.0h0M96.4 95.6h0M96.4 97.1h0M96.4 98.1h0M96.4 98.6h0M96.4 99.3h0M96.4 100.8h0M96.8 100.5h0M98.8 96.2h0M98.8 97.6h0M98.8 97.9h0M98.8 99.1h0M98.8 99.6h0M101.3 65.1h0M101.3 87.5h0M101.3 90.8h0M101.3 93.7h0M101.3 96.2h0M101.3 96.7h0M101.3 97.4h0M101.3 98.9h0M101.3 99.7h0M101.3 100.8h0M103.7 76.0h0M103.7 84.4h0M103.7 85.4h0M103.7 88.3h0M103.7 89.1h0M103.7 91.3h0M103.7 97.1h0M103.7 97.2h0M103.7 100.2h0M103.7 101.7h0M103.7 104.6h0M103.9 95.0h0M104.3 94.1h0M106.1 63.7h0M106.1 91.8h0M106.1 94.2h0M106.1 94.4h0M106.1 97.8h0M106.1 100.0h0M106.1 102.0h0M106.1 102.9h0M108.5 42.1h0M108.5 62.8h0M108.5 73.3h0M108.5 83.5h0M108.5 90.1h0M108.5 92.4h0M108.5 93.2h0M108.5 95.3h0M108.5 98.0h0M108.5 98.3h0M108.5 99.8h0M108.5 100.5h0M108.5 101.2h0M108.5 102.9h0M111.0 73.8h0M111.0 79.8h0M111.0 85.5h0M111.0 89.9h0M111.0 95.8h0M111.0 100.0h0M111.0 101.8h0M111.0 103.7h0M111.6 90.8h0M112.0 79.8h0M113.4 96.4h0M114.0 96.6h0M115.8 71.0h0M115.8 79.2h0M115.8 84.3h0M115.8 88.0h0M115.8 91.0h0M115.8 93.9h0M115.8 102.1h0M115.8 105.0h0M115.8 111.5h0M118.2 81.2h0M118.2 85.6h0M118.2 90.8h0M118.2 93.6h0M118.2 97.6h0M118.2 103.4h0M118.7 103.4h0M118.9 99.0h0M120.7 59.5h0M120.7 86.2h0M120.7 88.3h0M120.7 88.8h0M120.7 96.5h0M120.7 101.5h0M120.9 106.1h0M123.1 71.8h0M123.1 87.5h0M123.1 91.6h0M123.1 95.5h0M123.1 96.5h0M123.1 98.8h0M123.1 104.4h0M123.1 106.6h0M123.1 112.9h0M125.5 67.5h0M125.5 81.3h0M125.5 82.8h0M125.5 86.2h0M125.5 90.4h0M125.5 91.3h0M125.5 95.3h0M125.5 95.5h0M125.5 95.8h0M125.5 96.1h0M125.5 99.0h0M125.5 102.0h0M125.5 103.9h0M125.5 104.9h0M125.7 100.5h0M125.7 101.9h0M125.9 81.4h0M125.9 97.9h0M127.9 63.4h0M127.9 64.1h0M127.9 68.5h0M127.9 79.6h0M127.9 86.1h0M127.9 89.8h0M127.9 90.7h0M127.9 94.7h0M127.9 95.9h0M128.2 99.8h0M130.4 61.0h0M130.4 73.8h0M130.4 76.4h0M130.4 81.0h0M130.4 87.5h0M130.4 92.3h0M130.4 94.2h0M130.4 94.6h0M130.4 96.4h0M130.4 102.0h0M132.8 45.9h0M132.8 61.6h0M132.8 65.8h0M132.8 69.5h0M132.8 78.6h0M132.8 87.3h0M132.8 91.8h0M132.8 99.1h0M132.8 100.0h0M132.8 100.6h0M132.8 102.8h0M132.8 103.6h0M132.8 106.5h0M132.8 108.0h0M133.2 91.8h0M135.2 56.8h0M135.2 77.9h0M135.2 86.3h0M135.2 89.3h0M135.2 89.5h0M135.2 93.2h0M135.2 94.2h0M135.2 96.0h0M135.2 96.1h0M135.2 101.9h0M135.2 104.1h0M137.2 98.6h0M137.7 68.5h0M137.7 69.1h0M137.7 69.8h0M137.7 73.3h0M137.7 79.8h0M137.7 81.0h0M137.7 81.3h0M137.7 94.3h0M137.7 95.7h0M137.7 100.6h0M137.7 106.3h0M137.7 109.5h0M137.9 92.8h0M138.1 86.9h0M139.7 91.5h0M139.7 111.4h0M140.1 81.5h0M140.1 87.4h0M140.1 88.3h0M140.1 90.4h0M140.1 93.3h0M140.1 94.1h0M140.1 94.7h0M140.1 96.3h0M140.1 102.5h0M140.1 105.2h0M140.5 108.8h0M140.5 120.5h0M142.1 99.7h0M142.1 102.2h0M142.5 30.3h0M142.5 38.1h0M142.5 64.3h0M142.5 79.3h0M142.5 82.9h0M142.5 89.3h0M142.5 95.9h0M142.5 99.8h0M142.5 102.0h0M142.5 108.6h0M142.7 103.0h0M144.5 104.6h0M144.9 67.8h0M144.9 69.4h0M144.9 85.5h0M144.9 87.9h0M144.9 91.4h0M144.9 92.4h0M144.9 95.0h0M144.9 96.6h0M144.9 98.3h0M144.9 100.9h0M144.9 101.2h0M144.9 105.2h0M144.9 110.6h0M145.4 103.3h0M147.0 97.8h0M147.0 99.3h0M147.4 67.5h0M147.4 71.2h0M147.4 77.2h0M147.4 81.9h0M147.4 99.5h0M147.4 104.5h0M147.4 106.0h0M147.4 107.5h0M147.4 108.2h0M149.4 92.4h0M149.8 71.8h0M149.8 79.6h0M149.8 83.4h0M149.8 83.6h0M149.8 89.1h0M149.8 92.5h0M149.8 95.3h0M149.8 98.4h0M149.8 100.1h0M149.8 108.7h0M149.8 112.1h0M149.8 116.4h0M151.8 90.0h0M151.8 109.6h0M152.2 51.6h0M152.2 90.0h0M152.2 96.0h0M152.2 97.5h0M152.2 98.9h0M152.2 104.8h0M152.2 110.8h0M152.4 90.1h0M154.6 99.4h0M154.6 100.9h0M154.6 105.4h0M154.6 109.8h0M154.9 102.6h0M156.7 93.1h0M156.7 95.6h0M156.7 107.0h0M157.1 71.1h0M157.1 75.3h0M157.1 89.6h0M157.1 90.5h0M157.1 92.5h0M157.1 94.1h0M157.1 100.0h0M159.1 70.4h0M159.5 76.1h0M159.5 84.4h0M159.5 87.1h0M159.5 94.6h0M159.5 98.9h0M159.5 101.8h0M159.5 106.4h0M159.5 113.8h0M161.9 74.4h0M161.9 78.3h0M161.9 80.3h0M161.9 90.5h0M161.9 92.2h0M161.9 100.3h0M161.9 108.4h0M163.9 103.0h0M163.9 107.4h0M163.9 114.8h0M164.4 83.8h0M164.4 89.7h0M164.4 91.2h0M164.4 94.2h0M164.4 100.6h0M164.4 101.6h0M164.4 113.4h0M166.4 84.3h0M166.8 73.2h0M166.8 81.8h0M166.8 87.3h0M166.8 89.8h0M166.8 93.2h0M166.8 98.8h0M166.8 101.4h0M166.8 111.6h0M167.0 84.4h0M169.2 35.0h0M169.2 69.5h0M169.2 99.7h0M169.2 102.6h0M169.2 111.8h0M170.8 93.4h0M170.8 110.1h0M171.2 58.7h0M171.2 94.2h0M171.6 85.4h0M171.6 99.3h0M171.6 102.9h0M171.6 104.8h0M171.6 114.0h0M173.2 106.5h0M173.2 110.9h0M173.2 111.2h0M173.2 115.6h0M173.2 119.6h0M173.7 82.9h0M173.7 91.8h0M173.7 125.8h0M174.1 53.9h0M174.1 59.3h0M174.1 87.4h0M174.1 91.8h0M174.1 103.3h0M174.1 107.1h0M175.7 100.7h0M175.7 112.9h0M176.5 82.5h0M176.5 86.5h0M176.5 108.6h0M176.5 110.1h0M176.5 113.0h0M178.1 110.5h0M178.9 87.0h0M178.9 97.2h0M178.9 98.8h0M178.9 113.6h0M178.9 115.1h0M178.9 116.6h0M180.5 76.7h0M180.5 91.9h0M180.5 98.4h0M180.5 105.1h0M180.5 109.5h0M180.5 110.8h0M180.9 39.4h0M180.9 46.5h0M180.9 110.9h0M181.3 92.0h0M181.3 97.1h0M181.3 108.2h0M182.9 96.4h0M182.9 103.8h0M182.9 116.7h0M183.8 88.0h0M183.8 114.7h0M183.8 116.1h0M183.8 119.8h0M185.4 118.0h0M186.2 54.3h0M186.2 71.3h0M186.2 80.4h0M186.2 82.7h0M186.2 83.2h0M186.2 85.6h0M186.2 93.2h0M186.2 118.2h0M187.8 34.7h0M187.8 80.2h0M187.8 108.2h0M188.6 103.7h0M188.6 112.8h0M188.6 117.4h0M190.2 85.5h0M190.2 89.4h0M190.2 92.7h0M190.2 104.9h0M190.2 117.6h0M190.6 81.3h0M190.6 108.3h0M191.1 68.4h0M191.1 84.2h0M191.1 93.3h0M191.1 98.1h0M191.1 114.3h0M191.1 119.4h0M192.7 71.8h0M192.7 72.2h0M192.7 80.3h0M192.7 81.1h0M192.7 90.1h0M192.7 91.7h0M192.7 93.7h0M192.7 98.2h0M192.7 98.3h0M193.1 72.3h0M193.1 101.9h0M193.1 108.2h0M193.5 99.0h0M193.5 104.9h0M193.5 113.8h0M195.1 49.5h0M195.1 100.1h0M195.1 109.3h0M195.5 63.8h0M195.5 78.8h0M195.5 83.8h0M195.5 87.6h0M195.5 114.4h0M195.9 96.6h0M195.9 104.5h0M197.5 71.4h0M197.5 80.1h0M197.5 93.7h0M197.5 102.9h0M197.5 114.7h0M197.9 61.5h0M197.9 95.0h0M197.9 97.6h0M197.9 103.0h0M198.3 61.6h0M198.3 85.8h0M199.9 41.1h0M199.9 72.0h0M199.9 87.1h0M199.9 88.6h0M199.9 124.6h0M200.8 88.8h0M200.8 92.2h0M200.8 97.7h0M200.8 117.6h0M202.4 59.7h0M202.4 90.0h0M202.4 110.9h0M202.4 116.3h0M203.2 113.9h0M204.8 68.7h0M204.8 69.7h0M204.8 74.6h0M204.8 80.1h0M204.8 87.2h0M205.2 63.1h0M205.2 100.1h0M205.2 112.2h0M205.6 117.9h0M207.2 55.6h0M207.2 71.8h0M207.2 102.0h0M207.2 116.8h0M207.2 124.4h0M207.6 53.7h0M208.0 40.1h0M208.0 84.5h0M209.2 101.0h0M209.6 33.4h0M209.6 125.5h0M210.1 84.4h0M210.1 108.6h0M212.1 97.9h0M212.1 123.6h0M214.5 102.7h0M214.5 122.1h0M216.5 104.1h0M216.9 66.4h0M216.9 77.1h0M216.9 102.7h0M218.9 88.9h0M219.4 100.7h0M221.8 50.2h0M221.8 113.3h0M221.8 125.9h0M224.2 81.3h0M224.2 106.5h0M224.2 122.7h0M224.2 126.4h0M226.2 95.4h0M226.2 128.9h0M226.6 61.3h0M226.6 98.9h0M226.6 103.4h0M231.1 89.5h0M231.1 90.2h0M231.1 115.0h0M231.5 61.5h0M231.5 93.0h0M231.5 104.9h0M231.5 120.6h0M233.9 115.9h0M235.9 64.1h0M236.3 44.3h0M236.3 61.4h0M238.8 70.8h0M238.8 78.9h0M238.8 87.5h0M240.8 46.6h0M240.8 121.2h0M241.2 69.1h0M241.2 110.9h0M243.6 88.0h0M243.6 95.2h0M245.6 55.3h0M245.6 83.3h0M245.6 90.7h0M245.6 116.0h0M246.1 32.2h0M246.1 66.3h0M248.1 20.0h0M250.5 87.3h0M250.9 74.7h0M250.9 94.7h0M252.9 33.7h0M257.4 82.7h0M257.8 97.4h0M258.2 77.5h0M260.2 89.3h0M260.2 106.4h0M260.6 89.4h0M260.6 98.0h0M262.2 46.1h0M262.6 60.1h0M262.6 61.1h0M262.6 98.4h0M264.6 78.9h0M265.5 57.8h0M267.5 47.2h0M267.5 79.6h0M267.9 79.9h0M269.5 122.7h0M269.9 82.9h0M272.3 95.2h0M272.3 122.7h0M272.8 84.6h0M274.8 61.3h0M274.8 95.4h0M274.8 96.5h0M274.8 97.6h0M275.2 101.2h0M276.8 95.8h0M279.2 55.8h0M279.2 104.8h0M281.6 86.8h0M282.1 129.2h0M284.1 131.0h0M286.5 110.4h0M286.9 120.7h0M288.9 66.6h0M288.9 87.0h0M291.8 97.0h0M294.2 112.1h0M296.2 50.9h0M296.2 53.5h0M296.6 130.4h0M298.6 48.4h0" style="stroke-width:3.2"/><g class="modelo"><path class="aj" d="M23.5 81.5L296.5 30.8M23.5 100.5L296.5 151.2"/></g></svg><span class="porta-nome">Econometria II</span><span class="porta-texto">Como saber se uma regressão merece confiança, e o que fazer quando ela não merece.</span><span class="porta-botao">Entrar na disciplina</span></a><a class="porta" href="app.html"><svg class="grafico" viewBox="0 0 320 188" aria-hidden="true" focusable="false"><path class="eixo" d="M14 20V162H306"/><text x="14" y="13">emprego por loja</text><text x="48" y="178" text-anchor="middle">antes</text><text x="210" y="178" text-anchor="middle">depois</text><path class="ln" d="M48 37.2L210 72.5"/><path class="ln" d="M48 107.9L210 101.4"/><path class="cf" d="M48 107.9L210 143.2"/><circle class="no" cx="48" cy="37.2" r="3.6"/><circle class="no" cx="210" cy="72.5" r="3.6"/><circle class="no" cx="48" cy="107.9" r="3.6"/><circle class="no" cx="210" cy="101.4" r="3.6"/><g class="modelo"><path class="aj" d="M219 101.4V143.2"/><text class="ef" x="227" y="126.3">efeito</text></g><text x="219" y="76.5">sem a política</text><text x="219" y="96.4">com a política</text></svg><span class="porta-nome">Avaliação de Políticas</span><span class="porta-texto">O programa fez diferença? Retorno econômico e métodos para medir o impacto de uma política.</span><span class="porta-botao">Entrar na disciplina</span></a></div></div></div>
+<section class="larg consulta level2" id="cursos-e-consulta"><h2>Cursos e consulta</h2><ul class="linhas">
+<li><a href="curso-r.html">Curso de R</a><p>20 aulas, do primeiro comando ao machine learning. O código roda no navegador.</p></li>
+<li><a href="curso-python.html">Curso de Python</a><p>As mesmas 20 aulas, com os mesmos dados, em Python.</p></li>
+<li><a href="videoaulas.html">Videoaulas</a><p>As 41 aulas de Econometria I e II, com busca por assunto.</p></li>
+<li><a href="bases.html">Bases de dados</a><p>Os 52 arquivos dos laboratórios, dos projetos e dos cursos, para baixar.</p></li>
+<li><a href="teoria.html">Teoria</a><p>As demonstrações: por que o método dos mínimos quadrados funciona, e quando falha.</p></li>
+<li><a href="r-instalar.html">Instalar o R</a> ou <a href="py-instalar.html">o Python</a><p>Vídeo de um minuto e meio e passo a passo, para usar no seu computador.</p></li></ul></section>
+</div>
+<script src="paginas.js"></script>
+```

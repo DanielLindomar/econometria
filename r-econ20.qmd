@@ -1,6 +1,6 @@
 ---
 title: "Aula 20 — Machine Learning no R"
-subtitle: "Curso de R · Parte 2 — Econometria no R"
+subtitle: "[Curso de R · Parte 2 — Econometria no R](curso-r.html)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

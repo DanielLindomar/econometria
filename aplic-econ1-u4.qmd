@@ -1,6 +1,6 @@
 ---
 title: "Aplicação 4 — Uma regressão perfeita entre duas coisas sem relação"
-subtitle: "Econometria I · Unidade 4 — séries temporais em uso"
+subtitle: "[Econometria I · Unidade 4 — séries temporais em uso](econ1.html#unidade-4)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

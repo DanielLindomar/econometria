@@ -1,0 +1,273 @@
+# Catálogo do site: fonte única das páginas de disciplina, das videoaulas e dos links do SIGAA.
+# Aula: [número, título, ID no YouTube, duração em segundos]. "sem_incorporar" lista os vídeos que o YouTube
+# não deixa tocar fora dele (conferido em 22/12/2026; muda quando a incorporação for liberada no YouTube Studio).
+
+site:
+  titulo: Econometria e Avaliação de Políticas
+  endereco: https://daniellindomar.github.io/econometria/
+
+sem_incorporar: [kUMtk888wUU, dcr_Vw9mzyw, 72HvfxpOAa8]
+
+aulas:
+  econ1:
+    - [1, Explorando dados, 9lMRfR_UvV4, 185]
+    - [2, Analisando e visualizando dados, HL7mIPba9gM, 212]
+    - [3, Introdução à estatística, YGjXucQpTsE, 668]
+    - [4, Modelo de regressão linear, FpXuMiMf03w, 431]
+    - [5, Modelo clássico de regressão linear, 9Idusi94YXM, 240]
+    - [6, Validação da regressão, lrWnwjnXP40, 518]
+    - [7, Estrutura dos dados, DqXEg1q0ld4, 224]
+    - [8, Introdução ao R, kUMtk888wUU, 727]
+    - [9, Modelo log-linear, dcr_Vw9mzyw, 390]
+    - [10, Modelo log-lin, KFoKYlDVQJE, 235]
+    - [11, Modelo lin-log, _jf0y_YUBo8, 182]
+    - [12, Modelo de intercepto zero, sqgzYNUquoA, 270]
+    - [13, Variáveis qualitativas, UWvfCdH8O1o, 381]
+    - [14, Variáveis binárias e mudança estrutural, n2U626K43n0, 222]
+    - [15, Variáveis binárias e dados sazonais, 72HvfxpOAa8, 249]
+    - [16, Regressão linear por partes, GQDN2q9Mj5k, 203]
+    - [17, Conceitos básicos da análise de séries temporais, MCxeh4y5GxE, 461]
+    - [18, Análise dos componentes da série de tempo, Iqiz4klcKJU, 265]
+    - [19, Modelos de séries temporais, RRa2D0YsL18, 416]
+    - [20, Estacionariedade, d9q-UuG1viY, 531]
+    - [21, O fenômeno da regressão espúria, Kpi3i8sI64k, 194]
+    - [22, Testes de cointegração, RwbiCGQh1_0, 178]
+    - [23, Mecanismo de correção de erro (MCE), 1et1eHj834k, 121]
+    - [24, Modelando a volatilidade condicional, 8qG5HSCQ54s, 315]
+    - [25, O modelo ARCH, oiGJcfqc11c, 188]
+    - [26, O modelo GARCH, lOkT9s9bPOk, 212]
+    - [27, Previsão com modelos de regressão, oDUs1OhIBlQ, 299]
+    - [28, A metodologia Box-Jenkins, ZNC6Hdss26o, 278]
+    - [29, Vetor autorregressivo (VAR), Wp78rIJCrMo, 508]
+  econ2:
+    - [17, Modelo de regressão não linear, PmbeSfa5eZQ, 157]
+    - [18, O problema da multicolinearidade, vaf3CcVDM7w, 190]
+    - [19, Detecção da multicolinearidade, xMFSF-Jdnqc, 363]
+    - [20, Análise de multicolinearidade no R, B-_G3WEnntc, 534]
+    - [21, O problema da heterocedasticidade, pv-GZI2gmag, 216]
+    - [22, Detecção da heterocedasticidade, cM2uqIhxMf4, 366]
+    - [23, Análise de heterocedasticidade no R, Kl058WM5KhY, 753]
+    - [24, O problema da autocorrelação, 5Vdzq7tR7nM, 192]
+    - [25, Detecção da autocorrelação, JVmDYV-ozOA, 395]
+    - [26, Análise de autocorrelação no R, XSUttStEEzI, 797]
+    - [27, Erros de especificação de modelos, 77V3MsUy3pA, 245]
+    - [28, Identificando erros de especificação de modelos, HVF5eAPOfcY, 606]
+
+outros_videos:
+  apresentacao_econ1: [Apresentação da disciplina, kh0J68J0JBA, 453]
+  duvidas_econ1: [Aula tira-dúvidas, r3vNZQH9nig, 1463]
+  # vídeos de outros canais, usados na turma de 2023.2 de Avaliação de Políticas
+  pp_conceitos_1: ["Políticas públicas: conceitos", r8iuL2UXDfY, 893, Nead Unicentro]
+  pp_conceitos_2: [Políticas públicas, c_W1bxSAr3c, 879, Pan Sophia]
+  pp_ciclo: [Ciclo de políticas públicas, 78fgzqFATR0, 958, Pan Sophia]
+
+labs:
+  econ1:
+    1: {titulo: Explorando dados, tema: Primeiro contato com dados e correlação, pagina: econ1-lab01, nota: 1, pdf: Lab1, planilhas: [Limonada]}
+    2: {titulo: Analisando e visualizando dados, tema: Gráficos e tabelas dinâmicas, pagina: econ1-lab02, nota: 1, pdf: Lab2, planilhas: [Limonada]}
+    3: {titulo: Introdução à estatística, tema: "Descritivas, intervalos e testes", pagina: econ1-lab03, nota: 1, pdf: Lab3, planilhas: [Limonada]}
+    4: {titulo: Análise de regressão, tema: Regressão simples e múltipla, pagina: econ1-lab04, nota: 2, pdf: Lab4, planilhas: [Limonada, Salário por hora, Função pulmonar]}
+    5: {titulo: Formas funcionais, tema: "Log-linear, log-lin, lin-log", pagina: econ1-lab05, nota: 2, pdf: Lab5, planilhas: [Função de produção, PIB real, Gasto com alimentação, Retorno de ações, Corrupção, Fertilidade]}
+    6: {titulo: Variáveis qualitativas, tema: "Dummies, sazonalidade e mudança estrutural", pagina: econ1-lab06, nota: 2, pdf: Lab6, planilhas: [Salário por hora, Investimento, Vendas de roupas, Custo médio, Diabetes, Diamantes, Temperatura corporal, Salário por hora2]}
+    7: {titulo: Séries temporais, tema: "Decomposição, estacionariedade e cointegração", pagina: econ1-lab07, nota: 3}
+    8: {titulo: Modelos de volatilidade, tema: ARCH e GARCH, pagina: econ1-lab08, nota: 3}
+    9: {titulo: Previsão econômica, tema: Box-Jenkins e VAR, pagina: econ1-lab09, nota: 3}
+  econ2:
+    7: {titulo: Multicolinearidade, tema: Detecção e correção, pagina: econ2-lab07}
+    8: {titulo: Heterocedasticidade e autocorrelação, tema: Testes e erros-padrão robustos, pagina: econ2-lab08}
+    9: {titulo: Especificação do modelo, tema: "RESET, variáveis omitidas e proxies", pagina: econ2-lab09}
+    10: {titulo: Dados em painel, tema: "Primeiras diferenças, efeitos fixos e aleatórios, teste de Hausman", pagina: econ2-lab10, sem_questionario: true}
+
+aplicacoes:
+  1: ["Quanto vale um ano a mais de estudo?", aplic-econ1-u1, "Mincer (1974), equação de rendimentos"]
+  2: ["Quanto rende uma máquina a mais?", aplic-econ1-u2, "Cobb e Douglas (1928), função de produção"]
+  3: ["O piso salarial destrói empregos?", aplic-econ1-u3, "Card e Krueger (1994), salário mínimo"]
+  4: ["Uma regressão perfeita entre duas coisas sem relação", aplic-econ1-u4, "Granger e Newbold (1974), regressão espúria"]
+  5: ["Por que o risco vem em ondas", aplic-econ1-u5, "Engle (1982), modelos ARCH"]
+  6: ["O modelo que ajusta melhor é o que prevê pior", aplic-econ1-u6, "Makridakis e Hibon (2000), competição M3"]
+  7: ["O modelo é ótimo, mas nenhuma variável presta", aplic-econ2-u1, "Farrar e Glauber (1967), multicolinearidade"]
+  8: ["O coeficiente está certo, o erro-padrão está errado", aplic-econ2-u2, "White (1980), heterocedasticidade"]
+  9: ["A reta que recomendaria adubar até a falência", aplic-econ2-u3, "Ramsey (1969), teste RESET"]
+  10: ["O viés do bom gestor", aplic-econ2-u4, "Mundlak (1961), efeitos fixos"]
+
+teoria:
+  - [O modelo e as hipóteses, teoria-modelo, "Notação matricial, o estimador e as cinco hipóteses"]
+  - [Não-tendenciosidade, teoria-nao-viesado, "Por que, em média, o MQO acerta o parâmetro"]
+  - [Consistência, teoria-consistencia, "Por que o MQO se aproxima do parâmetro quando a amostra cresce"]
+  - [Eficiência (Gauss-Markov), teoria-eficiencia, "O MQO tem a menor variância entre os estimadores lineares não viesados"]
+  - [Estimadores de painel, teoria-painel, "Como os efeitos fixos eliminam o efeito individual e o que o teste de Hausman compara"]
+
+# Projetos de Econometria II: artigos reproduzidos com os dados originais. O número é o do projeto e o da página.
+projetos:
+  abertura:
+    - "Você escolhe um artigo que marcou a economia e o refaz com os dados originais. O código está pronto e roda sozinho na página. O seu trabalho é ler os resultados, responder às perguntas e defender uma conclusão."
+    - "O mesmo artigo é apresentado três vezes, ao fim de cada unidade: primeiro a multicolinearidade; depois a heterocedasticidade e a autocorrelação; por último a especificação, com variáveis instrumentais ou dados em painel quando o artigo pede."
+  grupos:
+    - nome: Corte transversal
+      nota: "Muitas empresas, pessoas ou países, observados uma vez."
+      artigos:
+        1: {titulo: "Por que a luz era monopólio?", pagina: projeto-01-nerlove, artigo: "Nerlove (1963)", dados: "145 geradoras de energia dos Estados Unidos", destaque: heterocedasticidade e forma funcional}
+        2: {titulo: "Por que uns países são ricos e outros pobres?", pagina: projeto-02-mankiw-romer-weil, artigo: "Mankiw, Romer e Weil (1992)", dados: 98 países, destaque: variável omitida}
+        3: {titulo: "Morar perto da faculdade revela quanto vale estudar?", pagina: projeto-03-card, artigo: "Card (1995)", dados: 3.010 trabalhadores dos Estados Unidos, destaque: variáveis instrumentais}
+        4: {titulo: "As instituições explicam a riqueza das nações?", pagina: projeto-04-acemoglu-johnson-robinson, artigo: "Acemoglu, Johnson e Robinson (2001)", dados: 64 ex-colônias, destaque: variáveis instrumentais}
+    - nome: Séries temporais
+      nota: "Um país ou um mercado, acompanhado ao longo do tempo."
+      artigos:
+        5: {titulo: "Máquinas ou tecnologia: de onde vem o crescimento?", pagina: projeto-05-solow, artigo: "Solow (1957)", dados: "Estados Unidos, 1909 a 1949", destaque: autocorrelação e forma funcional}
+        6: {titulo: "O que explica o emprego? A regressão que enganou os computadores", pagina: projeto-06-longley, artigo: "Longley (1967)", dados: "Estados Unidos, 1947 a 1962", destaque: multicolinearidade}
+        7: {titulo: "O que vende sorvete: o preço, a renda ou o calor?", pagina: projeto-07-hildreth-lu, artigo: "Hildreth e Lu (1960)", dados: 30 períodos de quatro semanas, destaque: autocorrelação}
+    - nome: Dados em painel
+      nota: "Os mesmos estados, condados ou países, observados por vários anos."
+      artigos:
+        8: {titulo: "Estrada gera crescimento?", pagina: projeto-08-munnell, artigo: "Munnell (1990)", dados: "48 estados americanos, 17 anos", destaque: efeitos fixos}
+        9: {titulo: "Prender mais gente reduz o crime?", pagina: projeto-09-cornwell-trumbull, artigo: "Cornwell e Trumbull (1994)", dados: "90 condados americanos, 7 anos", destaque: efeitos fixos e variáveis instrumentais}
+        10: {titulo: "Gasolina cara faz dirigir menos?", pagina: projeto-10-baltagi-griffin, artigo: "Baltagi e Griffin (1983)", dados: "18 países, 19 anos", destaque: efeitos fixos}
+
+disciplinas:
+  econ1:
+    nome: Econometria I
+    codigo: FACISA-SNP-019
+    botao: Da planilha à primeira regressão. Depois, séries temporais, volatilidade e previsão.
+    abertura: Você começa numa planilha, com as vendas de um quiosque de limonada, e termina prevendo o preço da soja. Cada unidade segue a mesma ordem.
+    fatos:
+      - [Carga horária, "60 horas, a distância"]
+      - [Notas, "Três, pelos questionários no SIGAA: Labs 1 a 3, Labs 4 a 6 e Labs 7 a 9"]
+    unidades:
+      - n: 1
+        nome: Introdução ao modelo de regressão linear
+        blocos:
+          - {titulo: 1.1 Análise estatística básica, aulas: [1, 2, 3], leia: "Gujarati (2019), Apêndice 2", labs: [1, 2, 3]}
+          - {titulo: 1.2 Introdução à econometria, aulas: [4, 5, 6, 7, 8], leia: "Gujarati (2019), capítulo 1", teoria: [0, 1, 2, 3], labs: [4], aplicacao: 1}
+      - n: 2
+        nome: Formas funcionais dos modelos de regressão
+        blocos:
+          - {aulas: [9, 10, 11, 12], leia: "Gujarati (2019), capítulo 2", labs: [5], aplicacao: 2}
+      - n: 3
+        nome: Modelos com variáveis explanatórias qualitativas
+        blocos:
+          - {aulas: [13, 14, 15, 16], leia: "Gujarati (2019), capítulo 3, e o artigo da unidade, no SIGAA", labs: [6], aplicacao: 3}
+      - n: 4
+        nome: Econometria de séries temporais
+        blocos:
+          - {aulas: [17, 18, 19, 20, 21, 22, 23], leia: "Gujarati (2019), capítulos 13 e 14", labs: [7], aplicacao: 4}
+      - n: 5
+        nome: Modelos de volatilidade
+        blocos:
+          - {aulas: [24, 25, 26], leia: "Gujarati (2019), capítulo 15, e o artigo da unidade, no SIGAA", labs: [8], aplicacao: 5}
+      - n: 6
+        nome: Previsão econômica
+        blocos:
+          - {aulas: [27, 28, 29], leia: "Gujarati (2019), capítulo 16, e o artigo da unidade, no SIGAA", labs: [9], aplicacao: 6}
+
+  econ2:
+    nome: Econometria II
+    codigo: FACISA-SNP-025
+    botao: Como saber se uma regressão merece confiança, e o que fazer quando ela não merece.
+    abertura: Estimar é a parte fácil. Aqui você aprende a examinar os resíduos, reconhecer o problema e corrigi-lo antes de tirar conclusões.
+    fatos:
+      - [Carga horária, "60 horas, presencial"]
+      - [Notas, "Quatro: os questionários dos Labs 7, 8 e 9 e o seminário do projeto"]
+    unidades:
+      - n: 4
+        nome: Diagnóstico de regressão I
+        assunto: Multicolinearidade
+        blocos:
+          - {aulas: [17, 18, 19, 20], leia: "Gujarati (2019), capítulo 4", labs: [7], aplicacao: 7}
+      - n: 5
+        nome: Diagnóstico de regressão II
+        assunto: Heterocedasticidade e autocorrelação
+        blocos:
+          - {aulas: [21, 22, 23, 24, 25, 26], leia: "Gujarati (2019), capítulos 5 e 6", labs: [8], aplicacao: 8}
+      - n: 6
+        nome: Diagnóstico de regressão III
+        assunto: Especificação e variáveis instrumentais
+        blocos:
+          - {aulas: [27, 28], leia: "Gujarati (2019), capítulos 7 e 19", labs: [9], em_preparacao: ["Laboratório 11: Variáveis instrumentais"], aplicacao: 9}
+      - n: 7
+        nome: Econometria de dados em painel
+        assunto: Os mesmos indivíduos, acompanhados no tempo
+        blocos:
+          - {aulas: [], teoria: [4], labs: [10], aplicacao: 10}
+
+  app:
+    nome: Avaliação de Políticas
+    nome_oficial: Avaliação de Políticas Econômicas e Sociais
+    codigo: FACISA-SNP-043
+    botao: O programa fez diferença? Retorno econômico e métodos para medir o impacto de uma política.
+    abertura: Um programa pode gastar bem, atender muita gente e não mudar nada. A disciplina ensina a separar o que a política causou do que teria acontecido sem ela.
+    fatos:
+      - [Carga horária, 60 horas]
+      - [Situação, Página em preparação para a turma de 2027.1]
+    unidades:
+      - n: 1
+        nome: "Políticas públicas: conceitos básicos"
+        blocos:
+          - {videos: [pp_conceitos_1, pp_conceitos_2], em_preparacao: [Leitura guiada]}
+      - n: 2
+        nome: O ciclo das políticas públicas
+        blocos:
+          - {videos: [pp_ciclo], em_preparacao: [Leitura guiada com casos de Mato Grosso]}
+      - n: 3
+        nome: Avaliação econômica de políticas e projetos sociais
+        blocos:
+          - {leia: "Itaú Social (2015), Avaliação econômica de projetos sociais", em_preparacao: ["Laboratório 1: Retorno econômico (VPL, TIR e benefício-custo)"]}
+      - n: 4
+        nome: Processo de avaliação
+        blocos:
+          - {em_preparacao: ["Teoria da mudança, marco lógico e indicadores"]}
+      - n: 5
+        nome: Avaliação de impacto
+        blocos:
+          - {leia: "Gertler et al. (2016), Impact Evaluation in Practice", revisao_econ1: true, em_preparacao: ["Laboratório 2: Estatística para avaliação", "Laboratório 3: Aleatorização", "Laboratório 4: Diferenças em diferenças", "Laboratório 5: Pareamento", "Laboratório 6: Variáveis instrumentais", "Laboratório 7: Regressão descontínua"], aplicacao: 3}
+      - n: 6
+        nome: Aplicações econométricas
+        blocos:
+          - {em_preparacao: [Projetos com aplicações reais]}
+
+cursos:
+  r:
+    parte1:
+      - [1, "Primeiros passos", r-fund01, "Contas, objetos, funções e como ler mensagens de erro"]
+      - [2, "Vetores e tipos de dados", r-fund02, "Vetores, condições, valores ausentes, listas e matrizes"]
+      - [3, "Tabelas de dados", r-fund03, "Montar e importar tabelas, inspecionar a base, pacotes, exportar"]
+      - [4, "Transformar dados I", r-fund04, "Pipe, selecionar, filtrar, ordenar e criar variáveis"]
+      - [5, "Transformar dados II", r-fund05, "Resumos por grupo, junção de tabelas, formato longo e largo"]
+      - [6, "Gráficos", r-fund06, "Dispersão, histograma, boxplot, barras e linha com o ggplot2"]
+      - [7, "Estatística descritiva", r-fund07, "Posição, dispersão, tabelas, correlação e teste t"]
+      - [8, "Textos, datas e séries mensais", r-fund08, "Limpeza de textos, datas, variações percentuais e médias anuais"]
+      - [9, "Programação básica", r-fund09, "Condições, repetições, funções próprias e simulação"]
+      - [10, "Projeto guiado", r-fund10, "Da base bruta à primeira regressão; o R no seu computador"]
+    parte2:
+      - [11, "Estrutura dos dados", r-econ11, "Corte transversal, série de tempo e painel"]
+      - [12, "Regressão linear simples", r-econ12, "Estimação, leitura da saída e previsão"]
+      - [13, "Regressão múltipla", r-econ13, "Ceteris paribus, teste F parcial e restrições lineares"]
+      - [14, "Formas funcionais", r-econ14, "Equação minceriana, termos quadráticos e modelo de crescimento"]
+      - [15, "Variáveis qualitativas", r-econ15, "Dummies, categorias de referência e interações"]
+      - [16, "Heterocedasticidade", r-econ16, "Diagnóstico, erros-padrão robustos e mínimos quadrados ponderados"]
+      - [17, "Autocorrelação", r-econ17, "Durbin-Watson, Breusch-Godfrey e correções"]
+      - [18, "Especificação da regressão", r-econ18, "Variável omitida, teste RESET e variáveis proxy"]
+      - [19, "Análise de séries de tempo", r-econ19, "Raiz unitária, ARIMA, VAR e causalidade de Granger"]
+      - [20, "Machine Learning no R", r-econ20, "Treino e teste, LASSO e random forest"]
+  python:
+    parte1:
+      - [1, "Primeiros passos", py-fund01, "Contas, variáveis, funções e como ler mensagens de erro"]
+      - [2, "Séries e tipos de dados", py-fund02, "Séries do pandas, condições, valores ausentes, dicionários e arrays"]
+      - [3, "Tabelas de dados", py-fund03, "Montar e importar tabelas, inspecionar a base, bibliotecas, exportar"]
+      - [4, "Transformar dados I", py-fund04, "Selecionar, filtrar, ordenar, encadear métodos e criar colunas"]
+      - [5, "Transformar dados II", py-fund05, "Resumos por grupo, junção de tabelas, formato longo e largo"]
+      - [6, "Gráficos", py-fund06, "Dispersão, histograma, boxplot, barras e linha com o Matplotlib"]
+      - [7, "Estatística descritiva", py-fund07, "Posição, dispersão, tabelas, correlação e teste t"]
+      - [8, "Textos, datas e séries mensais", py-fund08, "Limpeza de textos, datas, variações percentuais e médias anuais"]
+      - [9, "Programação básica", py-fund09, "Condições, repetições, funções próprias e simulação"]
+      - [10, "Projeto guiado", py-fund10, "Da base bruta à primeira regressão; o Python no seu computador"]
+    parte2:
+      - [11, "Estrutura dos dados", py-econ11, "Corte transversal, série de tempo e painel"]
+      - [12, "Regressão linear simples", py-econ12, "Estimação, leitura da saída e previsão"]
+      - [13, "Regressão múltipla", py-econ13, "Ceteris paribus, teste F parcial e restrições lineares"]
+      - [14, "Formas funcionais", py-econ14, "Equação minceriana, termos quadráticos e modelo de crescimento"]
+      - [15, "Variáveis qualitativas", py-econ15, "Dummies, categorias de referência e interações"]
+      - [16, "Heterocedasticidade", py-econ16, "Diagnóstico, erros-padrão robustos e mínimos quadrados ponderados"]
+      - [17, "Autocorrelação", py-econ17, "Durbin-Watson, Breusch-Godfrey e correções"]
+      - [18, "Especificação da regressão", py-econ18, "Variável omitida, teste RESET e variáveis proxy"]
+      - [19, "Análise de séries de tempo", py-econ19, "Raiz unitária, ARIMA, VAR e causalidade de Granger"]
+      - [20, "Machine Learning no Python", py-econ20, "Treino e teste, LASSO e random forest"]

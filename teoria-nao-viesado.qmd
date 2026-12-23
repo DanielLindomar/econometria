@@ -1,6 +1,6 @@
 ---
 title: "Não-tendenciosidade do estimador de MQO"
-subtitle: "Prova de que E(β̂) = β, e o que acontece quando a exogeneidade falha"
+subtitle: "[Teoria](teoria.html) · Prova de que E(β̂) = β, e o que acontece quando a exogeneidade falha"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

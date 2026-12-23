@@ -1,0 +1,233 @@
+---
+title: "Projeto 5 — Máquinas ou tecnologia: de onde vem o crescimento?"
+subtitle: "[Econometria II · Projeto da disciplina](econ2.html#projeto)"
+author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
+webr:
+  packages:
+    - ggplot2
+    - lmtest
+    - sandwich
+  resources:
+    - projetos/solow.csv
+    - projetos/apoio.R
+number-sections: false
+engine: knitr
+---
+
+::: {.logo-topo}
+![](logo-unemat.png){width="110"}
+:::
+
+::: {.callout-note}
+## O artigo
+
+SOLOW, R. M. Technical change and the aggregate production function. *The Review of Economics and Statistics*, v. 39, n. 3, p. 312-320, 1957.
+
+**Dados originais:** Estados Unidos, 1909 a 1949 (setor privado não agrícola).
+:::
+
+::: {.rodar-tudo}
+:::
+
+## A pergunta
+
+Entre 1909 e 1949, a produção por hora de trabalho dobrou nos Estados Unidos. Isso pode ter acontecido porque cada trabalhador passou a ter **mais máquinas** ou porque se aprendeu a **produzir melhor** com as máquinas que havia.
+
+Robert Solow separou as duas coisas com uma conta. Se cada fator é pago pelo que acrescenta à produção, o crescimento da produção por hora ($q$) é o do capital por hora ($k$), ponderado pela participação do capital na renda ($w$), mais um resto:
+
+$$\frac{\Delta A}{A} = \frac{\Delta q}{q} - w \, \frac{\Delta k}{k}$$
+
+O resto é o progresso técnico, que ganhou o nome de **resíduo de Solow**. Acumulando os restos ano a ano, chega-se ao índice de tecnologia $A(t)$. Dividindo $q$ por $A$, sobra a produção "limpa" de tecnologia, e com ela dá para estimar a função de produção.
+
+> **Quanto do crescimento americano veio do capital e quanto veio da tecnologia?**
+
+Os trabalhos de Solow sobre crescimento, este entre eles, renderam o prêmio Nobel de Economia de 1987. Nesta página você vai refazer a conta dele, e ela não fecha em um dos anos.
+
+## Os dados
+
+```{webr}
+source("projetos/apoio.R")
+eua <- read.csv("projetos/solow.csv")
+head(eua)
+tail(eua, 3)
+```
+
+| Variável | O que é |
+|---|---|
+| `q` | Produto por hora trabalhada, em dólares de 1939 |
+| `k` | Capital em uso por hora trabalhada, em dólares |
+| `part_capital` | Participação do capital na renda ($w$) |
+| `A` | Índice de tecnologia **publicado** por Solow (1909 = 1) |
+
+## A reprodução
+
+**Tabela 1 do artigo:** a conta do progresso técnico.
+
+```{webr}
+n  <- nrow(eua)
+dq <- diff(eua$q) / eua$q[-n]
+dk <- diff(eua$k) / eua$k[-n]
+dA <- dq - eua$part_capital[-n] * dk          # o resíduo de Solow
+eua$A_aqui <- c(1, cumprod(1 + dA))
+eua$diferenca <- eua$A_aqui - eua$A
+round(eua[eua$ano %in% c(1909, 1919, 1929, 1939, 1941:1945, 1949), c("ano", "A", "A_aqui", "diferenca")], 3)
+```
+
+```{webr}
+library(ggplot2)
+ggplot(eua, aes(ano)) +
+  geom_line(aes(y = A, colour = "publicado")) + geom_line(aes(y = A_aqui, colour = "refeito aqui"), linewidth = 1) +
+  scale_colour_manual(values = c("publicado" = azul, "refeito aqui" = verde), name = NULL) +
+  labs(x = NULL, y = "índice de tecnologia, A(t)")
+```
+
+```{webr}
+# que parte do aumento de q veio do capital? (no artigo: um oitavo)
+parte_capital <- function(A) (eua$q[n] / A[n] - eua$q[1]) / (eua$q[n] - eua$q[1])
+round(c(com_o_A_publicado = parte_capital(eua$A), com_o_A_refeito = parte_capital(eua$A_aqui)), 3)
+```
+
+**Tabela 2 do artigo:** cinco formas para a função de produção. Solow deixou de fora os anos de 1943 a 1949, que ficavam longe da curva e que ele não soube explicar.
+
+```{webr}
+eua$y <- eua$q / eua$A
+ate42 <- subset(eua, ano <= 1942)
+curvas <- list("(4a) q = a + b k"       = lm(y ~ k, ate42),
+               "(4b) q = a + b ln k"    = lm(y ~ log(k), ate42),
+               "(4c) q = a - b / k"     = lm(y ~ I(-1 / k), ate42),
+               "(4d) ln q = a + b ln k" = lm(log(y) ~ log(k), ate42),
+               "(4e) ln q = a - b / k"  = lm(log(y) ~ I(-1 / k), ate42))
+aqui <- t(sapply(curvas, function(m) c(a = coef(m)[[1]], b = coef(m)[[2]], r = sqrt(summary(m)$r.squared))))
+artigo <- cbind(a = c(0.438, 0.448, 0.917, -0.729, -0.038), b = c(0.091, 0.239, 0.618, 0.353, 0.913),
+                r = c(0.9982, 0.9996, 0.9964, 0.9996, 0.9980))
+colnames(artigo) <- paste0("artigo_", colnames(artigo)); colnames(aqui) <- paste0("aqui_", colnames(aqui))
+round(cbind(artigo, aqui), 4)
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. Em que ano a conta refeita se afasta da publicada? O que acontece com a diferença daí em diante?
+2. Que parte do crescimento veio do capital, com o índice publicado e com o refeito? A conclusão do artigo muda?
+3. Na curva (4d), a Cobb-Douglas, o coeficiente do capital é uma elasticidade. Interprete-o.
+4. As cinco curvas têm correlação acima de 0,99. O que isso diz sobre escolher uma forma funcional só pelo ajuste?
+:::
+
+## 1ª apresentação: multicolinearidade
+
+Em vez de calcular $A(t)$ antes, dá para estimar tudo de uma vez, deixando uma tendência fazer o papel da tecnologia: $\ln q = \beta_0 + \beta_1 \ln k + \lambda t + u$.
+
+```{webr}
+eua$t <- eua$ano - 1908
+sem_t  <- lm(log(q) ~ log(k), data = eua)
+com_t  <- lm(log(q) ~ log(k) + t, data = eua)
+com_t2 <- lm(log(q) ~ log(k) + t + I(t^2), data = eua)
+tabela("Sem tendência" = sem_t, "Tendência" = com_t, "Quadrática" = com_t2)
+cor(log(eua$k), eua$t)
+vif(com_t)
+vif(com_t2)
+```
+
+```{webr}
+# a tendência medida como desvio da média
+eua$t_c <- eua$t - mean(eua$t)
+vif(lm(log(q) ~ log(k) + t_c + I(t_c^2), data = eua))
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. O coeficiente do capital despenca quando a tendência entra. Os FIV do modelo com tendência indicam multicolinearidade? Se não, por que o coeficiente mudou tanto?
+2. No modelo com tendência, o capital tem efeito significativo? Compare com o 0,353 do artigo.
+3. Interprete o coeficiente da tendência: quanto a produção por hora cresceu por ano sem depender do capital?
+4. De onde vêm os FIV do modelo com tendência quadrática? Centrar resolve?
+:::
+
+## 2ª apresentação: heterocedasticidade e autocorrelação
+
+```{webr}
+eua$residuo <- resid(com_t)
+ggplot(eua, aes(ano, residuo)) +
+  geom_hline(yintercept = 0, colour = "grey60") +
+  geom_line(colour = azul) + geom_point(colour = azul) +
+  labs(x = NULL, y = "resíduo do modelo com tendência")
+```
+
+```{webr}
+library(lmtest); library(sandwich)
+dwtest(com_t)                       # Durbin-Watson. H0: sem autocorrelação de 1a ordem
+bgtest(com_t, order = 2)            # Breusch-Godfrey. H0: sem autocorrelação até a 2a ordem
+bptest(com_t)                       # Breusch-Pagan. H0: variância constante
+sapply(curvas, function(m) unname(dwtest(m)$statistic))     # DW das cinco curvas do artigo
+```
+
+```{webr}
+# erros-padrão de Newey-West e modelo em primeiras diferenças
+tabela("MQO" = com_t, "Newey-West" = com_t, ep = list("Newey-West" = NeweyWest(com_t, lag = 3, prewhite = FALSE)))
+dif <- data.frame(cresc_q = diff(log(eua$q)), cresc_k = diff(log(eua$k)))
+diferencas <- lm(cresc_q ~ cresc_k, data = dif)
+tabela("1as diferenças" = diferencas)
+dwtest(diferencas)
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. Descreva o gráfico dos resíduos. Há anos seguidos do mesmo lado da linha? Que acontecimentos coincidem com as sequências mais longas?
+2. Qual é a decisão nos testes de Durbin-Watson, de Breusch-Godfrey e de Breusch-Pagan?
+3. O que o Newey-West muda e o que ele não muda?
+4. As primeiras diferenças eliminam a autocorrelação? O efeito do capital fica mais claro ou menos?
+5. As curvas do artigo têm correlação de 0,99 e DW muito baixo. O que essa combinação costuma indicar?
+:::
+
+## 3ª apresentação: especificação
+
+**Os sete pontos descartados.** Hogan (1958) refez a conta e achou um erro de aritmética que afeta os anos de 1943 a 1949.
+
+```{webr}
+com_publicado <- lm(log(q / A) ~ log(k), data = eua)
+com_refeito   <- lm(log(q / A_aqui) ~ log(k), data = eua)
+tabela("A publicado" = com_publicado, "A refeito" = com_refeito, casas = 4)
+pontos <- rbind(data.frame(k = eua$k, y = eua$q / eua$A, conta = "A publicado", fora = eua$ano >= 1943),
+                data.frame(k = eua$k, y = eua$q / eua$A_aqui, conta = "A refeito", fora = eua$ano >= 1943))
+ggplot(pontos, aes(k, y, colour = fora)) + geom_point() + facet_wrap(~conta) +
+  scale_colour_manual(values = c(azul, verde), labels = c("1909-1942", "1943-1949"), name = NULL) +
+  labs(x = "capital por hora", y = "produto por hora, sem tecnologia")
+```
+
+**O ajuste perfeito.** Shaikh (1974) desconfiou de uma correlação de 0,9996. Para testar a desconfiança dele, troque a produção verdadeira por números sorteados e refaça a conta do progresso técnico.
+
+```{webr}
+# índice de tecnologia em logaritmos, para qualquer série de produção
+indice <- function(q) exp(c(0, cumsum(diff(log(q)) - eua$part_capital[-n] * diff(log(eua$k)))))
+set.seed(1957)
+q_sorteado <- runif(n, min = 0.6, max = 1.3)
+verdadeira <- lm(log(eua$q / indice(eua$q)) ~ log(eua$k))
+sorteada   <- lm(log(q_sorteado / indice(q_sorteado)) ~ log(eua$k))
+round(rbind(verdadeira = c(coef(verdadeira)[2], R2 = summary(verdadeira)$r.squared),
+            sorteada = c(coef(sorteada)[2], R2 = summary(sorteada)$r.squared)), 4)
+round(c(media = mean(eua$part_capital), desvio = sd(eua$part_capital)), 3)      # participação do capital na renda
+resettest(com_t, power = 2:3)                                                   # H0: a forma funcional está correta
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. Corrigida a conta, o que acontece com os pontos de 1943 a 1949? Solow fez bem em descartá-los sem explicação?
+2. Compare as duas linhas da tabela com a produção verdadeira e a sorteada. O que aconteceu? Escreva $\ln(q/A)$ usando a definição de $A$ e explique.
+3. Então o que o R² de 0,999 prova sobre a função de produção americana? Compare o coeficiente com a participação média do capital na renda.
+4. O modelo com tendência não tem esse problema, mas não encontra efeito do capital. O que pode estar errado nele: a medida do capital em uso, a Grande Depressão, a tendência igual para todos os anos?
+5. O que este caso ensina sobre refazer as contas de um artigo, mesmo de um prêmio Nobel?
+:::
+
+## Referências
+
+HOGAN, W. P. Technical progress and production functions. *The Review of Economics and Statistics*, v. 40, n. 4, p. 407-411, 1958. A resposta de Solow está nas páginas 411-413.
+
+SHAIKH, A. Laws of production and laws of algebra: the humbug production function. *The Review of Economics and Statistics*, v. 56, n. 1, p. 115-120, 1974.
+
+Dados da Tabela 1 do artigo, também distribuídos no pacote `Ecdat` do R (`Solow`).
+
+```{=html}
+<script src="projetos.js"></script>
+```

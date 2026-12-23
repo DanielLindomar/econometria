@@ -1,6 +1,6 @@
 ---
 title: "Instalar o Python e o JupyterLab"
-subtitle: "Curso de Python · No seu computador"
+subtitle: "[Curso de Python · No seu computador](curso-python.html)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 number-sections: false
 engine: knitr

@@ -1,0 +1,29 @@
+---
+pagetitle: "Curso de R"
+description: "Vinte aulas que partem da primeira conta. O R roda no navegador, sem instalar nada."
+lang: pt-BR
+format:
+  html:
+    theme: [cosmo, estilo-curso.scss]
+    css: paginas.css
+page-layout: custom
+body-classes: ep-pag
+title-block-style: none
+title-block-banner: false
+section-divs: false
+number-sections: false
+toc: false
+engine: knitr
+---
+
+<!-- Página gerada por geradores/gera_paginas_site.py a partir de _catalogo.yml. Edite o catálogo, não este arquivo. -->
+
+```{=html}
+<div class="ep" role="main">
+<a id="quarto-document-content" tabindex="-1"></a>
+<div class="topo simples"><div class="larg"><h1>Curso de R</h1><p>Vinte aulas que partem da primeira conta. O R roda no navegador, sem instalar nada.</p></div></div><div class="larg"><div class="estreito"><p><a class="bt" href="r-instalar.html">Instalar o R e o RStudio (vídeo)</a></p>
+<section class="level2" id="parte-1"><h2>Parte 1: Fundamentos</h2><p class="obs">Para quem nunca programou.</p><ol class="licoes"><li><span class="n">1</span><a href="r-fund01.html">Primeiros passos</a><span>Contas, objetos, funções e como ler mensagens de erro</span></li><li><span class="n">2</span><a href="r-fund02.html">Vetores e tipos de dados</a><span>Vetores, condições, valores ausentes, listas e matrizes</span></li><li><span class="n">3</span><a href="r-fund03.html">Tabelas de dados</a><span>Montar e importar tabelas, inspecionar a base, pacotes, exportar</span></li><li><span class="n">4</span><a href="r-fund04.html">Transformar dados I</a><span>Pipe, selecionar, filtrar, ordenar e criar variáveis</span></li><li><span class="n">5</span><a href="r-fund05.html">Transformar dados II</a><span>Resumos por grupo, junção de tabelas, formato longo e largo</span></li><li><span class="n">6</span><a href="r-fund06.html">Gráficos</a><span>Dispersão, histograma, boxplot, barras e linha com o ggplot2</span></li><li><span class="n">7</span><a href="r-fund07.html">Estatística descritiva</a><span>Posição, dispersão, tabelas, correlação e teste t</span></li><li><span class="n">8</span><a href="r-fund08.html">Textos, datas e séries mensais</a><span>Limpeza de textos, datas, variações percentuais e médias anuais</span></li><li><span class="n">9</span><a href="r-fund09.html">Programação básica</a><span>Condições, repetições, funções próprias e simulação</span></li><li><span class="n">10</span><a href="r-fund10.html">Projeto guiado</a><span>Da base bruta à primeira regressão; o R no seu computador</span></li></ol></section>
+<section class="level2" id="parte-2"><h2>Parte 2: Econometria no R</h2><p class="obs">Os métodos das disciplinas de Econometria, em código.</p><ol class="licoes"><li><span class="n">11</span><a href="r-econ11.html">Estrutura dos dados</a><span>Corte transversal, série de tempo e painel</span></li><li><span class="n">12</span><a href="r-econ12.html">Regressão linear simples</a><span>Estimação, leitura da saída e previsão</span></li><li><span class="n">13</span><a href="r-econ13.html">Regressão múltipla</a><span>Ceteris paribus, teste F parcial e restrições lineares</span></li><li><span class="n">14</span><a href="r-econ14.html">Formas funcionais</a><span>Equação minceriana, termos quadráticos e modelo de crescimento</span></li><li><span class="n">15</span><a href="r-econ15.html">Variáveis qualitativas</a><span>Dummies, categorias de referência e interações</span></li><li><span class="n">16</span><a href="r-econ16.html">Heterocedasticidade</a><span>Diagnóstico, erros-padrão robustos e mínimos quadrados ponderados</span></li><li><span class="n">17</span><a href="r-econ17.html">Autocorrelação</a><span>Durbin-Watson, Breusch-Godfrey e correções</span></li><li><span class="n">18</span><a href="r-econ18.html">Especificação da regressão</a><span>Variável omitida, teste RESET e variáveis proxy</span></li><li><span class="n">19</span><a href="r-econ19.html">Análise de séries de tempo</a><span>Raiz unitária, ARIMA, VAR e causalidade de Granger</span></li><li><span class="n">20</span><a href="r-econ20.html">Machine Learning no R</a><span>Treino e teste, LASSO e random forest</span></li></ol></section></div></div>
+</div>
+<script src="paginas.js"></script>
+```

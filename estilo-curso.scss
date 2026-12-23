@@ -13,6 +13,23 @@ a:hover { text-decoration: underline; }
 .callout { border-radius: 8px; }
 div.sourceCode { border-radius: 8px; }
 .logo-topo { text-align: right; margin: -0.5rem 0 1rem 0; }
-/* menus longos (cursos de R e de Python): rolagem interna e cabecalhos de parte */
-.navbar .dropdown-menu { max-height: 78vh; overflow-y: auto; overflow-x: hidden; }
-.navbar .dropdown-header { font-weight: 700; color: #1E2761; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; white-space: normal; }
+/* o subtítulo de cada página leva de volta à unidade da disciplina, ao curso ou à lista de teoria */
+#title-block-header .subtitle a { color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+#title-block-header .subtitle a:hover { text-decoration-thickness: 2px; }
+/* menu: a página aberta fica marcada em verde, como na página da disciplina */
+.navbar .navbar-nav .nav-link.active, .navbar .navbar-nav .nav-link[aria-current] { color: #fff; opacity: 1; box-shadow: inset 0 -3px 0 #3CCB86; }
+.navbar .dropdown-menu .dropdown-item { color: #1E2761; }
+.navbar .dropdown-menu .dropdown-item.active, .navbar .dropdown-menu .dropdown-item[aria-current] { color: #1E2761; background-color: transparent; font-weight: 600; box-shadow: inset 3px 0 0 #169B56; }
+.nav-footer { font-size: .94rem; }
+/* telas estreitas: o nome do site quebra em duas linhas em vez de ser cortado; o rodapé perde as colunas vazias */
+@media (max-width: 1199px) {
+  .navbar .navbar-brand-container { flex: 1 1 auto; min-width: 0; }
+  .navbar .navbar-brand { max-width: none; overflow: visible; white-space: normal; font-size: 1.05rem; line-height: 1.15; }
+  .navbar .navbar-brand .navbar-title { white-space: normal; }
+}
+@media (max-width: 991px) { .nav-footer .nav-footer-left, .nav-footer .nav-footer-right { display: none; } }
+/* projetos de Econometria II: andamento da reprodução */
+.rodar-tudo { margin: 1.4rem 0 1.8rem; padding: .8rem 1rem; background: #EAF0FB; border-left: 4px solid #1E2761; border-radius: 0 8px 8px 0; }
+.rodar-tudo p { margin: 0; }
+.rodar-tudo progress { display: block; width: 100%; height: .5rem; margin-top: .6rem; accent-color: #169B56; }
+.rodar-tudo.pronto { border-left-color: #169B56; }

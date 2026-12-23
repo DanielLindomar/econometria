@@ -1,6 +1,6 @@
 ---
 title: "O modelo linear em forma matricial"
-subtitle: "As hipóteses do modelo clássico e o que cada uma garante"
+subtitle: "[Teoria](teoria.html) · As hipóteses do modelo clássico e o que cada uma garante"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 engine: knitr
 ---

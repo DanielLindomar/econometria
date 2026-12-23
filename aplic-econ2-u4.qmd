@@ -1,6 +1,6 @@
 ---
 title: "Aplicação 10 — O viés do bom gestor"
-subtitle: "Econometria II · Dados em painel em uso"
+subtitle: "[Econometria II · Dados em painel em uso](econ2.html#unidade-7)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

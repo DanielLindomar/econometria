@@ -1,0 +1,229 @@
+---
+title: "Projeto 3 — Morar perto da faculdade revela quanto vale estudar?"
+subtitle: "[Econometria II · Projeto da disciplina](econ2.html#projeto)"
+author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
+webr:
+  packages:
+    - ggplot2
+    - lmtest
+    - sandwich
+    - ivreg
+  resources:
+    - projetos/card.csv
+    - projetos/apoio.R
+number-sections: false
+engine: knitr
+---
+
+::: {.logo-topo}
+![](logo-unemat.png){width="110"}
+:::
+
+::: {.callout-note}
+## O artigo
+
+CARD, D. Using geographic variation in college proximity to estimate the return to schooling. In: CHRISTOFIDES, L. N.; GRANT, E. K.; SWIDINSKY, R. (org.). *Aspects of labour market behaviour*. Toronto: University of Toronto Press, 1995. p. 201-222.
+
+**Dados originais:** 3.010 homens dos Estados Unidos, entrevistados em 1966 e de novo em 1976.
+:::
+
+::: {.rodar-tudo}
+:::
+
+## A pergunta
+
+Quem estuda mais ganha mais. Mas quanto disso é o **estudo**? Quem chega à faculdade costuma ter também mais facilidade para aprender, mais disciplina e família com mais recursos, e tudo isso aumentaria o salário mesmo sem o diploma. Essas características não estão na base, ficam no erro da regressão e contaminam o coeficiente da escolaridade.
+
+David Card procurou algo que levasse uma pessoa a estudar mais **sem mexer diretamente no salário**. A ideia dele: crescer num município que tem faculdade. Quem mora perto não precisa pagar aluguel em outra cidade, e estudar sai mais barato. Se a proximidade só afeta o salário por meio do estudo, ela serve de **variável instrumental**.
+
+> **Quanto vale, em salário, um ano a mais de estudo? O MQO acerta esse número?**
+
+Card dividiu o prêmio Nobel de Economia de 2021 pelas contribuições empíricas à economia do trabalho.
+
+## Os dados
+
+```{webr}
+source("projetos/apoio.R")
+pessoas <- read.csv("projetos/card.csv")
+pessoas$lsal <- log(pessoas$salario)
+pessoas$regiao66 <- factor(pessoas$regiao66)
+pessoas$classe_pais <- factor(pessoas$classe_pais)
+summary(pessoas[, c("salario", "educacao", "idade", "experiencia", "qi")])
+```
+
+| Variável | O que é |
+|---|---|
+| `salario` | Salário por hora em 1976, em centavos de dólar |
+| `educacao`, `idade` | Anos de estudo e idade em 1976 |
+| `experiencia` | Experiência potencial: idade menos anos de estudo menos 6 |
+| `faculdade_perto` | 1 se havia faculdade de quatro anos no município em que morava em 1966 |
+| `negro`, `metropole`, `sul` | Características em 1976 (1 = sim) |
+| `metropole66`, `regiao66` | Onde morava em 1966 |
+| `educ_pai`, `educ_mae`, `classe_pais` e outras | Escolaridade dos pais e com quem morava aos 14 anos |
+| `qi` | Teste de QI feito na escola (falta para um terço da amostra) |
+
+```{webr}
+# quem cresceu perto de uma faculdade estudou mais? ganha mais?
+medias <- aggregate(cbind(educacao, lsal) ~ faculdade_perto, data = pessoas, FUN = mean)
+round(medias, 3)
+# estimador de Wald: a diferença de salário dividida pela diferença de estudo
+diff(medias$lsal) / diff(medias$educacao)
+```
+
+## A reprodução
+
+```{webr}
+library(ivreg)
+controles <- c("negro", "metropole", "sul", "metropole66", "regiao66", "educ_pai", "educ_mae",
+               "sem_info_pai", "sem_info_mae", "pai_e_mae14", "so_mae14", "classe_pais")
+x <- c("educacao", "experiencia", "I(experiencia^2)", controles)
+mqo <- lm(reformulate(x, "lsal"), data = pessoas)
+
+# a experiência depende dos anos de estudo, então também é endógena: o instrumento dela é a idade
+z <- c("faculdade_perto", "idade", "I(idade^2)", controles)
+vi <- ivreg(reformulate(x, "lsal"), reformulate(z), data = pessoas)
+```
+
+```{webr}
+artigo_mqo <- publicado(coef = c(educacao = 0.073), ep = c(educacao = 0.003), n = 3010)
+artigo_vi  <- publicado(coef = c(educacao = 0.132), ep = c(educacao = 0.049), n = 3010)
+tabela("Artigo MQO" = artigo_mqo, "Aqui MQO" = mqo, "Artigo VI" = artigo_vi, "Aqui VI" = vi,
+       so = c("educacao", "experiencia", "I(experiencia^2)", "negro", "metropole", "sul"))
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. Interprete o coeficiente da escolaridade no MQO e no VI. O salário está em `ln`: o que isso muda na leitura?
+2. Compare os dois erros-padrão. Construa o intervalo de 95% de cada estimativa. O intervalo do VI contém a estimativa do MQO?
+3. Antes de ver o resultado, para que lado você esperava que o viés do MQO fosse? Foi o que aconteceu?
+4. O estimador de Wald, sem controles, dá um número diferente do VI. O que os controles estão descontando?
+:::
+
+## 1ª apresentação: multicolinearidade
+
+A experiência é calculada como idade menos estudo menos 6. Veja o que acontece quando as três entram juntas.
+
+```{webr}
+juntas <- lm(lsal ~ educacao + experiencia + idade, data = pessoas)
+coef(juntas)
+```
+
+```{webr}
+round(vif(mqo)[c("educacao", "experiencia", "I(experiencia^2)")], 1)
+# a mesma regressão, com a experiência medida como desvio da média
+pessoas$exp_c <- pessoas$experiencia - mean(pessoas$experiencia)
+centrado <- lm(reformulate(c("educacao", "exp_c", "I(exp_c^2)", controles), "lsal"), data = pessoas)
+round(vif(centrado)[c("educacao", "exp_c", "I(exp_c^2)")], 1)
+tabela("Original" = mqo, "Centrado" = centrado, so = c("educacao", "experiencia", "I(experiencia^2)", "exp_c", "I(exp_c^2)"), casas = 4)
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. Por que o R devolveu `NA` no coeficiente da idade? Que nome tem esse caso extremo de multicolinearidade?
+2. Os FIV da experiência e do quadrado dela são altos. Isso atrapalha a estimativa que interessa, a da escolaridade?
+3. O que muda e o que não muda ao centrar a experiência?
+4. No MQO, "um ano a mais de estudo" mantendo a experiência constante significa o quê, na prática, sobre a idade da pessoa?
+:::
+
+## 2ª apresentação: heterocedasticidade e autocorrelação
+
+```{webr}
+library(ggplot2)
+pessoas$residuo <- resid(mqo); pessoas$previsto <- fitted(mqo)
+ggplot(pessoas, aes(previsto, residuo)) +
+  geom_hline(yintercept = 0, colour = "grey60") +
+  geom_point(colour = azul, alpha = 0.2) +
+  labs(x = "ln do salário previsto", y = "resíduo")
+```
+
+```{webr}
+library(lmtest); library(sandwich)
+bptest(mqo)                                                 # Breusch-Pagan. H0: variância constante
+bptest(mqo, ~ fitted(mqo) + I(fitted(mqo)^2))               # White, na forma reduzida
+tabela("MQO" = mqo, "MQO robusto" = mqo, "VI" = vi, "VI robusto" = vi, so = "educacao", casas = 4,
+       ep = list("MQO robusto" = vcovHC(mqo, type = "HC1"), "VI robusto" = vcovHC(vi, type = "HC1")))
+```
+
+```{webr}
+# e se o salário não estivesse em ln?
+em_centavos <- lm(reformulate(x, "salario"), data = pessoas)
+bptest(em_centavos)
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. Qual é a decisão nos testes de Breusch-Pagan e de White, a 5%?
+2. Os erros-padrão robustos mudam alguma conclusão? Isso combina com o resultado dos testes?
+3. Compare com o teste do modelo em centavos. O que o `ln` fez pela variância do erro?
+4. Por que não faz sentido testar autocorrelação nesta base?
+:::
+
+## 3ª apresentação: especificação e variáveis instrumentais
+
+**Uma saída: *proxy*.** Se o que falta é a habilidade, por que não usar o teste de QI?
+
+```{webr}
+com_qi <- subset(pessoas, !is.na(qi))
+sem_proxy <- lm(reformulate(x, "lsal"), data = com_qi)
+com_proxy <- lm(reformulate(c(x, "qi"), "lsal"), data = com_qi)
+tabela("Sem QI" = sem_proxy, "Com QI" = com_proxy, so = c("educacao", "qi"), casas = 4)
+resettest(mqo, power = 2:3)            # H0: a forma funcional está correta
+```
+
+**A outra saída: o instrumento.** Primeiro, ele é forte? Depois, ele é válido?
+
+```{webr}
+# primeiro estágio e forma reduzida (aqui a experiência entra como exógena, para o VI caber numa divisão)
+z2 <- c("faculdade_perto", "experiencia", "I(experiencia^2)", controles)
+estagio1 <- lm(reformulate(z2, "educacao"), data = pessoas)
+reduzida <- lm(reformulate(z2, "lsal"), data = pessoas)
+tabela("Estudo" = estagio1, "Salário" = reduzida, so = "faculdade_perto")
+c(VI = unname(coef(reduzida)["faculdade_perto"] / coef(estagio1)["faculdade_perto"]),
+  F_do_instrumento = summary(estagio1)$coefficients["faculdade_perto", "t value"]^2)
+```
+
+```{webr}
+# no modelo do artigo: instrumentos fracos (regra prática: F acima de 10) e Wu-Hausman (H0: a escolaridade é exógena)
+round(summary(vi, diagnostics = TRUE)$diagnostics[c("Weak instruments (educacao)", "Wu-Hausman"), ], 4)
+```
+
+```{webr}
+# quem cresceu perto de uma faculdade já tinha QI maior? sem controles e com a região de origem
+sem_controle <- lm(qi ~ faculdade_perto, data = com_qi)
+com_controle <- lm(qi ~ faculdade_perto + metropole66 + regiao66, data = com_qi)
+tabela("Sem controle" = sem_controle, "Com controle" = com_controle, so = "faculdade_perto")
+```
+
+```{webr}
+# a faculdade por perto pesa mais para quem? filhos de pais com menos e com mais estudo
+menos <- subset(pessoas, educ_pai < 9 | sem_info_pai == 1)
+mais  <- subset(pessoas, !(educ_pai < 9 | sem_info_pai == 1))
+f <- educacao ~ faculdade_perto + idade + I(idade^2) + negro + metropole + sul + metropole66 + regiao66
+tabela("Pais com menos" = lm(f, data = menos), "Pais com mais" = lm(f, data = mais), so = "faculdade_perto")
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. O que acontece com o retorno da escolaridade quando o QI entra? O QI resolve o problema da habilidade omitida?
+2. O instrumento é relevante? Use o primeiro estágio e o teste de instrumentos fracos.
+3. O instrumento é exógeno? Dê um motivo para desconfiar da proximidade da faculdade. O que o teste com o QI mostra, sem e com controles?
+4. Qual é a decisão do teste de Wu-Hausman? Com ela, você apresentaria o MQO ou o VI? Por que o teste pode falhar em enxergar uma diferença que existe?
+5. O VI mede o retorno para quem **mudou de decisão** por causa da faculdade. Quem são essas pessoas, segundo a última tabela? Isso ajuda a explicar por que o VI é maior que o MQO?
+6. O que esse artigo sugere sobre a interiorização das universidades em Mato Grosso?
+:::
+
+## Referências
+
+KLING, J. R. Interpreting instrumental variables estimates of the returns to schooling. *Journal of Business & Economic Statistics*, v. 19, n. 3, p. 358-364, 2001. Reproduz os números de Card e mostra de quem é o retorno que o VI mede.
+
+WOOLDRIDGE, J. M. *Introdução à econometria: uma abordagem moderna*. São Paulo: Cengage. Capítulo 15.
+
+Dados distribuídos no pacote `wooldridge` do R (`card`). As classes de escolaridade dos pais seguem o livro de códigos de Card.
+
+```{=html}
+<script src="projetos.js"></script>
+```

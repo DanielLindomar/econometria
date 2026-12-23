@@ -1,6 +1,6 @@
 ---
 title: "Aula 2 — Séries e tipos de dados"
-subtitle: "Curso de Python · Parte 1 — Fundamentos"
+subtitle: "[Curso de Python · Parte 1 — Fundamentos](curso-python.html)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 pyodide:
   packages:

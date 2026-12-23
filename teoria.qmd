@@ -1,0 +1,33 @@
+---
+pagetitle: "Teoria"
+description: "As propriedades dos estimadores, com a demonstração em notação matricial e um experimento que você roda para ver a propriedade acontecer."
+lang: pt-BR
+format:
+  html:
+    theme: [cosmo, estilo-curso.scss]
+    css: paginas.css
+page-layout: custom
+body-classes: ep-pag
+title-block-style: none
+title-block-banner: false
+section-divs: false
+number-sections: false
+toc: false
+engine: knitr
+---
+
+<!-- Página gerada por geradores/gera_paginas_site.py a partir de _catalogo.yml. Edite o catálogo, não este arquivo. -->
+
+```{=html}
+<div class="ep" role="main">
+<a id="quarto-document-content" tabindex="-1"></a>
+<div class="topo simples"><div class="larg"><h1>Teoria</h1><p>As propriedades dos estimadores, com a demonstração em notação matricial e um experimento que você roda para ver a propriedade acontecer.</p></div></div><div class="larg"><div class="estreito">
+<section class="level2" id="demonstracoes"><h2 class="so-leitor">Demonstrações</h2><ul class="licoes sem-n">
+<li><a href="teoria-modelo.html">O modelo e as hipóteses</a><span>Notação matricial, o estimador e as cinco hipóteses</span></li>
+<li><a href="teoria-nao-viesado.html">Não-tendenciosidade</a><span>Por que, em média, o MQO acerta o parâmetro</span></li>
+<li><a href="teoria-consistencia.html">Consistência</a><span>Por que o MQO se aproxima do parâmetro quando a amostra cresce</span></li>
+<li><a href="teoria-eficiencia.html">Eficiência (Gauss-Markov)</a><span>O MQO tem a menor variância entre os estimadores lineares não viesados</span></li>
+<li><a href="teoria-painel.html">Estimadores de painel</a><span>Como os efeitos fixos eliminam o efeito individual e o que o teste de Hausman compara</span></li></ul></section></div></div>
+</div>
+<script src="paginas.js"></script>
+```

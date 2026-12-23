@@ -1,6 +1,6 @@
 ---
 title: "Consistência do estimador de MQO"
-subtitle: "Prova de que plim β̂ = β, e por que isso não é o mesmo que não-tendenciosidade"
+subtitle: "[Teoria](teoria.html) · Prova de que plim β̂ = β, e por que isso não é o mesmo que não-tendenciosidade"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

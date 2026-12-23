@@ -1,0 +1,200 @@
+---
+title: "Projeto 10 — Gasolina cara faz dirigir menos?"
+subtitle: "[Econometria II · Projeto da disciplina](econ2.html#projeto)"
+author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
+webr:
+  packages:
+    - ggplot2
+    - lmtest
+    - sandwich
+    - plm
+  resources:
+    - projetos/baltagi_griffin.csv
+    - projetos/apoio.R
+number-sections: false
+engine: knitr
+---
+
+::: {.logo-topo}
+![](logo-unemat.png){width="110"}
+:::
+
+::: {.callout-note}
+## O artigo
+
+BALTAGI, B. H.; GRIFFIN, J. M. Gasoline demand in the OECD: an application of pooling and testing procedures. *European Economic Review*, v. 22, n. 2, p. 117-137, 1983.
+
+**Dados originais:** 18 países da OCDE, de 1960 a 1978 (342 observações).
+:::
+
+::: {.rodar-tudo}
+:::
+
+## A pergunta
+
+Em 1973 o preço do petróleo quadruplicou em poucos meses. Os governos queriam saber se um imposto sobre a gasolina faria as pessoas consumirem menos ou se só pesaria no bolso. A resposta depende de um número: a **elasticidade-preço** da demanda.
+
+Baltagi e Griffin juntaram dados de 18 países ricos por 19 anos e notaram que a resposta muda conforme a comparação. Entre países, a gasolina cara dos europeus anda junto com carros pequenos e cidades compactas. Dentro de um país, de um ano para o outro, os carros e as cidades são os mesmos, e só dá para dirigir um pouco menos. O modelo é uma curva de demanda em logaritmos:
+
+$$\ln \frac{Gas}{Carro} = \beta_0 + \beta_1 \ln \frac{Y}{N} + \beta_2 \ln \frac{P_{gas}}{P} + \beta_3 \ln \frac{Carros}{N} + u$$
+
+> **Quanto o consumo de gasolina cai quando o preço sobe 10%?**
+
+## Os dados
+
+```{webr}
+source("projetos/apoio.R")
+gasolina <- read.csv("projetos/baltagi_griffin.csv")
+library(plm)
+painel <- pdata.frame(gasolina, index = c("pais", "ano"))
+pdim(painel)
+summary(gasolina)
+```
+
+| Variável | O que é (todas em `ln`) |
+|---|---|
+| `l_consumo` | Consumo de gasolina por carro |
+| `l_renda` | Renda real por habitante |
+| `l_preco` | Preço real da gasolina |
+| `l_carros` | Carros por habitante |
+
+```{webr}
+library(ggplot2)
+ggplot(gasolina, aes(l_preco, l_consumo, group = pais)) +
+  geom_path(colour = azul, alpha = 0.6) +
+  geom_text(data = subset(gasolina, ano == 1978 & pais %in% c("Suécia", "Estados Unidos", "Turquia", "Itália", "Grécia", "Espanha")), aes(label = pais), size = 3.5, vjust = -0.6) +
+  labs(x = "ln do preço real da gasolina", y = "ln do consumo por carro")
+```
+
+## A reprodução
+
+```{webr}
+f <- l_consumo ~ l_renda + l_preco + l_carros
+agrupado <- plm(f, data = painel, model = "pooling")
+entre    <- plm(f, data = painel, model = "between")
+fixos    <- plm(f, data = painel, model = "within")
+aleat    <- plm(f, data = painel, model = "random")
+tabela("MQO" = agrupado, "Entre" = entre, "Ef. fixos" = fixos, "Ef. aleatórios" = aleat)
+```
+
+A tabela abaixo confere as elasticidades-preço com as publicadas por Baltagi em seu livro de econometria, que usa os mesmos dados.
+
+```{webr}
+preco <- function(x) publicado(coef = c(l_preco = x))
+tabela("Livro, entre" = preco(-0.964), "Aqui" = entre, "Livro, EF" = preco(-0.322), "Aqui" = fixos, "Livro, EA" = preco(-0.420), "Aqui" = aleat, so = "l_preco")
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. A reprodução confere com o publicado?
+2. Interprete a elasticidade-preço em cada coluna. Se o preço subir 10%, quanto cai o consumo por carro?
+3. Interprete também a elasticidade-renda. O sinal dos carros por habitante faz sentido?
+4. No gráfico, cada linha é um país. Compare a inclinação de cada linha com a inclinação do conjunto. O que você vê?
+:::
+
+## 1ª apresentação: multicolinearidade
+
+```{webr}
+mqo <- lm(f, data = gasolina)
+round(cor(gasolina[, c("l_consumo", "l_renda", "l_preco", "l_carros")]), 2)
+vif(mqo)
+```
+
+```{webr}
+# o que acontece quando os carros por habitante saem do modelo?
+sem_carros <- lm(l_consumo ~ l_renda + l_preco, data = gasolina)
+tabela("Com carros" = mqo, "Sem carros" = sem_carros)
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. Países mais ricos têm mais carros por habitante. A correlação é forte? Os FIV acusam multicolinearidade?
+2. A correlação simples entre preço e consumo é quase zero, mas no modelo o preço tem efeito forte. Como explicar?
+3. O que acontece com o sinal da renda quando os carros saem? É multicolinearidade ou variável omitida?
+4. Alguém propõe retirar os carros "para reduzir a multicolinearidade". O que você responde?
+:::
+
+## 2ª apresentação: heterocedasticidade e autocorrelação
+
+```{webr}
+gasolina$residuo <- resid(mqo)
+ggplot(gasolina, aes(ano, residuo)) + geom_hline(yintercept = 0, colour = "grey60") +
+  geom_line(colour = azul) + facet_wrap(~pais, nrow = 3) +
+  scale_x_continuous(breaks = c(1965, 1975), labels = c("65", "75")) + labs(x = NULL, y = "resíduo do MQO")
+```
+
+```{webr}
+library(lmtest); library(sandwich)
+bptest(mqo)                              # Breusch-Pagan. H0: variância constante
+pbgtest(agrupado, order = 1)             # H0: sem autocorrelação dentro de cada país
+pbgtest(fixos, order = 1)
+```
+
+```{webr}
+por_pais <- function(m) vcovHC(m, method = "arellano", type = "HC1", cluster = "group")
+tabela("MQO" = agrupado, "MQO agrup." = agrupado, "EF" = fixos, "EF agrup." = fixos,
+       ep = list("MQO agrup." = por_pais(agrupado), "EF agrup." = por_pais(fixos)))
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. Nos gráficos, os resíduos de um país mudam de sinal ao longo dos anos? O que isso indica?
+2. Qual é a decisão nos testes? O problema aqui é heterocedasticidade, autocorrelação ou os dois?
+3. Quanto crescem os erros-padrão quando são agrupados por país? As elasticidades continuam significativas?
+4. Os efeitos fixos eliminam a autocorrelação?
+:::
+
+## 3ª apresentação: dados em painel
+
+```{webr}
+pFtest(fixos, agrupado)          # H0: não há diferenças fixas entre os países
+phtest(fixos, aleat)             # Hausman. H0: os efeitos dos países não têm relação com as variáveis
+```
+
+```{webr}
+# efeitos fixos de país e de ano, e primeiras diferenças
+dois <- plm(f, data = painel, model = "within", effect = "twoways")
+difs <- plm(f, data = painel, model = "fd")
+tabela("Ef. fixos" = fixos, "País e ano" = dois, "1as diferenças" = difs)
+```
+
+Na base, a Suécia aparece com renda menor que a da Turquia e com a gasolina mais barata de todos os países. Isso parece erro na conversão da moeda, e não a economia sueca. O que muda sem ela?
+
+```{webr}
+medias <- aggregate(cbind(l_renda, l_preco) ~ pais, data = gasolina, FUN = mean)
+head(medias[order(medias$l_renda), ], 4)
+sem_suecia <- pdata.frame(subset(gasolina, pais != "Suécia"), index = c("pais", "ano"))
+tabela("Entre" = entre, "Entre, sem Suécia" = plm(f, data = sem_suecia, model = "between"),
+       "Ef. fixos" = fixos, "EF, sem Suécia" = plm(f, data = sem_suecia, model = "within"), so = c("l_renda", "l_preco", "l_carros"))
+```
+
+```{webr}
+# e se cada país tiver a sua própria elasticidade?
+por_pais_preco <- sapply(split(gasolina, gasolina$pais), function(g) coef(lm(f, data = g))[["l_preco"]])
+round(sort(por_pais_preco), 2)
+pooltest(fixos, pvcm(f, data = painel, model = "within"))     # H0: as inclinações são iguais em todos os países
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. O que os testes F e de Hausman decidem? Qual estimador você escolhe?
+2. Baltagi e Griffin leem a comparação entre países como resposta de **longo prazo** e a comparação dentro do país como resposta de **curto prazo**. Isso faz sentido? O que as pessoas conseguem mudar em um ano e o que só mudam em vinte?
+3. O que acontece com a elasticidade-renda quando entram os efeitos de ano? Que acontecimento comum a todos os países pode estar por trás disso?
+4. Tirar a Suécia muda a comparação entre países e quase não muda os efeitos fixos. Por quê? Pense no que os efeitos fixos fazem com um erro de unidade, que é o mesmo todos os anos.
+5. As elasticidades são parecidas entre os países? O que o teste conclui, e o que se perde ao usar um número só?
+6. Um imposto que aumente em 10% o preço da gasolina reduz quanto o consumo no curto e no longo prazo? No Brasil, onde o motorista pode trocar gasolina por etanol, você esperaria um efeito maior ou menor?
+:::
+
+## Referências
+
+BALTAGI, B. H. *Econometrics*. 5. ed. Berlin: Springer, 2011. Capítulo 12. Usa o mesmo exemplo.
+
+Dados distribuídos no pacote `plm` do R (`Gasoline`).
+
+```{=html}
+<script src="projetos.js"></script>
+```

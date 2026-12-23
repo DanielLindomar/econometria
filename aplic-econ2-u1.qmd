@@ -1,6 +1,6 @@
 ---
 title: "Aplicação 7 — O modelo é ótimo, mas nenhuma variável presta"
-subtitle: "Econometria II · Multicolinearidade em uso"
+subtitle: "[Econometria II · Multicolinearidade em uso](econ2.html#unidade-4)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

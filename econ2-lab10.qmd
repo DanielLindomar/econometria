@@ -1,6 +1,6 @@
 ---
 title: "Laboratório 10 — Dados em painel"
-subtitle: "Econometria II · Unidade 7 — Econometria de dados em painel"
+subtitle: "[Econometria II · Unidade 7 — Econometria de dados em painel](econ2.html#unidade-7)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

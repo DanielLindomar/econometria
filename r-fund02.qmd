@@ -1,6 +1,6 @@
 ---
 title: "Aula 2 — Vetores e tipos de dados"
-subtitle: "Curso de R · Parte 1 — Fundamentos"
+subtitle: "[Curso de R · Parte 1 — Fundamentos](curso-r.html)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 engine: knitr
 ---

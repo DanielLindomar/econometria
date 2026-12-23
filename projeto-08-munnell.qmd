@@ -1,0 +1,203 @@
+---
+title: "Projeto 8 — Estrada gera crescimento?"
+subtitle: "[Econometria II · Projeto da disciplina](econ2.html#projeto)"
+author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
+webr:
+  packages:
+    - ggplot2
+    - lmtest
+    - sandwich
+    - plm
+  resources:
+    - projetos/munnell.csv
+    - projetos/apoio.R
+number-sections: false
+engine: knitr
+---
+
+::: {.logo-topo}
+![](logo-unemat.png){width="110"}
+:::
+
+::: {.callout-note}
+## O artigo
+
+MUNNELL, A. H. How does public infrastructure affect regional economic performance? *New England Economic Review*, Boston, p. 11-32, set./out. 1990.
+
+**Dados originais:** 48 estados americanos, de 1970 a 1986 (816 observações).
+:::
+
+::: {.rodar-tudo}
+:::
+
+## A pergunta
+
+No fim dos anos 1980, a produtividade americana crescia pouco e as estradas e pontes caíam aos pedaços. Aschauer (1989) juntou as duas coisas: com dados nacionais, estimou que o **capital público** tinha um efeito enorme sobre a produção, e o investimento em infraestrutura virou bandeira política.
+
+Alicia Munnell, economista do Federal Reserve de Boston, repetiu a pergunta com dados dos **estados**, que dão muito mais observações. O modelo é uma função de produção Cobb-Douglas com três fatores, mais a taxa de desemprego para captar o ciclo econômico:
+
+$$\ln Y = \beta_0 + \beta_1 \ln K_{priv} + \beta_2 \ln L + \beta_3 \ln K_{pub} + \beta_4 U + u$$
+
+> **Mais estradas, escolas e redes de água aumentam a produção de um estado? Ou os estados mais ricos é que constroem mais?**
+
+## Os dados
+
+```{webr}
+source("projetos/apoio.R")
+estados <- read.csv("projetos/munnell.csv")
+head(estados)
+library(plm)
+painel <- pdata.frame(estados, index = c("estado", "ano"))
+pdim(painel)
+```
+
+| Variável | O que é | Unidade |
+|---|---|---|
+| `pib` | Produto do estado | milhões de dólares de 1982 |
+| `k_publico` | Capital público: estradas, água e esgoto, outros prédios e obras | milhões de dólares de 1982 |
+| `k_privado` | Capital privado | milhões de dólares de 1982 |
+| `emprego` | Empregos fora da agricultura | milhares |
+| `desemprego` | Taxa de desemprego | % |
+
+```{webr}
+library(ggplot2)
+ggplot(estados, aes(log(k_publico), log(pib))) +
+  geom_point(colour = azul, alpha = 0.25) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = verde) +
+  labs(x = "ln do capital público", y = "ln do produto do estado")
+```
+
+## A reprodução
+
+**Tabela 5 do artigo, equação 3.** Os 816 pares estado-ano entram como se fossem observações independentes. O artigo informa estatísticas t; aqui elas foram convertidas em erros-padrão.
+
+```{webr}
+f <- log(pib) ~ log(k_privado) + log(emprego) + log(k_publico) + desemprego
+mqo <- lm(f, data = estados)
+b <- c("log(k_privado)" = 0.31, "log(emprego)" = 0.59, "log(k_publico)" = 0.15, desemprego = -0.007)
+artigo <- publicado(coef = b, ep = abs(b / c(30.1, 43.2, 9.0, 4.7)), n = 816, r2 = 0.993)
+tabela("No artigo" = artigo, "Aqui" = mqo, so = names(b))
+summary(mqo)$coefficients[, "t value"]
+```
+
+```{webr}
+# a soma dos três coeficientes são os retornos de escala
+sum(coef(mqo)[c("log(k_privado)", "log(emprego)", "log(k_publico)")])
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. A reprodução confere com o artigo?
+2. Interprete o coeficiente do capital público: se um estado aumentar em 10% o seu capital público, o que acontece com o produto?
+3. O efeito é grande? Compare com o do capital privado.
+4. Interprete a soma dos coeficientes. Por que a taxa de desemprego está no modelo?
+5. Só com esta tabela, você recomendaria ao governo investir em infraestrutura?
+:::
+
+## 1ª apresentação: multicolinearidade
+
+```{webr}
+round(cor(log(estados[, c("k_privado", "emprego", "k_publico")])), 3)
+vif(mqo)
+```
+
+Estados grandes têm mais de tudo. Medindo o produto e os capitais **por trabalhador**, o tamanho sai da conta.
+
+```{webr}
+por_trabalhador <- lm(log(pib / emprego) ~ log(k_privado / emprego) + log(k_publico / emprego) + log(emprego) + desemprego, data = estados)
+tabela("Por trabalhador" = por_trabalhador)
+vif(por_trabalhador)
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. Os FIV acusam multicolinearidade? Por que essas três variáveis andam juntas?
+2. Mesmo assim, todos os coeficientes são muito significativos. Como isso é possível? O que compensa a multicolinearidade aqui?
+3. Compare os coeficientes dos dois capitais nos dois modelos. Mudaram? E os FIV?
+4. O que o coeficiente do emprego significa no modelo por trabalhador?
+:::
+
+## 2ª apresentação: heterocedasticidade e autocorrelação
+
+```{webr}
+estados$residuo <- resid(mqo)
+alguns <- c("Connecticut", "Louisiana", "Wyoming", "New Jersey", "Alabama", "Mississippi", "South Carolina", "Tennessee")
+ggplot(subset(estados, estado %in% alguns), aes(ano, residuo)) +
+  geom_hline(yintercept = 0, colour = "grey60") +
+  geom_line(colour = azul) + facet_wrap(~estado, nrow = 2) +
+  scale_x_continuous(breaks = c(1974, 1982), labels = c("74", "82")) + labs(x = NULL, y = "resíduo do MQO")
+```
+
+```{webr}
+library(lmtest); library(sandwich)
+bptest(mqo)                                              # Breusch-Pagan. H0: variância constante
+agrupado <- plm(f, data = painel, model = "pooling")     # o mesmo MQO, na linguagem de painel
+pbgtest(agrupado, order = 1)                             # H0: sem autocorrelação dentro de cada estado
+# que parte da variação do resíduo é diferença fixa entre estados?
+summary(lm(residuo ~ factor(estado), data = estados))$r.squared
+```
+
+```{webr}
+# erros-padrão agrupados por estado: aceitam heterocedasticidade e autocorrelação dentro do estado
+por_estado <- function(m) vcovHC(m, method = "arellano", type = "HC1", cluster = "group")
+tabela("MQO" = agrupado, "Agrupado por estado" = agrupado, ep = list("Agrupado por estado" = por_estado(agrupado)))
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. No gráfico, os resíduos de cada estado cruzam o zero ou ficam sempre do mesmo lado? O que isso significa?
+2. Qual é a decisão nos testes de Breusch-Pagan e de Breusch-Godfrey?
+3. O que acontece com o erro-padrão do capital público quando ele é agrupado por estado? O efeito continua significativo?
+4. São 816 observações, mas quantas informações realmente independentes?
+5. Os erros-padrão agrupados resolvem a incerteza. Eles resolvem também o viés, se houver?
+:::
+
+## 3ª apresentação: dados em painel
+
+Cada estado tem clima, localização, petróleo e história próprios. Se essas diferenças fixas afetam ao mesmo tempo o produto e o capital público, o MQO as confunde com o efeito das estradas. Os dados em painel permitem comparar **cada estado com ele mesmo**, ao longo dos anos.
+
+```{webr}
+entre  <- plm(f, data = painel, model = "between")
+fixos  <- plm(f, data = painel, model = "within")
+aleat  <- plm(f, data = painel, model = "random")
+difs   <- plm(f, data = painel, model = "fd")
+tabela("MQO" = agrupado, "Entre" = entre, "Ef. fixos" = fixos, "Ef. aleatórios" = aleat, "1as difs." = difs, so = names(b))
+```
+
+```{webr}
+pFtest(fixos, agrupado)          # H0: não há diferenças fixas entre os estados
+phtest(fixos, aleat)             # Hausman. H0: os efeitos dos estados não têm relação com as variáveis do modelo
+```
+
+```{webr}
+# efeitos fixos com erros-padrão agrupados e com efeitos de ano
+dois <- plm(f, data = painel, model = "within", effect = "twoways")
+tabela("Ef. fixos" = fixos, "EF, agrupado" = fixos, "EF estado e ano" = dois, so = names(b), ep = list("EF, agrupado" = por_estado(fixos)))
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. O que acontece com o coeficiente do capital público quando se controla pelo estado? E com os do capital privado e do emprego?
+2. O que o teste F e o de Hausman decidem? Qual estimador você escolhe?
+3. "Entre" compara estados diferentes; "efeitos fixos" compara o mesmo estado em anos diferentes. Por que as duas comparações contam histórias tão diferentes?
+4. Então estrada não gera crescimento? Pense no que os efeitos fixos **não** conseguem ver: obras que demoram para dar resultado, estradas que beneficiam o estado vizinho, capital público que quase não muda de um ano para o outro.
+5. O que você diria hoje a um governador que usasse o número de 1990 para defender uma obra? E sobre uma ferrovia em Mato Grosso, que dados pediria?
+:::
+
+## Referências
+
+ASCHAUER, D. A. Is public expenditure productive? *Journal of Monetary Economics*, v. 23, n. 2, p. 177-200, 1989.
+
+BALTAGI, B. H.; PINNOI, N. Public capital stock and state productivity growth: further evidence from an error components model. *Empirical Economics*, v. 20, n. 2, p. 351-359, 1995.
+
+HOLTZ-EAKIN, D. Public-sector capital and the productivity puzzle. *The Review of Economics and Statistics*, v. 76, n. 1, p. 12-21, 1994.
+
+Dados distribuídos no pacote `plm` do R (`Produc`).
+
+```{=html}
+<script src="projetos.js"></script>
+```

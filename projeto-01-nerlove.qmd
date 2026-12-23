@@ -1,0 +1,247 @@
+---
+title: "Projeto 1 — Por que a luz era monopólio?"
+subtitle: "[Econometria II · Projeto da disciplina](econ2.html#projeto)"
+author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
+webr:
+  packages:
+    - ggplot2
+    - lmtest
+    - sandwich
+  resources:
+    - projetos/nerlove.csv
+    - projetos/apoio.R
+number-sections: false
+engine: knitr
+---
+
+::: {.logo-topo}
+![](logo-unemat.png){width="110"}
+:::
+
+::: {.callout-note}
+## O artigo
+
+NERLOVE, M. Returns to scale in electricity supply. In: CHRIST, C. F. et al. *Measurement in economics*. Stanford: Stanford University Press, 1963. p. 167-198.
+
+**Dados originais:** 145 geradoras de energia dos Estados Unidos em 1955.
+:::
+
+::: {.rodar-tudo}
+:::
+
+## A pergunta
+
+Durante décadas, quase todo país tratou a energia elétrica como monopólio: uma empresa por região, com tarifa regulada pelo governo. A justificativa é a **economia de escala**. Se dobrar a produção custa menos que o dobro, uma empresa grande gera energia mais barata que duas pequenas, e a concorrência só encarece a conta.
+
+Marc Nerlove foi medir se isso era verdade. Ele partiu de um fato do setor: a geradora não escolhe quanto produzir, porque tem de atender à demanda, nem o preço dos insumos. O que ela escolhe é a combinação de trabalho, capital e combustível que custa menos. Por isso, em vez da função de produção, ele estimou a **função custo**:
+
+$$\ln C = \beta_1 + \beta_2 \ln Q + \beta_3 \ln P_L + \beta_4 \ln P_K + \beta_5 \ln P_F + u$$
+
+O grau de **retornos de escala** é $1/\beta_2$. Acima de 1, há economias de escala; igual a 1, o custo cresce na mesma proporção da produção.
+
+> **Produzir mais barateia cada quilowatt-hora? Até que tamanho de empresa?**
+
+## Os dados
+
+```{webr}
+source("projetos/apoio.R")
+empresas <- read.csv("projetos/nerlove.csv")
+head(empresas)
+summary(empresas)
+```
+
+| Variável | O que é | Unidade |
+|---|---|---|
+| `custo` | Custo total de geração | milhões de dólares |
+| `producao` | Energia gerada | milhões de kWh |
+| `p_trabalho` | Salário | dólares por hora |
+| `p_capital` | Preço do capital | índice |
+| `p_combustivel` | Preço do combustível | centavos de dólar por milhão de BTU |
+
+```{webr}
+library(ggplot2)
+ggplot(empresas, aes(log(producao), log(custo))) +
+  geom_point(colour = azul, alpha = 0.6) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = verde) +
+  labs(x = "ln da produção", y = "ln do custo")
+```
+
+## A reprodução
+
+```{webr}
+completo <- lm(log(custo) ~ log(producao) + log(p_trabalho) + log(p_capital) + log(p_combustivel),
+               data = empresas)
+summary(completo)
+```
+
+A coluna "Publicado" traz os números de Hayashi (2000, seção 1.7), que refez o modelo de Nerlove com os mesmos dados.
+
+```{webr}
+hayashi <- publicado(coef = c("log(producao)" = 0.72, "log(p_trabalho)" = 0.44, "log(p_capital)" = -0.22, "log(p_combustivel)" = 0.43),
+                     ep   = c("log(producao)" = 0.017, "log(p_trabalho)" = 0.29, "log(p_capital)" = 0.34, "log(p_combustivel)" = 0.10),
+                     n = 145, r2 = 0.926)
+tabela("Publicado" = hayashi, "Aqui" = completo, so = names(coef(completo))[-1])
+1 / coef(completo)["log(producao)"]     # retornos de escala
+```
+
+Se todos os preços dobram, o custo tem de dobrar. Isso obriga os coeficientes dos três preços a somar 1. A restrição entra no modelo dividindo o custo e os preços pelo preço do combustível.
+
+```{webr}
+restrito <- lm(log(custo / p_combustivel) ~ log(producao) + log(p_trabalho / p_combustivel) + log(p_capital / p_combustivel),
+               data = empresas)
+summary(restrito)
+```
+
+```{webr}
+# H0: os coeficientes dos três preços somam 1
+gl <- df.residual(completo)
+F1 <- (sum(resid(restrito)^2) - sum(resid(completo)^2)) / (sum(resid(completo)^2) / gl)
+c(F = F1, valor_p = pf(F1, 1, gl, lower.tail = FALSE))
+# H0: retornos constantes de escala (coeficiente do ln da produção igual a 1)
+t1 <- (coef(restrito)["log(producao)"] - 1) / sqrt(vcov(restrito)["log(producao)", "log(producao)"])
+c(t = unname(t1), valor_p = 2 * pt(-abs(unname(t1)), df.residual(restrito)))
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. A reprodução confere com o publicado? Onde aparece alguma diferença, e de que tamanho?
+2. Interprete o coeficiente do `ln` da produção como elasticidade: se a empresa gerar 10% a mais, quanto muda o custo?
+3. Calcule e interprete os retornos de escala. A hipótese de retornos constantes é rejeitada?
+4. Pela teoria, o coeficiente de cada preço é a participação daquele insumo no custo, um número entre 0 e 1. Algum coeficiente do modelo completo contraria a teoria? Ele é significativo?
+5. Os dados aceitam a restrição de que os três preços somam 1? O que se ganha ao impô-la?
+:::
+
+## 1ª apresentação: multicolinearidade
+
+```{webr}
+round(cor(log(empresas[, c("producao", "p_trabalho", "p_capital", "p_combustivel")])), 2)
+vif(completo)
+# quanto cada preço varia entre as empresas (desvio-padrão dividido pela média)
+round(sapply(empresas[, c("p_trabalho", "p_capital", "p_combustivel")], function(x) sd(x) / mean(x)), 2)
+```
+
+Nerlove suspeitou que a relação entre custo e produção não fosse uma reta e acrescentou o quadrado do `ln` da produção.
+
+```{webr}
+empresas$lq <- log(empresas$producao)
+quadratico <- lm(log(custo / p_combustivel) ~ lq + I(lq^2) + log(p_trabalho / p_combustivel) + log(p_capital / p_combustivel),
+                 data = empresas)
+vif(quadratico)
+```
+
+```{webr}
+# a mesma regressão, com o ln da produção medido como desvio da média
+empresas$lq_c <- empresas$lq - mean(empresas$lq)
+centrado <- lm(log(custo / p_combustivel) ~ lq_c + I(lq_c^2) + log(p_trabalho / p_combustivel) + log(p_capital / p_combustivel),
+               data = empresas)
+vif(centrado)
+tabela("Quadrático" = quadratico, "Centrado" = centrado)
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. No modelo completo, os FIV indicam multicolinearidade?
+2. O preço do capital não é significativo. A culpa é da multicolinearidade ou de outra coisa? Use o FIV e a variação do preço do capital entre as empresas.
+3. Por que o FIV dispara quando o quadrado entra no modelo?
+4. Compare as colunas "Quadrático" e "Centrado". O que mudou? O que ficou idêntico (R², coeficiente do quadrado, erros-padrão dos preços)?
+5. Diante disso, a multicolinearidade entre uma variável e o seu quadrado é um problema a corrigir?
+:::
+
+## 2ª apresentação: heterocedasticidade e autocorrelação
+
+```{webr}
+empresas$residuo <- resid(restrito)
+ggplot(empresas, aes(lq, residuo)) +
+  geom_hline(yintercept = 0, colour = "grey60") +
+  geom_point(colour = azul, alpha = 0.6) +
+  labs(x = "ln da produção", y = "resíduo do modelo restrito")
+```
+
+```{webr}
+library(lmtest); library(sandwich)
+bptest(restrito)                                      # Breusch-Pagan. H0: variância constante
+bptest(restrito, ~ lq + I(lq^2), data = empresas)     # White, só com a produção. H0: variância constante
+dwtest(restrito)                                      # Durbin-Watson. As empresas estão em ordem de tamanho
+```
+
+```{webr}
+tabela("MQO" = restrito, "Robusto" = restrito, ep = list("Robusto" = vcovHC(restrito, type = "HC1")))
+```
+
+```{webr}
+# mínimos quadrados ponderados: peso maior para as empresas cujo erro varia menos
+variancia <- lm(log(residuo^2) ~ lq, data = empresas)
+ponderado <- lm(log(custo / p_combustivel) ~ log(producao) + log(p_trabalho / p_combustivel) + log(p_capital / p_combustivel),
+                data = empresas, weights = 1 / exp(fitted(variancia)))
+tabela("MQO" = restrito, "Ponderado" = ponderado)
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. Descreva o gráfico dos resíduos. O que acontece com a dispersão quando a empresa cresce? E o nível dos resíduos, fica em torno de zero em todos os tamanhos?
+2. Qual é a decisão nos testes de Breusch-Pagan e de White, a 5%?
+3. O que muda entre "MQO" e "Robusto": o coeficiente, o erro-padrão ou os dois? Alguma conclusão se altera?
+4. Em corte transversal, o Durbin-Watson normalmente não faz sentido. Aqui as empresas estão ordenadas da menor para a maior. O que o valor encontrado pode estar mostrando?
+5. O MQO e o ponderado dão elasticidades diferentes. Se o modelo estivesse certo, os dois deveriam acertar o mesmo alvo. O que essa distância sugere?
+:::
+
+## 3ª apresentação: especificação
+
+```{webr}
+resettest(restrito, power = 2:3)       # H0: a forma funcional está correta
+resettest(quadratico, power = 2:3)
+tabela("Restrito" = restrito, "Quadrático" = quadratico)
+```
+
+No modelo quadrático, os retornos de escala dependem do tamanho: $1/(\beta_Q + 2\,\beta_{QQ} \ln Q)$.
+
+```{webr}
+b <- coef(quadratico)
+tamanho <- c(50, 300, 1000, 3000, 10000)
+data.frame(producao = tamanho, retornos = round(1 / (b["lq"] + 2 * b["I(lq^2)"] * log(tamanho)), 2))
+```
+
+Nerlove também dividiu as empresas em cinco grupos de 29, da menor para a maior, e estimou uma função custo para cada grupo.
+
+```{webr}
+empresas$grupo <- rep(1:5, each = 29)
+modelos <- lapply(split(empresas, empresas$grupo), function(g) lm(formula(restrito), data = g))
+elasticidade <- sapply(modelos, function(m) unname(coef(m)["log(producao)"]))
+data.frame(grupo = 1:5,
+           menor = tapply(empresas$producao, empresas$grupo, min),
+           maior = tapply(empresas$producao, empresas$grupo, max),
+           elasticidade = round(elasticidade, 2), retornos = round(1 / elasticidade, 2))
+```
+
+```{webr}
+# teste de Chow. H0: os cinco grupos têm os mesmos coeficientes
+sq_junto <- sum(resid(restrito)^2)
+sq_grupos <- sum(sapply(modelos, function(m) sum(resid(m)^2)))
+F2 <- ((sq_junto - sq_grupos) / 16) / (sq_grupos / 125)
+c(F = F2, valor_p = pf(F2, 16, 125, lower.tail = FALSE))
+```
+
+::: {.callout-note}
+## O que você precisa responder
+
+1. O que o teste RESET diz sobre o modelo restrito? E sobre o quadrático?
+2. Como os retornos de escala mudam com o tamanho da empresa? O modelo quadrático e os cinco grupos contam a mesma história?
+3. As maiores geradoras de 1955 ainda tinham economias de escala?
+4. O que o seu resultado diz sobre a ideia de que a geração de energia é um monopólio natural? E se a tecnologia permitir usinas pequenas e eficientes, como as solares?
+5. Qual modelo você apresentaria como final, e com quais erros-padrão? Justifique com os testes das três etapas.
+:::
+
+## Referências
+
+CHRISTENSEN, L. R.; GREENE, W. H. Economies of scale in U.S. electric power generation. *Journal of Political Economy*, v. 84, n. 4, p. 655-676, 1976. Refaz o estudo com dados de 1970.
+
+HAYASHI, F. *Econometrics*. Princeton: Princeton University Press, 2000. Seção 1.7.
+
+Dados distribuídos no pacote `Ecdat` do R (`Nerlove`).
+
+```{=html}
+<script src="projetos.js"></script>
+```

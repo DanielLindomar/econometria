@@ -1,6 +1,6 @@
 ---
 title: "Laboratório 3 — Introdução à estatística"
-subtitle: "Econometria I · Unidade 1 — Introdução ao modelo de regressão linear"
+subtitle: "[Econometria I · Unidade 1 — Introdução ao modelo de regressão linear](econ1.html#unidade-1)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

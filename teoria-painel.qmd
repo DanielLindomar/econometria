@@ -1,6 +1,6 @@
 ---
 title: "Os estimadores de dados em painel"
-subtitle: "Por que a transformação within elimina o efeito individual, quando efeitos aleatórios é melhor, e o que o Hausman testa"
+subtitle: "[Teoria](teoria.html) · Por que a transformação within elimina o efeito individual, quando efeitos aleatórios é melhor, e o que o Hausman testa"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

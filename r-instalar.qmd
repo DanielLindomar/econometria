@@ -1,6 +1,6 @@
 ---
 title: "Instalar o R e o RStudio"
-subtitle: "Curso de R · No seu computador"
+subtitle: "[Curso de R · No seu computador](curso-r.html)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 number-sections: false
 engine: knitr

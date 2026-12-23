@@ -1,6 +1,6 @@
 ---
 title: "Aplicação 6 — O modelo que ajusta melhor é o que prevê pior"
-subtitle: "Econometria I · Unidade 6 — previsão econômica em uso"
+subtitle: "[Econometria I · Unidade 6 — previsão econômica em uso](econ1.html#unidade-6)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

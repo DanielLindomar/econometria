@@ -1,6 +1,6 @@
 ---
 title: "Laboratório 8 — Heterocedasticidade e autocorrelação"
-subtitle: "Econometria II · Unidade 5 — Diagnóstico de regressão II"
+subtitle: "[Econometria II · Unidade 5 — Diagnóstico de regressão II](econ2.html#unidade-5)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

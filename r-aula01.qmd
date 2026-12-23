@@ -1,6 +1,6 @@
 ---
 title: "Aula 1 — Introdução ao R"
-subtitle: "Curso de R · Unidade 7 — Pacote estatístico R"
+subtitle: "[Curso de R · Unidade 7 — Pacote estatístico R](curso-r.html)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

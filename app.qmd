@@ -1,0 +1,39 @@
+---
+pagetitle: "Avaliação de Políticas"
+description: "O programa fez diferença? Retorno econômico e métodos para medir o impacto de uma política."
+lang: pt-BR
+format:
+  html:
+    theme: [cosmo, estilo-curso.scss]
+    css: paginas.css
+page-layout: custom
+body-classes: ep-pag
+title-block-style: none
+title-block-banner: false
+section-divs: false
+number-sections: false
+toc: false
+engine: knitr
+---
+
+<!-- Página gerada por geradores/gera_paginas_site.py a partir de _catalogo.yml. Edite o catálogo, não este arquivo. -->
+
+```{=html}
+<div class="ep" role="main">
+<a id="quarto-document-content" tabindex="-1"></a>
+<div class="topo escuro"><div class="larg"><div><h1>Avaliação de Políticas Econômicas e Sociais</h1><p>Um programa pode gastar bem, atender muita gente e não mudar nada. A disciplina ensina a separar o que a política causou do que teria acontecido sem ela.</p><dl class="fatos"><dt>Carga horária</dt><dd>60 horas</dd><dt>Situação</dt><dd>Página em preparação para a turma de 2027.1</dd></dl></div><svg class="grafico" viewBox="0 0 320 188" aria-hidden="true" focusable="false"><path class="eixo" d="M14 20V162H306"/><text x="14" y="13">emprego por loja</text><text x="48" y="178" text-anchor="middle">antes</text><text x="210" y="178" text-anchor="middle">depois</text><path class="ln" d="M48 37.2L210 72.5"/><path class="ln" d="M48 107.9L210 101.4"/><path class="cf" d="M48 107.9L210 143.2"/><circle class="no" cx="48" cy="37.2" r="3.6"/><circle class="no" cx="210" cy="72.5" r="3.6"/><circle class="no" cx="48" cy="107.9" r="3.6"/><circle class="no" cx="210" cy="101.4" r="3.6"/><g class="modelo"><path class="aj" d="M219 101.4V143.2"/><text class="ef" x="227" y="126.3">efeito</text></g><text x="219" y="76.5">sem a política</text><text x="219" y="96.4">com a política</text></svg></div></div><div class="larg corpo"><nav class="mapa" aria-label="Nesta disciplina"><p>Nesta disciplina</p><ul>
+<li><a href="#unidade-1"><span class="n">1</span><span>Políticas públicas: conceitos básicos</span></a></li>
+<li><a href="#unidade-2"><span class="n">2</span><span>O ciclo das políticas públicas</span></a></li>
+<li><a href="#unidade-3"><span class="n">3</span><span>Avaliação econômica de políticas e projetos sociais</span></a></li>
+<li><a href="#unidade-4"><span class="n">4</span><span>Processo de avaliação</span></a></li>
+<li><a href="#unidade-5"><span class="n">5</span><span>Avaliação de impacto</span></a></li>
+<li><a href="#unidade-6"><span class="n">6</span><span>Aplicações econométricas</span></a></li></ul></nav><div>
+<section class="unidade level2" id="unidade-1"><h2><span class="n">Unidade 1</span> Políticas públicas: conceitos básicos</h2><div class="bloco"><dl><div class="passo"><dt>Assista</dt><dd><ul class="aulas sem-numero"><li><button type="button" class="aula" aria-expanded="false" data-id="r8iuL2UXDfY" data-titulo="Políticas públicas: conceitos"><span class="t">Políticas públicas: conceitos <span class="fora">(canal Nead Unicentro)</span></span><span class="d"><span class="so-leitor">duração </span>14:53</span></button></li><li><button type="button" class="aula" aria-expanded="false" data-id="c_W1bxSAr3c" data-titulo="Políticas públicas"><span class="t">Políticas públicas <span class="fora">(canal Pan Sophia)</span></span><span class="d"><span class="so-leitor">duração </span>14:39</span></button></li></ul></dd></div><div class="passo"><dt>Faça</dt><dd><ul class="breve"><li><span>Leitura guiada</span><span class="etiqueta">em preparação</span></li></ul></dd></div></dl></div></section>
+<section class="unidade level2" id="unidade-2"><h2><span class="n">Unidade 2</span> O ciclo das políticas públicas</h2><div class="bloco"><dl><div class="passo"><dt>Assista</dt><dd><ul class="aulas sem-numero"><li><button type="button" class="aula" aria-expanded="false" data-id="78fgzqFATR0" data-titulo="Ciclo de políticas públicas"><span class="t">Ciclo de políticas públicas <span class="fora">(canal Pan Sophia)</span></span><span class="d"><span class="so-leitor">duração </span>15:58</span></button></li></ul></dd></div><div class="passo"><dt>Faça</dt><dd><ul class="breve"><li><span>Leitura guiada com casos de Mato Grosso</span><span class="etiqueta">em preparação</span></li></ul></dd></div></dl></div></section>
+<section class="unidade level2" id="unidade-3"><h2><span class="n">Unidade 3</span> Avaliação econômica de políticas e projetos sociais</h2><div class="bloco"><dl><div class="passo"><dt>Leia</dt><dd><p>Itaú Social (2015), Avaliação econômica de projetos sociais.</p></dd></div><div class="passo"><dt>Faça</dt><dd><ul class="breve"><li><span>Laboratório 1: Retorno econômico (VPL, TIR e benefício-custo)</span><span class="etiqueta">em preparação</span></li></ul></dd></div></dl></div></section>
+<section class="unidade level2" id="unidade-4"><h2><span class="n">Unidade 4</span> Processo de avaliação</h2><div class="bloco"><dl><div class="passo"><dt>Faça</dt><dd><ul class="breve"><li><span>Teoria da mudança, marco lógico e indicadores</span><span class="etiqueta">em preparação</span></li></ul></dd></div></dl></div></section>
+<section class="unidade level2" id="unidade-5"><h2><span class="n">Unidade 5</span> Avaliação de impacto</h2><div class="bloco"><dl><div class="passo"><dt>Revise</dt><dd><p>Estatística e regressão estão na <a href="econ1.html#unidade-1">Unidade 1 de Econometria I</a>: Aulas 1 a 7 e Laboratórios 1 a 4.</p></dd></div><div class="passo"><dt>Leia</dt><dd><p>Gertler et al. (2016), Impact Evaluation in Practice.</p></dd></div><div class="passo"><dt>Faça</dt><dd><p><span class="etiqueta">em preparação</span></p><ul class="breve"><li><span>Laboratório 2: Estatística para avaliação</span></li><li><span>Laboratório 3: Aleatorização</span></li><li><span>Laboratório 4: Diferenças em diferenças</span></li><li><span>Laboratório 5: Pareamento</span></li><li><span>Laboratório 6: Variáveis instrumentais</span></li><li><span>Laboratório 7: Regressão descontínua</span></li></ul></dd></div><div class="passo"><dt>Aplique</dt><dd><p><a href="aplic-econ1-u3.html">O piso salarial destrói empregos?</a></p><p class="obs">A partir de Card e Krueger (1994), salário mínimo.</p></dd></div></dl></div></section>
+<section class="unidade level2" id="unidade-6"><h2><span class="n">Unidade 6</span> Aplicações econométricas</h2><div class="bloco"><dl><div class="passo"><dt>Faça</dt><dd><ul class="breve"><li><span>Projetos com aplicações reais</span><span class="etiqueta">em preparação</span></li></ul></dd></div></dl></div></section></div></div>
+</div>
+<script src="paginas.js"></script>
+```

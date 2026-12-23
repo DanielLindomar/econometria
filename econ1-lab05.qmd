@@ -1,6 +1,6 @@
 ---
 title: "Laboratório 5 — Formas funcionais"
-subtitle: "Econometria I · Unidade 2 — Formas funcionais dos modelos de regressão"
+subtitle: "[Econometria I · Unidade 2 — Formas funcionais dos modelos de regressão](econ1.html#unidade-2)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

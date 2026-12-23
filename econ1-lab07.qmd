@@ -1,6 +1,6 @@
 ---
 title: "Laboratório 7 — Econometria de séries temporais"
-subtitle: "Econometria I · Unidade 4 — Séries estacionárias e não estacionárias"
+subtitle: "[Econometria I · Unidade 4 — Econometria de séries temporais](econ1.html#unidade-4)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

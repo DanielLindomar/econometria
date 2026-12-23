@@ -1,6 +1,6 @@
 ---
 title: "Aplicação 1 — Quanto vale um ano a mais de estudo?"
-subtitle: "Econometria I · Unidade 1 — o modelo de regressão linear em uso"
+subtitle: "[Econometria I · Unidade 1 — o modelo de regressão linear em uso](econ1.html#unidade-1)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

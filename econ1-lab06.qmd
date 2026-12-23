@@ -1,6 +1,6 @@
 ---
 title: "Laboratório 6 — Variáveis qualitativas"
-subtitle: "Econometria I · Unidade 3 — Modelos com variáveis explanatórias qualitativas"
+subtitle: "[Econometria I · Unidade 3 — Modelos com variáveis explanatórias qualitativas](econ1.html#unidade-3)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

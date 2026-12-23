@@ -1,6 +1,6 @@
 ---
 title: "Aplicação 9 — A reta que recomendaria adubar até a falência"
-subtitle: "Econometria II · Especificação do modelo em uso"
+subtitle: "[Econometria II · Especificação do modelo em uso](econ2.html#unidade-6)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

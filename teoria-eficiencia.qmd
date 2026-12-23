@@ -1,6 +1,6 @@
 ---
 title: "Eficiência: o teorema de Gauss-Markov"
-subtitle: "Prova de que o MQO tem a menor variância entre os estimadores lineares não-viesados"
+subtitle: "[Teoria](teoria.html) · Prova de que o MQO tem a menor variância entre os estimadores lineares não-viesados"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:

@@ -1,6 +1,6 @@
 ---
 title: "Laboratório 9 — Especificação do modelo"
-subtitle: "Econometria II · Unidade 6 — Diagnóstico de regressão III"
+subtitle: "[Econometria II · Unidade 6 — Diagnóstico de regressão III](econ2.html#unidade-6)"
 author: "Prof. Dr. Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop"
 webr:
   packages:
