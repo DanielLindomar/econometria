@@ -2,13 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Prof.&nbsp;Dr.&nbsp;Lindomar Pegorini Daniel — UNEMAT, Campus de Sinop">
 
-<title>Aula 20 — Machine Learning no Python – Econometria Interativa · UNEMAT</title>
+<title>Aula 20 — Machine Learning no Python – Econometria e Avaliação de Políticas</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -79,10 +79,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f46d1f1748ab8c050463e6333591e109.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e96024a5ba5df1195f3eeecef22c69bc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -139,400 +139,70 @@ background: #1E2761;
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Econometria Interativa · UNEMAT</span>
+    <span class="navbar-title">Econometria e Avaliação de Políticas</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Início</span></a>
+    <a class="nav-link" href="./econ1.html"> 
+<span class="menu-text">Econometria I</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./econ2.html"> 
+<span class="menu-text">Econometria II</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./app.html"> 
+<span class="menu-text">Avaliação de Políticas</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-econometria-i" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Econometria I</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cursos" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Cursos</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-econometria-i">    
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-cursos">    
         <li>
-    <a class="dropdown-item" href="./econ1-lab01.html">
- <span class="dropdown-text">Laboratório 1 — Explorando dados</span></a>
+    <a class="dropdown-item" href="./curso-r.html">
+ <span class="dropdown-text">Curso de R</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./econ1-lab02.html">
- <span class="dropdown-text">Laboratório 2 — Analisando e visualizando dados</span></a>
+    <a class="dropdown-item" href="./curso-python.html">
+ <span class="dropdown-text">Curso de Python</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="./econ1-lab03.html">
- <span class="dropdown-text">Laboratório 3 — Introdução à estatística</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./econ1-lab04.html">
- <span class="dropdown-text">Laboratório 4 — Análise de regressão</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./econ1-lab05.html">
- <span class="dropdown-text">Laboratório 5 — Formas funcionais</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./econ1-lab06.html">
- <span class="dropdown-text">Laboratório 6 — Variáveis qualitativas</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./econ1-lab07.html">
- <span class="dropdown-text">Laboratório 7 — Econometria de séries temporais</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./econ1-lab08.html">
- <span class="dropdown-text">Laboratório 8 — Modelos de volatilidade</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./econ1-lab09.html">
- <span class="dropdown-text">Laboratório 9 — Previsão econômica</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-econometria-ii" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Econometria II</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-econometria-ii">    
-        <li>
-    <a class="dropdown-item" href="./econ2-lab07.html">
- <span class="dropdown-text">Laboratório 7 — Multicolinearidade</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./econ2-lab08.html">
- <span class="dropdown-text">Laboratório 8 — Heterocedasticidade e autocorrelação</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./econ2-lab09.html">
- <span class="dropdown-text">Laboratório 9 — Especificação do modelo</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./econ2-lab10.html">
- <span class="dropdown-text">Laboratório 10 — Dados em painel</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-aplicações" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Aplicações</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-aplicações">    
-        <li>
-    <a class="dropdown-item" href="./aplic-econ1-u1.html">
- <span class="dropdown-text">Aplicação 1 — Quanto vale um ano a mais de estudo?</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./aplic-econ1-u2.html">
- <span class="dropdown-text">Aplicação 2 — Quanto rende uma máquina a mais? E um trabalhador a mais?</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./aplic-econ1-u3.html">
- <span class="dropdown-text">Aplicação 3 — O piso salarial destrói empregos?</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./aplic-econ1-u4.html">
- <span class="dropdown-text">Aplicação 4 — Uma regressão perfeita entre duas coisas sem relação</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./aplic-econ1-u5.html">
- <span class="dropdown-text">Aplicação 5 — Por que o risco vem em ondas</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./aplic-econ1-u6.html">
- <span class="dropdown-text">Aplicação 6 — O modelo que ajusta melhor é o que prevê pior</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./aplic-econ2-u1.html">
- <span class="dropdown-text">Aplicação 7 — O modelo é ótimo, mas nenhuma variável presta</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./aplic-econ2-u2.html">
- <span class="dropdown-text">Aplicação 8 — O coeficiente está certo, o erro-padrão está errado</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./aplic-econ2-u3.html">
- <span class="dropdown-text">Aplicação 9 — A reta que recomendaria adubar até a falência</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./aplic-econ2-u4.html">
- <span class="dropdown-text">Aplicação 10 — O viés do bom gestor</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-teoria" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Teoria</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-teoria">    
-        <li>
-    <a class="dropdown-item" href="./teoria-modelo.html">
- <span class="dropdown-text">O modelo linear em forma matricial</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./teoria-nao-viesado.html">
- <span class="dropdown-text">Não-tendenciosidade do estimador de MQO</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./teoria-consistencia.html">
- <span class="dropdown-text">Consistência do estimador de MQO</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./teoria-eficiencia.html">
- <span class="dropdown-text">Eficiência: o teorema de Gauss-Markov</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./teoria-painel.html">
- <span class="dropdown-text">Os estimadores de dados em painel</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-projetos" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Projetos</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-projetos">    
-        <li>
-    <a class="dropdown-item" href="./proj-econ2-terras.html">
- <span class="dropdown-text">Projeto 1 — O que determina o preço da terra em Mato Grosso</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./proj-econ2-saude.html">
- <span class="dropdown-text">Projeto 2 — Por que uns municípios gastam mais em saúde que outros</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./proj-econ2-ideb.html">
- <span class="dropdown-text">Projeto 3 — O que explica o desempenho das escolas</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./proj-econ2-custo-soja.html">
- <span class="dropdown-text">Projeto 4 — Quanto custa produzir uma saca de soja</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./proj-econ2-imoveis.html">
- <span class="dropdown-text">Projeto 5 — Quanto vale um apartamento em Sinop</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./proj-econ2-energia.html">
- <span class="dropdown-text">Projeto 6 — A demanda industrial por energia elétrica</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./proj-econ2-repasse.html">
- <span class="dropdown-text">Projeto 7 — Quanto o dólar pesa no preço da comida</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./proj-econ2-exportacoes.html">
- <span class="dropdown-text">Projeto 8 — O que move as exportações de soja</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./proj-econ2-credito.html">
- <span class="dropdown-text">Projeto 9 — Crédito rural e taxa de juros</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./proj-econ2-icms.html">
- <span class="dropdown-text">Projeto 10 — Prevendo a arrecadação de ICMS</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./proj-econ2-painel.html">
- <span class="dropdown-text">Projeto 11 — Crédito rural e produtividade da soja: um painel de municípios</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-curso-de-r" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Curso de R</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-curso-de-r">    
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="./r-instalar.html">
- <span class="dropdown-text">Instalar no seu computador (vídeo)</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Parte 1 — Fundamentos</li>
-        <li>
-    <a class="dropdown-item" href="./r-fund01.html">
- <span class="dropdown-text">Aula 1 — Primeiros passos</span></a>
+ <span class="dropdown-text">Instalar o R e o RStudio</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./r-fund02.html">
- <span class="dropdown-text">Aula 2 — Vetores e tipos de dados</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./r-fund03.html">
- <span class="dropdown-text">Aula 3 — Tabelas de dados</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./r-fund04.html">
- <span class="dropdown-text">Aula 4 — Transformar dados I</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./r-fund05.html">
- <span class="dropdown-text">Aula 5 — Transformar dados II</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./r-fund06.html">
- <span class="dropdown-text">Aula 6 — Gráficos</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./r-fund07.html">
- <span class="dropdown-text">Aula 7 — Estatística descritiva</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./r-fund08.html">
- <span class="dropdown-text">Aula 8 — Textos, datas e séries mensais</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./r-fund09.html">
- <span class="dropdown-text">Aula 9 — Programação básica</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./r-fund10.html">
- <span class="dropdown-text">Aula 10 — Projeto guiado</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Parte 2 — Econometria no R</li>
-        <li>
-    <a class="dropdown-item" href="./r-econ11.html">
- <span class="dropdown-text">Aula 11 — Estrutura dos dados</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./r-econ12.html">
- <span class="dropdown-text">Aula 12 — Regressão linear simples</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./r-econ13.html">
- <span class="dropdown-text">Aula 13 — Regressão múltipla</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./r-econ14.html">
- <span class="dropdown-text">Aula 14 — Formas funcionais</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./r-econ15.html">
- <span class="dropdown-text">Aula 15 — Variáveis qualitativas</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./r-econ16.html">
- <span class="dropdown-text">Aula 16 — Heterocedasticidade</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./r-econ17.html">
- <span class="dropdown-text">Aula 17 — Autocorrelação</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./r-econ18.html">
- <span class="dropdown-text">Aula 18 — Especificação da regressão</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./r-econ19.html">
- <span class="dropdown-text">Aula 19 — Análise de séries de tempo</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./r-econ20.html">
- <span class="dropdown-text">Aula 20 — Machine Learning no R</span></a>
+    <a class="dropdown-item" href="./py-instalar.html">
+ <span class="dropdown-text">Instalar o Python e o JupyterLab</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-curso-de-python" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Curso de Python</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-consulta" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Consulta</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-curso-de-python">    
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-consulta">    
         <li>
-    <a class="dropdown-item" href="./py-instalar.html">
- <span class="dropdown-text">Instalar no seu computador (vídeo)</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Parte 1 — Fundamentos</li>
-        <li>
-    <a class="dropdown-item" href="./py-fund01.html">
- <span class="dropdown-text">Aula 1 — Primeiros passos</span></a>
+    <a class="dropdown-item" href="./videoaulas.html">
+ <span class="dropdown-text">Videoaulas</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./py-fund02.html">
- <span class="dropdown-text">Aula 2 — Séries e tipos de dados</span></a>
+    <a class="dropdown-item" href="./bases.html">
+ <span class="dropdown-text">Bases de dados</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="./py-fund03.html">
- <span class="dropdown-text">Aula 3 — Tabelas de dados</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./py-fund04.html">
- <span class="dropdown-text">Aula 4 — Transformar dados I</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./py-fund05.html">
- <span class="dropdown-text">Aula 5 — Transformar dados II</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./py-fund06.html">
- <span class="dropdown-text">Aula 6 — Gráficos</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./py-fund07.html">
- <span class="dropdown-text">Aula 7 — Estatística descritiva</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./py-fund08.html">
- <span class="dropdown-text">Aula 8 — Textos, datas e séries mensais</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./py-fund09.html">
- <span class="dropdown-text">Aula 9 — Programação básica</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./py-fund10.html">
- <span class="dropdown-text">Aula 10 — Projeto guiado</span></a>
-  </li>  
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Parte 2 — Econometria no Python</li>
-        <li>
-    <a class="dropdown-item" href="./py-econ11.html">
- <span class="dropdown-text">Aula 11 — Estrutura dos dados</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./py-econ12.html">
- <span class="dropdown-text">Aula 12 — Regressão linear simples</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./py-econ13.html">
- <span class="dropdown-text">Aula 13 — Regressão múltipla</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./py-econ14.html">
- <span class="dropdown-text">Aula 14 — Formas funcionais</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./py-econ15.html">
- <span class="dropdown-text">Aula 15 — Variáveis qualitativas</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./py-econ16.html">
- <span class="dropdown-text">Aula 16 — Heterocedasticidade</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./py-econ17.html">
- <span class="dropdown-text">Aula 17 — Autocorrelação</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./py-econ18.html">
- <span class="dropdown-text">Aula 18 — Especificação da regressão</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./py-econ19.html">
- <span class="dropdown-text">Aula 19 — Análise de séries de tempo</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./py-econ20.html">
- <span class="dropdown-text">Aula 20 — Machine Learning no Python</span></a>
+    <a class="dropdown-item" href="./teoria.html">
+ <span class="dropdown-text">Teoria</span></a>
   </li>  
     </ul>
   </li>
@@ -549,7 +219,7 @@ background: #1E2761;
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
       <h1 class="title">Aula 20 — Machine Learning no Python</h1>
-            <p class="subtitle lead">Curso de Python · Parte 2 — Econometria no Python</p>
+            <p class="subtitle lead"><a href="curso-python.html">Curso de Python · Parte 2 — Econometria no Python</a></p>
                       </div>
   </div>
     
@@ -931,7 +601,7 @@ eyJjb250ZW50cyI6W3siY2VsbE5hbWUiOiJweW9kaWRlLTYiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2RO
 </div>
 </div>
 <script type="vfs-file">
-WyJkYWRvcy8vZmVydGlsaWRhZGUuY3N2IiwiZGFkb3MvL3NhdWRlX211bmljaXBpb3MuY3N2IiwiZGFkb3MvL2Fib3J0by5jc3YiLCJkYWRvcy8vY29ycnVwY2FvLmNzdiIsImRhZG9zLy9yZXRvcm5vc19zb2phLmNzdiIsImRhZG9zLy9jcmVkaXRvX3J1cmFsLmNzdiIsImRhZG9zLy90ZW1wZXJhdHVyYV9jb3Jwb3JhbC5jc3YiLCJkYWRvcy8vY29uc3Vtb19mYW1pbGlhcy5jc3YiLCJkYWRvcy8vcGRfZW1wcmVzYXMuY3N2IiwiZGFkb3MvL2hvcmFzX3RyYWJhbGhvLmNzdiIsImRhZG9zLy9mdW5jYW9fcHJvZHVjYW8uY3N2IiwiZGFkb3MvL3ByZXNzYW9fYXJ0ZXJpYWwuY3N2IiwiZGFkb3MvL3ByZWNvc19hZ3JvLmNzdiIsImRhZG9zLy9sYW5jaG9uZXRlcy5jc3YiLCJkYWRvcy8vcmV0b3Jub19hY29lcy5jc3YiLCJkYWRvcy8vc2VyaWVzX3RlbXBvLmNzdiIsImRhZG9zLy9zZXRvcmVzX210LmNzdiIsImRhZG9zLy9mdW5jYW9fcHVsbW9uYXIuY3N2IiwiZGFkb3MvL3JlcGFzc2VfY2FtYmlhbC5jc3YiLCJkYWRvcy8vaW1vdmVpc19zaW5vcC5jc3YiLCJkYWRvcy8vZGNwLmNzdiIsImRhZG9zLy9zb2phX3BhaW5lbC5jc3YiLCJkYWRvcy8vZGlhbWFudGVzLmNzdiIsImRhZG9zLy9zYWxhcmlvX2hvcmEyLmNzdiIsImRhZG9zLy9nYXN0b19hbGltZW50YWNhby5jc3YiLCJkYWRvcy8vc2FsYXJpb19ob3JhLmNzdiIsImRhZG9zLy9tYXJpbmhhLmNzdiIsImRhZG9zLy9hZHVib19wcm9kdXRpdmlkYWRlLmNzdiIsImRhZG9zLy9pbmR1c3RyaWEuY3N2IiwiZGFkb3MvL2VuZXJnaWFfaW5kdXN0cmlhbC5jc3YiLCJkYWRvcy8vaWRlYl9lc2NvbGFzLmNzdiIsImRhZG9zLy90cmFiYWxoYWRvcmVzX210LmNzdiIsImRhZG9zLy92ZW5kYXNfcm91cGFzLmNzdiIsImRhZG9zLy9lc3B1cmlhLmNzdiIsImRhZG9zLy9pbnZlc3RpbWVudG8uY3N2IiwiZGFkb3MvL3BpYl9yZWFsLmNzdiIsImRhZG9zLy9saW1vbmFkYS5jc3YiLCJkYWRvcy8vY3Jlc2NpbWVudG8uY3N2IiwiZGFkb3MvL2luZHVzdHJpYV9tdC5jc3YiLCJkYWRvcy8vZXhwb3J0YWNvZXNfc29qYS5jc3YiLCJkYWRvcy8vdmVuZGFzX21hcXVpbmFzLmNzdiIsImRhZG9zLy9zb2phX211bmljaXBpb3NfbXQuY3N2IiwiZGFkb3MvL3RyYWJhbGhhZG9yZXNfbXRfYnJ1dG8uY3N2IiwiZGFkb3MvL2ljbXNfbXQuY3N2IiwiZGFkb3MvL3RlcnJhc19tdC5jc3YiLCJkYWRvcy8vc2FsYXJpb19zaW5vcC5jc3YiLCJkYWRvcy8vY3VzdG9fc29qYS5jc3YiLCJkYWRvcy8vZW1wcmVnby5jc3YiLCJkYWRvcy8vbmF0YWxpZGFkZS5jc3YiLCJkYWRvcy8vZGlhYmV0ZXMuY3N2IiwiZGFkb3MvL2N1c3RvX21lZGlvLmNzdiIsImRhZG9zLy9jb25zdW1vLmNzdiIsImRhZG9zLy9jb25zdHJ1Y29lcy5jc3YiLCJ2aWRlb3MvL2luc3RhbGFjYW8tcHl0aG9uLWNhcGEuanBnIiwidmlkZW9zLy9pbnN0YWxhY2FvLXIubXA0IiwidmlkZW9zLy9pbnN0YWxhY2FvLXItY2FwYS5qcGciLCJ2aWRlb3MvL2luc3RhbGFjYW8tcHl0aG9uLm1wNCIsImxvZ28tdW5lbWF0LnBuZyJd
+WyJkYWRvcy8vdmVuZGFzX21hcXVpbmFzLmNzdiIsImRhZG9zLy9kaWFiZXRlcy5jc3YiLCJkYWRvcy8vZXNwdXJpYS5jc3YiLCJkYWRvcy8vY29uc3RydWNvZXMuY3N2IiwiZGFkb3MvL2NvbnN1bW8uY3N2IiwiZGFkb3MvL25hdGFsaWRhZGUuY3N2IiwiZGFkb3MvL2hvcmFzX3RyYWJhbGhvLmNzdiIsImRhZG9zLy9zYWxhcmlvX2hvcmEyLmNzdiIsImRhZG9zLy9pbnZlc3RpbWVudG8uY3N2IiwiZGFkb3MvL3NhbGFyaW9fc2lub3AuY3N2IiwiZGFkb3MvL2ZlcnRpbGlkYWRlLmNzdiIsImRhZG9zLy9saW1vbmFkYS5jc3YiLCJkYWRvcy8vYWR1Ym9fcHJvZHV0aXZpZGFkZS5jc3YiLCJkYWRvcy8vcGliX3JlYWwuY3N2IiwiZGFkb3MvL2xhbmNob25ldGVzLmNzdiIsImRhZG9zLy9kY3AuY3N2IiwiZGFkb3MvL2VtcHJlZ28uY3N2IiwiZGFkb3MvL2NyZXNjaW1lbnRvLmNzdiIsImRhZG9zLy9pbmR1c3RyaWFfbXQuY3N2IiwiZGFkb3MvL3NvamFfcGFpbmVsLmNzdiIsImRhZG9zLy9wcmVjb3NfYWdyby5jc3YiLCJkYWRvcy8vY3VzdG9fbWVkaW8uY3N2IiwiZGFkb3MvL2Fib3J0by5jc3YiLCJkYWRvcy8vZnVuY2FvX3B1bG1vbmFyLmNzdiIsImRhZG9zLy9wZF9lbXByZXNhcy5jc3YiLCJkYWRvcy8vbWFyaW5oYS5jc3YiLCJkYWRvcy8vaW5kdXN0cmlhLmNzdiIsImRhZG9zLy9zYWxhcmlvX2hvcmEuY3N2IiwiZGFkb3MvL3RyYWJhbGhhZG9yZXNfbXRfYnJ1dG8uY3N2IiwiZGFkb3MvL3JldG9ybm9fYWNvZXMuY3N2IiwiZGFkb3MvL2RpYW1hbnRlcy5jc3YiLCJkYWRvcy8vcHJlc3Nhb19hcnRlcmlhbC5jc3YiLCJkYWRvcy8vdmVuZGFzX3JvdXBhcy5jc3YiLCJkYWRvcy8vc2V0b3Jlc19tdC5jc3YiLCJkYWRvcy8vZnVuY2FvX3Byb2R1Y2FvLmNzdiIsImRhZG9zLy90cmFiYWxoYWRvcmVzX210LmNzdiIsImRhZG9zLy9jb3JydXBjYW8uY3N2IiwiZGFkb3MvL3Nlcmllc190ZW1wby5jc3YiLCJkYWRvcy8vY29uc3Vtb19mYW1pbGlhcy5jc3YiLCJkYWRvcy8vdGVtcGVyYXR1cmFfY29ycG9yYWwuY3N2IiwiZGFkb3MvL2dhc3RvX2FsaW1lbnRhY2FvLmNzdiIsImRhZG9zLy9yZXRvcm5vc19zb2phLmNzdiJd
 </script>
 </section>
 
@@ -1430,7 +1100,7 @@ window._ojs.runtime.interpretFromScriptTags();
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Econometria I e II · Prof.&nbsp;Dr.&nbsp;Lindomar Pegorini Daniel · UNEMAT — Campus de Sinop</p>
+<p>Prof.&nbsp;Dr.&nbsp;Lindomar Pegorini Daniel. Universidade do Estado de Mato Grosso (UNEMAT), Campus de Sinop.</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;

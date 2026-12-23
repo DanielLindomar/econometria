@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Os arquivos usados nos laboratórios, nas aplicações, nos projetos e nos cursos. Clique no nome para baixar.">
+
+<title>Bases de dados – Econometria e Avaliação de Políticas</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-49b5164a7046334d50a976d47c0149cf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="paginas.css">
+</head>
+
+<body class="nav-fixed ep-pag fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Econometria e Avaliação de Políticas</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./econ1.html"> 
+<span class="menu-text">Econometria I</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./econ2.html"> 
+<span class="menu-text">Econometria II</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./app.html"> 
+<span class="menu-text">Avaliação de Políticas</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cursos" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Cursos</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-cursos">    
+        <li>
+    <a class="dropdown-item" href="./curso-r.html">
+ <span class="dropdown-text">Curso de R</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./curso-python.html">
+ <span class="dropdown-text">Curso de Python</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="./r-instalar.html">
+ <span class="dropdown-text">Instalar o R e o RStudio</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./py-instalar.html">
+ <span class="dropdown-text">Instalar o Python e o JupyterLab</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-consulta" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Consulta</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-consulta">    
+        <li>
+    <a class="dropdown-item" href="./videoaulas.html">
+ <span class="dropdown-text">Videoaulas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./bases.html">
+ <span class="dropdown-text">Bases de dados</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./teoria.html">
+ <span class="dropdown-text">Teoria</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+
+
+
+<!-- Página gerada por geradores/gera_paginas_site.py a partir de _catalogo.yml. Edite o catálogo, não este arquivo. -->
+<div class="ep" role="main">
+<a id="quarto-document-content" tabindex="-1"></a>
+<div class="topo simples"><div class="larg"><h1>Bases de dados</h1><p>Os arquivos usados nos laboratórios, nas aplicações, nos projetos e nos cursos. Clique no nome para baixar.</p></div></div><div class="larg"><div class="estreito largo"><label class="filtro">Buscar base ou variável<input type="search" autocomplete="off" placeholder="Exemplo: salário"></label>
+<section class="level2" id="arquivos"><h2 class="so-leitor" data-anchor-id="arquivos">Arquivos de dados</h2><div class="rolagem">
+<table class="bases caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Arquivo</th>
+<th class="num" data-quarto-table-cell-role="th" scope="col">Linhas</th>
+<th data-quarto-table-cell-role="th" scope="col">Onde é usado</th>
+<th data-quarto-table-cell-role="th" scope="col">Variáveis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd" data-busca="aborto estado, aborto, religiao, preco, lei, fundos, esc, renda, protesto, lnaborto Econometria II, Labs 8 e 9">
+<td><a href="dados/aborto.csv" download="">aborto.csv</a></td>
+<td class="num">50</td>
+<td>Econometria II, Labs 8 e 9</td>
+<td class="var">estado, aborto, religiao, preco, lei, fundos, esc, renda, protesto, lnaborto</td>
+</tr>
+<tr class="even" data-busca="acemoglu_johnson_robinson pais, log_pib95, protecao, mortalidade, latitude, neoeuropa, africa, asia, outros Econometria II, Projeto 4">
+<td><a href="projetos/acemoglu_johnson_robinson.csv" download="">acemoglu_johnson_robinson.csv</a></td>
+<td class="num">64</td>
+<td>Econometria II, Projeto 4</td>
+<td class="var">pais, log_pib95, protecao, mortalidade, latitude, neoeuropa, africa, asia, outros</td>
+</tr>
+<tr class="odd" data-busca="adubo_produtividade adubo, produtividade Aplicação 9">
+<td><a href="dados/adubo_produtividade.csv" download="">adubo_produtividade.csv</a></td>
+<td class="num">250</td>
+<td>Aplicação 9</td>
+<td class="var">adubo, produtividade</td>
+</tr>
+<tr class="even" data-busca="baltagi_griffin pais, ano, l_consumo, l_renda, l_preco, l_carros Econometria II, Projeto 10">
+<td><a href="projetos/baltagi_griffin.csv" download="">baltagi_griffin.csv</a></td>
+<td class="num">342</td>
+<td>Econometria II, Projeto 10</td>
+<td class="var">pais, ano, l_consumo, l_renda, l_preco, l_carros</td>
+</tr>
+<tr class="odd" data-busca="card salario, educacao, idade, experiencia, negro, metropole, sul, metropole66, regiao66, faculdade_perto, educ_pai, educ_mae, sem_info_pai, sem_info_mae, classe_pais, pai_e_mae14, so_mae14, qi Econometria II, Projeto 3">
+<td><a href="projetos/card.csv" download="">card.csv</a></td>
+<td class="num">3.010</td>
+<td>Econometria II, Projeto 3</td>
+<td class="var">salario, educacao, idade, experiencia, negro, metropole, sul, metropole66, regiao66, faculdade_perto, educ_pai, educ_mae, sem_info_pai, sem_info_mae, classe_pais, pai_e_mae14, so_mae14, qi</td>
+</tr>
+<tr class="even" data-busca="construcoes ano, construcoes, u, moeda, hipoteca, juros, pibr Econometria II, Lab 8 Cursos, aula 17">
+<td><a href="dados/construcoes.csv" download="">construcoes.csv</a></td>
+<td class="num">39</td>
+<td>Econometria II, Lab 8<br>
+Cursos, aula 17</td>
+<td class="var">ano, construcoes, u, moeda, hipoteca, juros, pibr</td>
+</tr>
+<tr class="odd" data-busca="consumo year, consumo, renda, riqueza, juros Econometria II, Lab 8 Cursos, aula 17">
+<td><a href="dados/consumo.csv" download="">consumo.csv</a></td>
+<td class="num">54</td>
+<td>Econometria II, Lab 8<br>
+Cursos, aula 17</td>
+<td class="var">year, consumo, renda, riqueza, juros</td>
+</tr>
+<tr class="even" data-busca="consumo_familias consumo, renda, riqueza Aplicação 7">
+<td><a href="dados/consumo_familias.csv" download="">consumo_familias.csv</a></td>
+<td class="num">150</td>
+<td>Aplicação 7</td>
+<td class="var">consumo, renda, riqueza</td>
+</tr>
+<tr class="odd" data-busca="cornwell_trumbull condado, ano, crime, p_captura, p_condenacao, p_prisao, pena, policiais, densidade, w_construcao, w_transporte, w_comercio, w_financas, w_servicos, w_industria, w_federal, w_estadual, w_municipal, jovens, minorias, oeste, centro, urbano, imposto, tipo_crime Econometria II, Projeto 9">
+<td><a href="projetos/cornwell_trumbull.csv" download="">cornwell_trumbull.csv</a></td>
+<td class="num">630</td>
+<td>Econometria II, Projeto 9</td>
+<td class="var">condado, ano, crime, p_captura, p_condenacao, p_prisao, pena, policiais, densidade, w_construcao, w_transporte, w_comercio, w_financas, w_servicos, w_industria, w_federal, w_estadual, w_municipal, jovens, minorias, oeste, centro, urbano, imposto, tipo_crime</td>
+</tr>
+<tr class="even" data-busca="corrupcao pais, corrupcao, pib_por_trabalhador, pibxpib Econometria I, Lab 5 (roteiro em PDF)">
+<td><a href="dados/corrupcao.csv" download="">corrupcao.csv</a></td>
+<td class="num">83</td>
+<td>Econometria I, Lab 5 (roteiro em PDF)</td>
+<td class="var">pais, corrupcao, pib_por_trabalhador, pibxpib</td>
+</tr>
+<tr class="odd" data-busca="crescimento pais, tx_cresc_renda, ln_renda_eua, inv_nao_equip, inv_equip, tx_cresc_trab, continente Econometria II, Lab 8">
+<td><a href="dados/crescimento.csv" download="">crescimento.csv</a></td>
+<td class="num">106</td>
+<td>Econometria II, Lab 8</td>
+<td class="var">pais, tx_cresc_renda, ln_renda_eua, inv_nao_equip, inv_equip, tx_cresc_trab, continente</td>
+</tr>
+<tr class="even" data-busca="custo_medio obs, custo_medio, lote, z, d, z_d Econometria I, Lab 6">
+<td><a href="dados/custo_medio.csv" download="">custo_medio.csv</a></td>
+<td class="num">11</td>
+<td>Econometria I, Lab 6</td>
+<td class="var">obs, custo_medio, lote, z, d, z_d</td>
+</tr>
+<tr class="odd" data-busca="dcp ano, dcp, rpd Econometria I, Lab 9">
+<td><a href="dados/dcp.csv" download="">dcp.csv</a></td>
+<td class="num">49</td>
+<td>Econometria I, Lab 9</td>
+<td class="var">ano, dcp, rpd</td>
+</tr>
+<tr class="even" data-busca="diabetes pais, diabetes, proibicao, acucar Econometria I, Lab 6 (roteiro em PDF)">
+<td><a href="dados/diabetes.csv" download="">diabetes.csv</a></td>
+<td class="num">174</td>
+<td>Econometria I, Lab 6 (roteiro em PDF)</td>
+<td class="var">pais, diabetes, proibicao, acucar</td>
+</tr>
+<tr class="odd" data-busca="diamantes quilate, cor, clareza, certificado, preco, vs1, vs2, vvs1, vvs2, dcor, cert_gia, cert_igi Econometria I, Lab 6">
+<td><a href="dados/diamantes.csv" download="">diamantes.csv</a></td>
+<td class="num">307</td>
+<td>Econometria I, Lab 6</td>
+<td class="var">quilate, cor, clareza, certificado, preco, vs1, vs2, vvs1, vvs2, dcor, cert_gia, cert_igi</td>
+</tr>
+<tr class="even" data-busca="emprego ano, y, x2, x3, x4, x5, x6, x7 Econometria II, Lab 7 (roteiro em PDF)">
+<td><a href="dados/emprego.csv" download="">emprego.csv</a></td>
+<td class="num">15</td>
+<td>Econometria II, Lab 7 (roteiro em PDF)</td>
+<td class="var">ano, y, x2, x3, x4, x5, x6, x7</td>
+</tr>
+<tr class="odd" data-busca="espuria mes, consumo_energia, preco_frango Aplicação 4">
+<td><a href="dados/espuria.csv" download="">espuria.csv</a></td>
+<td class="num">240</td>
+<td>Aplicação 4</td>
+<td class="var">mes, consumo_energia, preco_frango</td>
+</tr>
+<tr class="even" data-busca="fertilidade obs, tmi, taf, pnbpc, fertilidade Econometria I, Lab 5 (roteiro em PDF)">
+<td><a href="dados/fertilidade.csv" download="">fertilidade.csv</a></td>
+<td class="num">64</td>
+<td>Econometria I, Lab 5 (roteiro em PDF)</td>
+<td class="var">obs, tmi, taf, pnbpc, fertilidade</td>
+</tr>
+<tr class="odd" data-busca="funcao_producao obs, produto, trabalho, capital Econometria I, Lab 5">
+<td><a href="dados/funcao_producao.csv" download="">funcao_producao.csv</a></td>
+<td class="num">51</td>
+<td>Econometria I, Lab 5</td>
+<td class="var">obs, produto, trabalho, capital</td>
+</tr>
+<tr class="even" data-busca="funcao_pulmonar obs, vef, fumante, idade, altura, masculino Econometria I, Lab 4 Econometria II, Lab 9">
+<td><a href="dados/funcao_pulmonar.csv" download="">funcao_pulmonar.csv</a></td>
+<td class="num">654</td>
+<td>Econometria I, Lab 4<br>
+Econometria II, Lab 9</td>
+<td class="var">obs, vef, fumante, idade, altura, masculino</td>
+</tr>
+<tr class="odd" data-busca="gasto_alimentacao obs, alimentacao, gasto_total Econometria I, Lab 5">
+<td><a href="dados/gasto_alimentacao.csv" download="">gasto_alimentacao.csv</a></td>
+<td class="num">869</td>
+<td>Econometria I, Lab 5</td>
+<td class="var">obs, alimentacao, gasto_total</td>
+</tr>
+<tr class="even" data-busca="horas_trabalho horas, filhos6, filhos6_18, idade, esc, salario, horas_marido, idade_marido, esc_marido, sal_marido, renda_fam, tmi, esc_mae, esc_pai, desemprego, exper Econometria II, Lab 7">
+<td><a href="dados/horas_trabalho.csv" download="">horas_trabalho.csv</a></td>
+<td class="num">753</td>
+<td>Econometria II, Lab 7</td>
+<td class="var">horas, filhos6, filhos6_18, idade, esc, salario, horas_marido, idade_marido, esc_marido, sal_marido, renda_fam, tmi, esc_mae, esc_pai, desemprego, exper</td>
+</tr>
+<tr class="odd" data-busca="industria carregamentos, materiais, capital, estoques, supervisores, trabalhadores Econometria II, Lab 8">
+<td><a href="dados/industria.csv" download="">industria.csv</a></td>
+<td class="num">455</td>
+<td>Econometria II, Lab 8</td>
+<td class="var">carregamentos, materiais, capital, estoques, supervisores, trabalhadores</td>
+</tr>
+<tr class="even" data-busca="industria_mt producao, capital, trabalho Aplicação 2">
+<td><a href="dados/industria_mt.csv" download="">industria_mt.csv</a></td>
+<td class="num">180</td>
+<td>Aplicação 2</td>
+<td class="var">producao, capital, trabalho</td>
+</tr>
+<tr class="odd" data-busca="investimento obs, investimento, poupanca, recessao81, poupanca_recessao81 Econometria I, Lab 6">
+<td><a href="dados/investimento.csv" download="">investimento.csv</a></td>
+<td class="num">49</td>
+<td>Econometria I, Lab 6</td>
+<td class="var">obs, investimento, poupanca, recessao81, poupanca_recessao81</td>
+</tr>
+<tr class="even" data-busca="lanchonetes loja, tratada, depois, empregados Aplicação 3">
+<td><a href="dados/lanchonetes.csv" download="">lanchonetes.csv</a></td>
+<td class="num">480</td>
+<td>Aplicação 3</td>
+<td class="var">loja, tratada, depois, empregados</td>
+</tr>
+<tr class="odd" data-busca="limonada data, dia, temperatura, chuva, panfletos, preco, vendas Econometria I, Labs 1 a 4">
+<td><a href="dados/limonada.csv" download="">limonada.csv</a></td>
+<td class="num">365</td>
+<td>Econometria I, Labs 1 a 4</td>
+<td class="var">data, dia, temperatura, chuva, panfletos, preco, vendas</td>
+</tr>
+<tr class="even" data-busca="longley ano, emprego, deflator, pnb, desempregados, forcas_armadas, populacao Econometria II, Projeto 6">
+<td><a href="projetos/longley.csv" download="">longley.csv</a></td>
+<td class="num">16</td>
+<td>Econometria II, Projeto 6</td>
+<td class="var">ano, emprego, deflator, pnb, desempregados, forcas_armadas, populacao</td>
+</tr>
+<tr class="odd" data-busca="mankiw_romer_weil pais, continente, pib60, pib85, investimento, cresc_pop, escola, intermediaria, ocde Econometria II, Projeto 2">
+<td><a href="projetos/mankiw_romer_weil.csv" download="">mankiw_romer_weil.csv</a></td>
+<td class="num">98</td>
+<td>Econometria II, Projeto 2</td>
+<td class="var">pais, continente, pib60, pib85, investimento, cresc_pop, escola, intermediaria, ocde</td>
+</tr>
+<tr class="even" data-busca="marinha y, x2, x3, x4, x5, x6, x7, x8 Econometria II, Lab 7">
+<td><a href="dados/marinha.csv" download="">marinha.csv</a></td>
+<td class="num">25</td>
+<td>Econometria II, Lab 7</td>
+<td class="var">y, x2, x3, x4, x5, x6, x7, x8</td>
+</tr>
+<tr class="odd" data-busca="munnell estado, ano, pib, k_publico, k_privado, emprego, desemprego Econometria II, Projeto 8">
+<td><a href="projetos/munnell.csv" download="">munnell.csv</a></td>
+<td class="num">816</td>
+<td>Econometria II, Projeto 8</td>
+<td class="var">estado, ano, pib, k_publico, k_privado, emprego, desemprego</td>
+</tr>
+<tr class="even" data-busca="natalidade obs, pais, mudanca, ambiente, esforco Econometria II, Lab 9">
+<td><a href="dados/natalidade.csv" download="">natalidade.csv</a></td>
+<td class="num">20</td>
+<td>Econometria II, Lab 9</td>
+<td class="var">obs, pais, mudanca, ambiente, esforco</td>
+</tr>
+<tr class="odd" data-busca="nerlove empresa, custo, producao, p_trabalho, p_capital, p_combustivel Econometria II, Projeto 1">
+<td><a href="projetos/nerlove.csv" download="">nerlove.csv</a></td>
+<td class="num">145</td>
+<td>Econometria II, Projeto 1</td>
+<td class="var">empresa, custo, producao, p_trabalho, p_capital, p_combustivel</td>
+</tr>
+<tr class="even" data-busca="pd_empresas faturamento, gasto_pd Aplicação 8">
+<td><a href="dados/pd_empresas.csv" download="">pd_empresas.csv</a></td>
+<td class="num">300</td>
+<td>Aplicação 8</td>
+<td class="var">faturamento, gasto_pd</td>
+</tr>
+<tr class="odd" data-busca="pib_real ano, pib_real Econometria I, Lab 5 Cursos, aulas 11 e 14">
+<td><a href="dados/pib_real.csv" download="">pib_real.csv</a></td>
+<td class="num">48</td>
+<td>Econometria I, Lab 5<br>
+Cursos, aulas 11 e 14</td>
+<td class="var">ano, pib_real</td>
+</tr>
+<tr class="even" data-busca="precos_agro data, boi, soja_br, soja_us, petr4 Cursos, aulas 6, 8 e 10">
+<td><a href="dados/precos_agro.csv" download="">precos_agro.csv</a></td>
+<td class="num">216</td>
+<td>Cursos, aulas 6, 8 e 10</td>
+<td class="var">data, boi, soja_br, soja_us, petr4</td>
+</tr>
+<tr class="odd" data-busca="pressao_arterial obs, pressao, peso, area, duracao, pulso, estresse, idade, cp1, cp2, cp3, cp4, cp5, cp6, obs_numero_da_observacao Econometria II, Lab 7 (roteiro em PDF)">
+<td><a href="dados/pressao_arterial.csv" download="">pressao_arterial.csv</a></td>
+<td class="num">20</td>
+<td>Econometria II, Lab 7 (roteiro em PDF)</td>
+<td class="var">obs, pressao, peso, area, duracao, pulso, estresse, idade, cp1, cp2, cp3, cp4, cp5, cp6, obs_numero_da_observacao</td>
+</tr>
+<tr class="even" data-busca="retorno_acoes ano, mes, y, x Econometria I, Lab 5">
+<td><a href="dados/retorno_acoes.csv" download="">retorno_acoes.csv</a></td>
+<td class="num">240</td>
+<td>Econometria I, Lab 5</td>
+<td class="var">ano, mes, y, x</td>
+</tr>
+<tr class="odd" data-busca="retornos_soja dia, retorno Aplicação 5">
+<td><a href="dados/retornos_soja.csv" download="">retornos_soja.csv</a></td>
+<td class="num">1.000</td>
+<td>Aplicação 5</td>
+<td class="var">dia, retorno</td>
+</tr>
+<tr class="even" data-busca="salario_hora obs, salario, feminino, nao_branco, sindicato, escolaridade, experiencia Econometria I, Labs 4 e 6 Econometria II, Labs 8 e 9 Cursos, aula 11">
+<td><a href="dados/salario_hora.csv" download="">salario_hora.csv</a></td>
+<td class="num">1.289</td>
+<td>Econometria I, Labs 4 e 6<br>
+Econometria II, Labs 8 e 9<br>
+Cursos, aula 11</td>
+<td class="var">obs, salario, feminino, nao_branco, sindicato, escolaridade, experiencia</td>
+</tr>
+<tr class="odd" data-busca="salario_hora2 esc, regiao, nbnhisp, hispanico, genero, civil, exp, sind, salhora Cursos, aulas 12 a 16">
+<td><a href="dados/salario_hora2.csv" download="">salario_hora2.csv</a></td>
+<td class="num">528</td>
+<td>Cursos, aulas 12 a 16</td>
+<td class="var">esc, regiao, nbnhisp, hispanico, genero, civil, exp, sind, salhora</td>
+</tr>
+<tr class="even" data-busca="salario_sinop salario_hora, escolaridade, experiencia, feminino Aplicação 1">
+<td><a href="dados/salario_sinop.csv" download="">salario_sinop.csv</a></td>
+<td class="num">720</td>
+<td>Aplicação 1</td>
+<td class="var">salario_hora, escolaridade, experiencia, feminino</td>
+</tr>
+<tr class="odd" data-busca="series_tempo data, boi, soja_br, soja_us, petr4 Econometria I, Labs 7 a 9 Cursos, aulas 19 e 20">
+<td><a href="dados/series_tempo.csv" download="">series_tempo.csv</a></td>
+<td class="num">216</td>
+<td>Econometria I, Labs 7 a 9<br>
+Cursos, aulas 19 e 20</td>
+<td class="var">data, boi, soja_br, soja_us, petr4</td>
+</tr>
+<tr class="even" data-busca="setores_mt setor, nome_setor, piso Cursos, aulas 3, 5 e 10">
+<td><a href="dados/setores_mt.csv" download="">setores_mt.csv</a></td>
+<td class="num">5</td>
+<td>Cursos, aulas 3, 5 e 10</td>
+<td class="var">setor, nome_setor, piso</td>
+</tr>
+<tr class="odd" data-busca="soja_painel propriedade, safra, produtividade, adubo_kg, chuva_mm, irrigacao Aplicação 10">
+<td><a href="dados/soja_painel.csv" download="">soja_painel.csv</a></td>
+<td class="num">900</td>
+<td>Aplicação 10</td>
+<td class="var">propriedade, safra, produtividade, adubo_kg, chuva_mm, irrigacao</td>
+</tr>
+<tr class="even" data-busca="solow ano, q, k, part_capital, A Econometria II, Projeto 5">
+<td><a href="projetos/solow.csv" download="">solow.csv</a></td>
+<td class="num">41</td>
+<td>Econometria II, Projeto 5</td>
+<td class="var">ano, q, k, part_capital, A</td>
+</tr>
+<tr class="odd" data-busca="sorvete periodo, consumo, preco, renda, temperatura Econometria II, Projeto 7">
+<td><a href="projetos/sorvete.csv" download="">sorvete.csv</a></td>
+<td class="num">30</td>
+<td>Econometria II, Projeto 7</td>
+<td class="var">periodo, consumo, preco, renda, temperatura</td>
+</tr>
+<tr class="even" data-busca="temperatura_corporal temperatura, genero, frequencia_cardiaca Econometria I, Lab 6 (roteiro em PDF)">
+<td><a href="dados/temperatura_corporal.csv" download="">temperatura_corporal.csv</a></td>
+<td class="num">130</td>
+<td>Econometria I, Lab 6 (roteiro em PDF)</td>
+<td class="var">temperatura, genero, frequencia_cardiaca</td>
+</tr>
+<tr class="odd" data-busca="trabalhadores_mt id, regiao, sexo, idade, escolaridade, setor, vinculo, horas, renda, data_admissao Cursos, aulas 3 a 10">
+<td><a href="dados/trabalhadores_mt.csv" download="">trabalhadores_mt.csv</a></td>
+<td class="num">600</td>
+<td>Cursos, aulas 3 a 10</td>
+<td class="var">id, regiao, sexo, idade, escolaridade, setor, vinculo, horas, renda, data_admissao</td>
+</tr>
+<tr class="even" data-busca="trabalhadores_mt_bruto arquivo bruto, para praticar a limpeza Cursos, aulas 3 e 10">
+<td><a href="dados/trabalhadores_mt_bruto.csv" download="">trabalhadores_mt_bruto.csv</a></td>
+<td class="num">609</td>
+<td>Cursos, aulas 3 e 10</td>
+<td class="var">arquivo bruto, para praticar a limpeza</td>
+</tr>
+<tr class="odd" data-busca="vendas_maquinas mes, vendas Aplicação 6">
+<td><a href="dados/vendas_maquinas.csv" download="">vendas_maquinas.csv</a></td>
+<td class="num">132</td>
+<td>Aplicação 6</td>
+<td class="var">mes, vendas</td>
+</tr>
+<tr class="even" data-busca="vendas_roupas obs, vendas, renda_pessoal, confianca, d2, d3, d4, ln_vendas, tendencia Econometria I, Lab 6 Cursos, aula 11">
+<td><a href="dados/vendas_roupas.csv" download="">vendas_roupas.csv</a></td>
+<td class="num">28</td>
+<td>Econometria I, Lab 6<br>
+Cursos, aula 11</td>
+<td class="var">obs, vendas, renda_pessoal, confianca, d2, d3, d4, ln_vendas, tendencia</td>
+</tr>
+</tbody>
+</table>
+</div></section><p class="vazio" hidden="">Nenhuma base com esse nome ou variável. Tente uma palavra mais curta.</p></div></div>
+</div>
+<script src="paginas.js"></script>
+
+
+
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/DanielLindomar\.github\.io\/econometria\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Prof.&nbsp;Dr.&nbsp;Lindomar Pegorini Daniel. Universidade do Estado de Mato Grosso (UNEMAT), Campus de Sinop.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,99 @@
+pais,continente,pib60,pib85,investimento,cresc_pop,escola,intermediaria,ocde
+Argélia,África,2485,4371,24.1,2.6,4.5,1,0
+Angola,África,1588,1171,5.8,2.1,1.8,0,0
+Benin,África,1116,1071,10.8,2.4,1.8,0,0
+Botsuana,África,959,3671,28.3,3.2,2.9,1,0
+Burkina Faso,África,529,857,12.7,0.9,0.4,0,0
+Burundi,África,755,663,5.1,1.7,0.4,0,0
+Camarões,África,889,2190,12.8,2.1,3.4,1,0
+Rep. Centro-Africana,África,838,789,10.5,1.7,1.4,0,0
+Chade,África,908,462,6.9,1.9,0.4,0,0
+Congo,África,1009,2624,28.8,2.4,3.8,0,0
+Egito,África,907,2160,16.3,2.5,7.0,0,0
+Etiópia,África,533,608,5.4,2.3,1.1,1,0
+Gana,África,1009,727,9.1,2.3,4.7,0,0
+Costa do Marfim,África,1386,1704,12.4,4.3,2.3,1,0
+Quênia,África,944,1329,17.4,3.4,2.4,1,0
+Libéria,África,863,944,21.5,3.0,2.5,0,0
+Madagascar,África,1194,975,7.1,2.2,2.6,1,0
+Malaui,África,455,823,13.2,2.4,0.6,1,0
+Mali,África,737,710,7.3,2.2,1.0,1,0
+Mauritânia,África,777,1038,25.6,2.2,1.0,0,0
+Maurício,África,1973,2967,17.1,2.6,7.3,0,0
+Marrocos,África,1030,2348,8.3,2.5,3.6,1,0
+Moçambique,África,1420,1035,6.1,2.7,0.7,0,0
+Níger,África,539,841,10.3,2.6,0.5,0,0
+Nigéria,África,1055,1186,12.0,2.4,2.3,1,0
+Ruanda,África,460,696,7.9,2.8,0.4,0,0
+Senegal,África,1392,1450,9.6,2.3,1.7,1,0
+Serra Leoa,África,511,805,10.9,1.6,1.7,0,0
+Somália,África,901,657,13.8,3.1,1.1,0,0
+África do Sul,África,4768,7064,21.6,2.3,3.0,1,0
+Sudão,África,1254,1038,13.2,2.6,2.0,0,0
+Tanzânia,África,383,710,18.0,2.9,0.5,1,0
+Togo,África,777,978,15.5,2.5,2.9,0,0
+Tunísia,África,1623,3661,13.8,2.4,4.3,1,0
+Uganda,África,601,667,4.1,3.1,1.1,0,0
+Zaire,África,594,412,6.5,2.4,3.6,0,0
+Zâmbia,África,1410,1217,31.7,2.7,2.4,1,0
+Zimbábue,África,1187,2107,21.1,2.8,4.4,1,0
+Bangladesh,Ásia,846,1221,6.8,2.6,3.2,1,0
+Birmânia,Ásia,517,1031,11.4,1.7,3.5,1,0
+Hong Kong,Ásia,3085,13372,19.9,3.0,7.2,1,0
+Índia,Ásia,978,1339,16.8,2.4,5.1,1,0
+Israel,Ásia,4802,10450,28.5,2.8,9.5,1,0
+Japão,Ásia,3493,13893,36.0,1.2,10.9,1,1
+Jordânia,Ásia,2183,4312,17.6,2.7,10.8,1,0
+Coreia do Sul,Ásia,1285,4775,22.3,2.7,10.2,1,0
+Malásia,Ásia,2154,5788,23.2,3.2,7.3,1,0
+Nepal,Ásia,833,974,5.9,2.0,2.3,0,0
+Paquistão,Ásia,1077,2175,12.2,3.0,3.0,1,0
+Filipinas,Ásia,1668,2430,14.9,3.0,10.6,1,0
+Singapura,Ásia,2793,14678,32.2,2.6,9.0,1,0
+Sri Lanka,Ásia,1794,2482,14.8,2.4,8.3,1,0
+Síria,Ásia,2382,6042,15.9,3.0,8.8,1,0
+Tailândia,Ásia,1308,3220,18.0,3.1,4.4,1,0
+Áustria,Europa,5939,13327,23.4,0.4,8.0,1,1
+Bélgica,Europa,6789,14290,23.4,0.5,9.3,1,1
+Dinamarca,Europa,8551,16491,26.6,0.6,10.7,1,1
+Finlândia,Europa,6527,13779,36.9,0.7,11.5,1,1
+França,Europa,7215,15027,26.2,1.0,8.9,1,1
+Alemanha Ocidental,Europa,7695,15297,28.5,0.5,8.4,1,1
+Grécia,Europa,2257,6868,29.3,0.7,7.9,1,1
+Irlanda,Europa,4411,8675,25.9,1.1,11.4,1,1
+Itália,Europa,4913,11082,24.9,0.6,7.1,1,1
+Países Baixos,Europa,7689,13177,25.8,1.4,10.7,1,1
+Noruega,Europa,7938,19723,29.1,0.7,10.0,1,1
+Portugal,Europa,2272,5827,22.5,0.6,5.8,1,1
+Espanha,Europa,3766,9903,17.7,1.0,8.0,1,1
+Suécia,Europa,7802,15237,24.5,0.4,7.9,1,1
+Suíça,Europa,10308,15881,29.7,0.8,4.8,1,1
+Turquia,Europa,2274,4444,20.2,2.5,5.5,1,1
+Reino Unido,Europa,7634,13331,18.4,0.3,8.9,1,1
+Canadá,América,10286,17935,23.3,2.0,10.6,1,1
+Costa Rica,América,3360,4492,14.7,3.5,7.0,1,0
+Rep. Dominicana,América,1939,3308,17.1,2.9,5.8,1,0
+El Salvador,América,2042,1997,8.0,3.3,3.9,1,0
+Guatemala,América,2481,3034,8.8,3.1,2.4,1,0
+Haiti,América,1096,1237,7.1,1.3,1.9,1,0
+Honduras,América,1430,1822,13.8,3.1,3.7,1,0
+Jamaica,América,2726,3080,20.6,1.6,11.2,1,0
+México,América,4229,7380,19.5,3.3,6.6,1,0
+Nicarágua,América,3195,3978,14.5,3.3,5.8,1,0
+Panamá,América,2423,5021,26.1,3.0,11.6,1,0
+Trinidad e Tobago,América,9253,11285,20.4,1.9,8.8,1,0
+Estados Unidos,América,12362,18988,21.1,1.5,11.9,1,1
+Argentina,América,4852,5533,25.3,1.5,5.0,1,0
+Bolívia,América,1618,2055,13.3,2.4,4.9,1,0
+Brasil,América,1842,5563,23.2,2.9,4.7,1,0
+Chile,América,5189,5533,29.7,2.3,7.7,1,0
+Colômbia,América,2672,4405,18.0,3.0,6.1,1,0
+Equador,América,2198,4504,24.4,2.8,7.2,1,0
+Paraguai,América,1951,3914,11.7,2.7,4.4,1,0
+Peru,América,3310,3775,12.0,2.9,8.0,1,0
+Uruguai,América,5119,5495,11.8,0.6,7.0,1,0
+Venezuela,América,10367,6336,11.4,3.8,7.0,1,0
+Austrália,Oceania,8440,13409,31.5,2.0,9.8,1,1
+Indonésia,Oceania,879,2159,13.9,1.9,4.1,1,0
+Nova Zelândia,Oceania,9523,12308,22.5,1.7,11.9,1,1
+Papua-Nova Guiné,Oceania,1781,2544,16.2,2.1,1.5,0,0
